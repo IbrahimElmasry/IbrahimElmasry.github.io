@@ -1,6 +1,6 @@
-# PortfolioApi — Self-Hosted ASP.NET Core 11 Leads & Admin Backend
+# PortfolioApi — Self-Hosted ASP.NET Core 10 Leads & Admin Backend
 
-A lightweight, self-owned **ASP.NET Core 11 Web API + EF Core 11 SQL Server + Admin Dashboard** built for `ibrahimtarek.dev`.
+A lightweight, self-owned **ASP.NET Core 10 Web API + EF Core 10 SQL Server + Admin Dashboard** built for `ibrahimtarek.dev`.
 The Blazor WebAssembly frontend remains hosted for free on GitHub Pages; this separate project handles lead capture (contact messages, course waitlist, newsletter subscribers, and DevCare maintenance inquiries) and serves a protected `/admin` dashboard.
 
 ---
@@ -13,7 +13,7 @@ PortfolioApi/
 │   ├── LeadsController.cs      # Public rate-limited lead endpoints
 │   └── AdminController.cs      # X-Admin-Key protected admin CRUD & summary
 ├── Data/
-│   └── PortfolioDbContext.cs   # EF Core 11 SQL Server context + indexes
+│   └── PortfolioDbContext.cs   # EF Core 10 SQL Server context + indexes
 ├── DTOs/
 │   └── LeadDtos.cs             # DataAnnotations-validated request/response DTOs
 ├── Models/
@@ -81,17 +81,17 @@ PortfolioApi/
 
 ## Step-by-Step Deployment Guide — MonsterASP.NET (Free Tier)
 
-Follow these exact steps when you are ready to take `PortfolioApi` live on MonsterASP.NET's free tier (supports **.NET 11** + free **MS SQL Server** + free Let's Encrypt SSL).
+Deploy `PortfolioApi` on MonsterASP.NET's free tier with the **.NET 10 LTS** runtime, free **MS SQL Server**, and free Let's Encrypt SSL. The configured live site is `https://ibrahimtarek-api.runasp.net`; its database is `db87988` on `db87988.databaseasp.net`.
 
 ### Step 1: Create Your Free MonsterASP.NET Account & Website
 1. Sign up for a free account at [monsterasp.net](https://www.monsterasp.net/) and verify your email.
 2. In the MonsterASP Control Panel, click **Websites → Add Website** (free plan).
-3. Choose **.NET 11** as the runtime / application pool.
-4. Note your assigned site URL (for example, `https://ibrahim-portfolio-api.runasp.net`) and enable **Free Let's Encrypt SSL** under **SSL / HTTPS** so the API runs over HTTPS (required by browsers when called from `https://ibrahimtarek.dev`).
+3. Choose **.NET 10** as the runtime / application pool.
+4. Use the site URL `https://ibrahimtarek-api.runasp.net` and enable **Free Let's Encrypt SSL** under **SSL / HTTPS** so the API runs over HTTPS (required by browsers when called from `https://ibrahimtarek.dev`).
 
 ### Step 2: Provision the Free SQL Server Database
 1. In the MonsterASP Control Panel, go to **Databases → MS SQL Server → Add Database**.
-2. Create a database (e.g., `PortfolioLeadsDb`) and a database user with a strong password.
+2. Use database `db87988` on server `db87988.databaseasp.net`, and create or select its database user with a strong password.
 3. Copy the **Connection String** shown by MonsterASP. It will look like:
    ```text
    Server=dbXXXX.public.databaseasp.net;Database=dbXXXX;User Id=dbXXXX;Password=YOUR_DB_PASSWORD;Encrypt=True;TrustServerCertificate=True;
@@ -158,7 +158,7 @@ Until `apiBaseUrl` is set, the Blazor frontend stays in an honest fallback state
 ## Alternative: Deploying on Oracle Cloud Free Tier VPS
 
 If you later prefer a Linux VPS (Ubuntu) on Oracle Cloud Always Free:
-1. Install the **.NET 11 ASP.NET Core Runtime** (`aspnetcore-runtime-11.0`) and **SQL Server Express** (or point to a managed SQL Server instance).
+1. Install the **.NET 10 ASP.NET Core Runtime** (`aspnetcore-runtime-10.0`) and **SQL Server Express** (or point to a managed SQL Server instance).
 2. Publish with `dotnet publish PortfolioApi/PortfolioApi.csproj -c Release -o /var/www/portfolio-api`.
 3. Create a `systemd` service with an `EnvironmentFile` (`chmod 600`) containing `ConnectionStrings__DefaultConnection=...` and `Admin__ApiKey=...`.
 4. Reverse-proxy with **Caddy** (automatic HTTPS) to `http://127.0.0.1:5000`.

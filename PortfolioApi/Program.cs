@@ -15,7 +15,7 @@ builder.Services.AddSwaggerGen(options =>
     {
         Title = "Ibrahim Tarek Portfolio API",
         Version = "v1",
-        Description = "Self-hosted ASP.NET Core 11 leads and admin API for ibrahimtarek.dev."
+        Description = "Self-hosted ASP.NET Core 10 leads and admin API for ibrahimtarek.dev."
     });
 
     options.AddSecurityDefinition("AdminApiKey", new OpenApiSecurityScheme
