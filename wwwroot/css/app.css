@@ -3349,6 +3349,102 @@ section[id] {
   color: var(--text-muted);
 }
 
+/* DevCare Tier Visual Cards & 4-Card Pricing Grid */
+.devcare-tiers-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .devcare-tiers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.devcare-tier-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-mint);
+  overflow: hidden;
+  transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out), border-color var(--duration-fast) ease;
+}
+
+.devcare-tier-card.is-plus {
+  border-color: var(--teal);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .devcare-tier-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .devcare-tier-card:hover .devcare-tier-media img {
+    transform: scale(1.03);
+  }
+}
+
+.devcare-tier-media {
+  aspect-ratio: 16 / 9;
+  background-color: var(--bg-dark-deep);
+  overflow: hidden;
+}
+
+.devcare-tier-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.devcare-tier-body {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex: 1 1 auto;
+}
+
+.devcare-tier-body h3 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.devcare-tier-body p {
+  font-size: 0.96875rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.devcare-tier-price {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-divider);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.pricing-grid-4 {
+  max-width: 1040px;
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .pricing-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pricing-card.is-plus-featured {
+  background-color: var(--bg-white);
+  border-color: var(--teal);
+}
+
 .courses-strip-wrap {
   padding-block: clamp(28px, 4vw, 44px);
 }
@@ -3388,7 +3484,13 @@ section[id] {
   gap: var(--space-6);
 }
 
-@media (min-width: 960px) {
+@media (min-width: 640px) {
+  .curriculum-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
   .curriculum-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

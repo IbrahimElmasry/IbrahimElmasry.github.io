@@ -6,22 +6,22 @@
 @inject Microsoft.JSInterop.IJSRuntime JS
 @implements IDisposable
 
-<PageTitle>@(Lang.IsArabic ? "خطة الرعاية والصيانة — إبراهيم طارق" : "Care & Maintenance Plan — Ibrahim Tarek")</PageTitle>
+<PageTitle>@(Lang.IsArabic ? "DevCare وDevCare Plus — الرعاية والصيانة المستمرة — إبراهيم طارق" : "DevCare & DevCare Plus — Ongoing Technical Care — Ibrahim Tarek")</PageTitle>
 
 <HeadContent>
-    <meta name="description" content="Ongoing technical care, runtime and dependency updates, security patching, database backups, and priority support for .NET and web applications by Ibrahim Tarek." />
+    <meta name="description" content="DevCare and DevCare Plus: ongoing technical care, runtime and dependency updates, security patching, database backups, monthly performance reports, and priority WhatsApp support by Ibrahim Tarek." />
 </HeadContent>
 
 <section class="band band-mint subpage-hero">
     <div class="section-wrap">
         <div class="subpage-hero-inner">
             <span class="eyebrow eyebrow-bar">
-                @(Lang.IsArabic ? "خطة الرعاية التقنية · الاسم قيد التحديد" : "TECHNICAL CARE · CARE PLAN [NAME TBD]")
+                @(Lang.IsArabic ? "DEVCARE · الرعاية التقنية المستمرة" : "DEVCARE · ONGOING TECHNICAL CARE")
             </span>
             <h1 class="subpage-title">
                 @(Lang.IsArabic
-                    ? "حافظ على نظامك وموقعك آمنًا وسريعًا ومحدّثًا — بدون عناء المتابعة اليومية."
-                    : "Keep your backend and website fast, secure, and dependable—without babysitting updates.")
+                    ? "حافظ على نظامك وموقعك آمنًا وسريعًا ومحدّثًا — مع DevCare وDevCare Plus."
+                    : "Keep your backend and website fast, secure, and dependable—with DevCare.")
             </h1>
             <p class="subpage-lead">
                 @(Lang.IsArabic
@@ -30,16 +30,16 @@
             </p>
             <div class="subpage-hero-actions">
                 <a class="button button-primary" href="#pricing">
-                    @(Lang.IsArabic ? "عرض الباقات" : "View plans") <span aria-hidden="true">↘</span>
+                    @(Lang.IsArabic ? "عرض باقات DevCare" : "View DevCare plans") <span aria-hidden="true">↘</span>
                 </a>
                 <a class="button button-outline" href="book-a-call">
-                    @(Lang.IsArabic ? "احجز استشارة مجانية" : "Free Consultation") <span aria-hidden="true">↗</span>
+                    @(Lang.IsArabic ? "استشارة مجانية (٦٠ دقيقة)" : "Free 60-Min Consultation") <span aria-hidden="true">↗</span>
                 </a>
             </div>
             <p class="subpage-price-note">
                 @(Lang.IsArabic
-                    ? "يبدأ من [السعر قيد التحديد] / ربع سنوي · بدون بوابة دفع إلكتروني — يتم التأكيد مباشرة عبر واتساب."
-                    : "Starting from [Price TBD] / quarter · No online checkout required—confirmed directly via WhatsApp.")
+                    ? "ابتداءً من $90 / ربع سنوي (DevCare) أو $120 / ربع سنوي (DevCare Plus) · بدون بوابة دفع إلكتروني — يتم التأكيد مباشرة عبر واتساب."
+                    : "Starting from $90 / quarter (DevCare) or $120 / quarter (DevCare Plus) · No online checkout—confirmed directly via WhatsApp.")
             </p>
         </div>
     </div>
@@ -49,8 +49,66 @@
     <div class="section-wrap">
         <div class="section-header-split">
             <div>
-                <span class="eyebrow">@(Lang.IsArabic ? "ماذا تشمل الخطة" : "WHAT'S INCLUDED")</span>
-                <h2>@(Lang.IsArabic ? "٦ ركائز لحماية واستقرار موقعك" : "Six essentials to keep your system running smoothly")</h2>
+                <span class="eyebrow">@(Lang.IsArabic ? "مستويان واضحان" : "TWO CLEAR TIERS")</span>
+                <h2>@(Lang.IsArabic ? "اختر مستوى الرعاية المناسب لمشروعك" : "DevCare vs. DevCare Plus")</h2>
+            </div>
+            <p>
+                @(Lang.IsArabic
+                    ? "يغطي DevCare كل أساسيات الحماية والاستقرار، ويضيف DevCare Plus نسخًا احتياطيًا أسبوعيًا لقواعد البيانات وتقرير أداء شهريًا ودعم واتساب خلال ١٢ ساعة."
+                    : "DevCare covers all six core care essentials, while DevCare Plus adds weekly database backups, monthly performance reports, and 12-hour priority WhatsApp support.")
+            </p>
+        </div>
+
+        <div class="devcare-tiers-grid">
+            <article class="devcare-tier-card">
+                <div class="devcare-tier-media">
+                    <img src="images/services/devcare.svg"
+                         alt="@(Lang.IsArabic ? "باقة DevCare للرعاية التقنية المستمرة" : "DevCare ongoing technical care illustration")"
+                         loading="lazy" />
+                </div>
+                <div class="devcare-tier-body">
+                    <span class="eyebrow">@(Lang.IsArabic ? "الرعاية الأساسية" : "CORE CARE")</span>
+                    <h3>DevCare</h3>
+                    <p>
+                        @(Lang.IsArabic
+                            ? "للمواقع والأنظمة الإنتاجية التي تحتاج تحديثات منتظمة، حماية أمنية، نسخًا احتياطية، ومراقبة مستمرة لوقت التشغيل."
+                            : "For live websites and production backends that need reliable updates, security patching, backups, and uptime monitoring.")
+                    </p>
+                    <p class="devcare-tier-price">
+                        @(Lang.IsArabic ? "$90 / ربع سنوي · أو $300 / سنويًا (توفير شهرين)" : "$90 / quarter · or $300 / year (saves 2 months)")
+                    </p>
+                </div>
+            </article>
+
+            <article class="devcare-tier-card is-plus">
+                <div class="devcare-tier-media">
+                    <img src="images/services/devcare-plus.svg"
+                         alt="@(Lang.IsArabic ? "باقة DevCare Plus للرعاية المتقدمة والأولوية" : "DevCare Plus priority technical care illustration")"
+                         loading="lazy" />
+                </div>
+                <div class="devcare-tier-body">
+                    <span class="eyebrow">@(Lang.IsArabic ? "أولوية وتقارير متقدمة" : "PRIORITY & REPORTING")</span>
+                    <h3>DevCare Plus</h3>
+                    <p>
+                        @(Lang.IsArabic
+                            ? "كل ما في DevCare بالإضافة إلى نسخ احتياطي أسبوعي لقواعد البيانات، تقرير أداء شهري، ودعم واتساب بأولوية خلال ١٢ ساعة."
+                            : "Everything in DevCare plus weekly database backups, a monthly performance report, and priority WhatsApp support within 12 hours.")
+                    </p>
+                    <p class="devcare-tier-price">
+                        @(Lang.IsArabic ? "$120 / ربع سنوي · أو $400 / سنويًا (توفير شهرين)" : "$120 / quarter · or $400 / year (saves 2 months)")
+                    </p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="band band-offwhite band-border-top">
+    <div class="section-wrap">
+        <div class="section-header-split">
+            <div>
+                <span class="eyebrow">@(Lang.IsArabic ? "ماذا يشمل DevCare" : "CORE COVERAGE")</span>
+                <h2>@(Lang.IsArabic ? "٦ ركائز لحماية واستقرار موقعك" : "Six essentials included in every plan")</h2>
             </div>
             <p>
                 @(Lang.IsArabic
@@ -114,12 +172,12 @@
 <section class="band band-mint band-border-y" id="pricing">
     <div class="section-wrap">
         <div class="section-header-stack pricing-header-center">
-            <span class="eyebrow">@(Lang.IsArabic ? "الباقات والأسعار" : "SIMPLE PRICING")</span>
-            <h2>@(Lang.IsArabic ? "خطة واحدة واضحة — اختر دورة الفوترة" : "One straightforward plan—choose your billing cycle")</h2>
+            <span class="eyebrow">@(Lang.IsArabic ? "الباقات والأسعار" : "CLEAR PRICING")</span>
+            <h2>@(Lang.IsArabic ? "اختر DevCare أو DevCare Plus — ربع سنوي أو سنوي" : "Choose DevCare or DevCare Plus—Quarterly or Annual")</h2>
             <p>
                 @(Lang.IsArabic
-                    ? "نفس مستوى الرعاية الكامل في الباقتين. بدون عقود ملزمة، ويمكنك الإلغاء في أي وقت قبل دورة التجديد."
-                    : "The exact same full care scope on both cycles. No long-term contracts—cancel anytime before renewal.")
+                    ? "الاشتراك السنوي يوفّر عليك شهرين كاملين. بدون عقود ملزمة، ويمكنك الإلغاء في أي وقت قبل دورة التجديد."
+                    : "Annual billing saves 2 full months. No long-term contracts—cancel anytime before renewal.")
             </p>
         </div>
 
@@ -133,31 +191,31 @@
             </label>
         </div>
 
-        <div class="pricing-grid">
+        <div class="pricing-grid pricing-grid-4">
             <article class="pricing-card">
                 <div class="pricing-card-head">
-                    <span class="eyebrow">@(Lang.IsArabic ? "ربع سنوي" : "QUARTERLY")</span>
-                    <h3>@(Lang.IsArabic ? "Care Plan [الاسم قيد التحديد]" : "Care Plan [Name TBD]")</h3>
+                    <span class="eyebrow">@(Lang.IsArabic ? "DEVCARE · ربع سنوي" : "DEVCARE · QUARTERLY")</span>
+                    <h3>DevCare Quarterly</h3>
                     <p class="pricing-card-sub">
-                        @(Lang.IsArabic ? "مرونة الدفع كل ٣ أشهر." : "Flexible billing every 3 months.")
+                        @(Lang.IsArabic ? "الرعاية التقنية الأساسية بمرونة دفع كل ٣ أشهر." : "Core ongoing technical care billed every 3 months.")
                     </p>
                 </div>
 
                 <div class="pricing-amount-block">
                     <div class="pricing-monthly">
-                        <strong>[Price TBD]</strong>
+                        <strong>$30</strong>
                         <span>@(Lang.IsArabic ? "/ شهريًا" : "/ month")</span>
                     </div>
                     <p class="pricing-due">
-                        @(Lang.IsArabic ? "المستحق اليوم: [السعر قيد التحديد] (كل ٣ أشهر)" : "Due today: [Price TBD] (billed quarterly)")
+                        @(Lang.IsArabic ? "المستحق اليوم: $90 / ربع سنوي" : "Due today: $90 / quarter")
                     </p>
                 </div>
 
                 <ul class="check-list">
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "تحديثات البيئة والاعتماديات والأمان" : "Runtime, dependency & security updates")</span></li>
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "كل ركائز DevCare الـ ٦ الأساسية" : "All 6 core DevCare essentials")</span></li>
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "تحديثات البيئة والأمان والاعتماديات" : "Runtime, dependency & security updates")</span></li>
                     <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "نسخ احتياطية منتظمة وفحص الاستعادة" : "Scheduled backups & restore checks")</span></li>
                     <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "مراقبة وقت التشغيل وفحص الأداء" : "Uptime monitoring & performance checks")</span></li>
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "دعم تقني مباشر بأولوية" : "Direct priority support via WhatsApp & email")</span></li>
                     <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "بدون عقود — إلغاء في أي وقت" : "No contracts — cancel anytime")</span></li>
                 </ul>
 
@@ -165,46 +223,121 @@
                     <button type="button"
                             class="button button-outline pricing-btn-full"
                             disabled="@isProcessing"
-                            @onclick='() => StartPlanWhatsAppAsync("Quarterly")'>
-                        @(Lang.IsArabic ? "اشترك ربع سنوي عبر واتساب" : "Subscribe Quarterly via WhatsApp") <span aria-hidden="true">↗</span>
+                            @onclick='() => StartPlanWhatsAppAsync("DevCare Quarterly", "DevCare Quarterly ($90/quarter)")'>
+                        @(Lang.IsArabic ? "اشترك في DevCare ربع سنوي" : "Subscribe to DevCare Quarterly") <span aria-hidden="true">↗</span>
                     </button>
                 </div>
             </article>
 
             <article class="pricing-card is-featured">
-                <span class="pricing-badge">@(Lang.IsArabic ? "أفضل قيمة" : "Best Value")</span>
+                <span class="pricing-badge">@(Lang.IsArabic ? "أفضل قيمة · وفر شهرين ($60)" : "Best Value · Saves 2 months ($60)")</span>
                 <div class="pricing-card-head">
-                    <span class="eyebrow">@(Lang.IsArabic ? "سنوي" : "ANNUAL")</span>
-                    <h3>@(Lang.IsArabic ? "Care Plan [الاسم قيد التحديد]" : "Care Plan [Name TBD]")</h3>
+                    <span class="eyebrow">@(Lang.IsArabic ? "DEVCARE · سنوي" : "DEVCARE · ANNUAL")</span>
+                    <h3>DevCare Annual</h3>
                     <p class="pricing-card-sub">
-                        @(Lang.IsArabic ? "أفضل قيمة مع فوترة سنوية مبسطة." : "Best value with simplified annual billing.")
+                        @(Lang.IsArabic ? "نفس الرعاية الأساسية مع توفير $60 سنويًا." : "Full core DevCare coverage with 2 months free.")
                     </p>
                 </div>
 
                 <div class="pricing-amount-block">
                     <div class="pricing-monthly">
-                        <strong>[Price TBD]</strong>
+                        <strong>$25</strong>
                         <span>@(Lang.IsArabic ? "/ شهريًا" : "/ month")</span>
                     </div>
                     <p class="pricing-due">
-                        @(Lang.IsArabic ? "المستحق اليوم: [السعر قيد التحديد] (يُدفع سنويًا)" : "Due today: [Price TBD] (billed annually)")
+                        @(Lang.IsArabic ? "المستحق اليوم: $300 / سنويًا (يوفر $60)" : "Due today: $300 / year (saves $60)")
                     </p>
                 </div>
 
                 <ul class="check-list">
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "كل مزايا الباقة الربع سنوية بالكامل" : "Everything in the Quarterly plan")</span></li>
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "سعر شهري أقل عند الاشتراك السنوي" : "Lower effective monthly rate [TBD]")</span></li>
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "مراجعة سنوية شاملة للبنية والأداء" : "Annual architecture & performance review")</span></li>
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "دعم تقني مباشر بأولوية" : "Direct priority support via WhatsApp & email")</span></li>
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "كل مزايا DevCare ربع السنوي بالكامل" : "Everything in DevCare Quarterly")</span></li>
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "توفير شهرين كاملين ($60 سنويًا)" : "Saves 2 months ($60/year)")</span></li>
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "فوترة سنوية واحدة مريحة" : "Simple single annual billing")</span></li>
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "دعم تقني مباشر عبر واتساب والبريد" : "Direct WhatsApp & email support")</span></li>
                     <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "بدون عقود — إلغاء في أي وقت" : "No contracts — cancel anytime")</span></li>
+                </ul>
+
+                <div class="pricing-card-cta">
+                    <button type="button"
+                            class="button button-teal pricing-btn-full"
+                            disabled="@isProcessing"
+                            @onclick='() => StartPlanWhatsAppAsync("DevCare Annual", "DevCare Annual ($300/year)")'>
+                        @(Lang.IsArabic ? "اشترك في DevCare سنوي" : "Subscribe to DevCare Annual") <span aria-hidden="true">↗</span>
+                    </button>
+                </div>
+            </article>
+
+            <article class="pricing-card">
+                <div class="pricing-card-head">
+                    <span class="eyebrow">@(Lang.IsArabic ? "DEVCARE PLUS · ربع سنوي" : "DEVCARE PLUS · QUARTERLY")</span>
+                    <h3>DevCare Plus Quarterly</h3>
+                    <p class="pricing-card-sub">
+                        @(Lang.IsArabic ? "رعاية متقدمة مع نسخ أسبوعي وتقرير شهري وأولوية ١٢ ساعة." : "Priority care with weekly backups, monthly reports & 12h WhatsApp.")
+                    </p>
+                </div>
+
+                <div class="pricing-amount-block">
+                    <div class="pricing-monthly">
+                        <strong>$40</strong>
+                        <span>@(Lang.IsArabic ? "/ شهريًا" : "/ month")</span>
+                    </div>
+                    <p class="pricing-due">
+                        @(Lang.IsArabic ? "المستحق اليوم: $120 / ربع سنوي" : "Due today: $120 / quarter")
+                    </p>
+                </div>
+
+                <ul class="check-list">
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "كل ركائز DevCare الـ ٦ الأساسية" : "All 6 core DevCare essentials")</span></li>
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span><strong>@(Lang.IsArabic ? "نسخ احتياطي أسبوعي لقواعد البيانات" : "Weekly database backups")</strong></span></li>
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span><strong>@(Lang.IsArabic ? "تقرير أداء شهري مفصل" : "Monthly performance report")</strong></span></li>
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span><strong>@(Lang.IsArabic ? "دعم واتساب بأولوية خلال ١٢ ساعة" : "Priority WhatsApp support within 12 hours")</strong></span></li>
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "بدون عقود — إلغاء في أي وقت" : "No contracts — cancel anytime")</span></li>
+                </ul>
+
+                <div class="pricing-card-cta">
+                    <button type="button"
+                            class="button button-outline pricing-btn-full"
+                            disabled="@isProcessing"
+                            @onclick='() => StartPlanWhatsAppAsync("DevCare Plus Quarterly", "DevCare Plus Quarterly ($120/quarter)")'>
+                        @(Lang.IsArabic ? "اشترك في DevCare Plus ربع سنوي" : "Subscribe to DevCare Plus Quarterly") <span aria-hidden="true">↗</span>
+                    </button>
+                </div>
+            </article>
+
+            <article class="pricing-card is-featured is-plus-featured">
+                <span class="pricing-badge">@(Lang.IsArabic ? "أفضل قيمة · وفر شهرين ($80)" : "Best Value · Saves 2 months ($80)")</span>
+                <div class="pricing-card-head">
+                    <span class="eyebrow">@(Lang.IsArabic ? "DEVCARE PLUS · سنوي" : "DEVCARE PLUS · ANNUAL")</span>
+                    <h3>DevCare Plus Annual</h3>
+                    <p class="pricing-card-sub">
+                        @(Lang.IsArabic ? "أعلى مستوى من الرعاية والأولوية مع توفير $80 سنويًا." : "Complete priority coverage with 2 months free.")
+                    </p>
+                </div>
+
+                <div class="pricing-amount-block">
+                    <div class="pricing-monthly">
+                        <strong>$33.33</strong>
+                        <span>@(Lang.IsArabic ? "/ شهريًا" : "/ month")</span>
+                    </div>
+                    <p class="pricing-due">
+                        @(Lang.IsArabic ? "المستحق اليوم: $400 / سنويًا (يوفر $80)" : "Due today: $400 / year (saves $80)")
+                    </p>
+                </div>
+
+                <ul class="check-list">
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "كل ركائز DevCare الـ ٦ الأساسية" : "All 6 core DevCare essentials")</span></li>
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span><strong>@(Lang.IsArabic ? "نسخ احتياطي أسبوعي لقواعد البيانات" : "Weekly database backups")</strong></span></li>
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span><strong>@(Lang.IsArabic ? "تقرير أداء شهري مفصل" : "Monthly performance report")</strong></span></li>
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span><strong>@(Lang.IsArabic ? "دعم واتساب بأولوية خلال ١٢ ساعة" : "Priority WhatsApp support within 12 hours")</strong></span></li>
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "توفير شهرين كاملين ($80) · إلغاء في أي وقت" : "Saves 2 months ($80) · cancel anytime")</span></li>
                 </ul>
 
                 <div class="pricing-card-cta">
                     <button type="button"
                             class="button button-primary pricing-btn-full"
                             disabled="@isProcessing"
-                            @onclick='() => StartPlanWhatsAppAsync("Annual")'>
-                        @(Lang.IsArabic ? "اشترك سنوي عبر واتساب" : "Subscribe Annual via WhatsApp") <span aria-hidden="true">↗</span>
+                            @onclick='() => StartPlanWhatsAppAsync("DevCare Plus Annual", "DevCare Plus Annual ($400/year)")'>
+                        @(Lang.IsArabic ? "اشترك في DevCare Plus سنوي" : "Subscribe to DevCare Plus Annual") <span aria-hidden="true">↗</span>
                     </button>
                 </div>
             </article>
@@ -212,8 +345,8 @@
 
         <p class="pricing-footnote">
             @(Lang.IsArabic
-                ? "ملاحظة: لا توجد بوابة دفع تلقائية حاليًا. النقر على الزر يفتح محادثة واتساب برسالة جاهزة لتأكيد تفاصيل موقعك والاتفاق المباشر."
-                : "Note: There is no automated payment gateway. Clicking a button opens WhatsApp with a prefilled message so we can confirm your site details and get started personally.")
+                ? "ملاحظة: لا توجد بوابة دفع تلقائية. النقر على أي باقة يفتح محادثة واتساب برسالة جاهزة تتضمن اسم الباقة وسعرها لتأكيد تفاصيل موقعك والبدء مباشرة."
+                : "Note: There is no automated payment gateway. Clicking any plan opens WhatsApp with a prefilled message containing your chosen plan so we can confirm your site details and get started personally.")
         </p>
     </div>
 </section>
@@ -221,18 +354,18 @@
 <section class="band band-dark">
     <div class="section-wrap">
         <div class="final-cta-inner">
-            <span class="eyebrow">@(Lang.IsArabic ? "غير متأكد إن كانت الخطة تناسب نظامك؟" : "NOT SURE IF THIS FITS YOUR STACK?")</span>
-            <h2>@(Lang.IsArabic ? "دعنا نراجع موقعك أو نظامك في مكالمة سريعة" : "Let's review your site or backend in a quick call")</h2>
+            <span class="eyebrow">@(Lang.IsArabic ? "غير متأكد أي باقة تناسب نظامك؟" : "NOT SURE WHICH PLAN FITS YOUR STACK?")</span>
+            <h2>@(Lang.IsArabic ? "دعنا نراجع موقعك أو نظامك في استشارة مجانية لمدة ٦٠ دقيقة" : "Let's review your site or backend in a free 60-minute call")</h2>
             <p>
                 @(Lang.IsArabic
-                    ? "سواء كان مشروعك مبنيًا بـ ASP.NET Core أو PHP/MySQL أو موقع شركة ثابت، يمكننا مناقشة احتياجات الصيانة الحقيقية بدون أي التزام."
+                    ? "سواء كان مشروعك مبنيًا بـ ASP.NET Core أو PHP/MySQL أو موقع شركة ثابت، يمكننا مناقشة احتياجات الرعاية الحقيقية بدون أي التزام."
                     : "Whether you run an ASP.NET Core API, a PHP/MySQL platform, or a corporate website, we can review what ongoing care actually makes sense.")
             </p>
             <div class="final-cta-actions">
                 <a class="button button-primary" href="book-a-call">
                     @(Lang.IsArabic ? "احجز استشارة مجانية" : "Book a Free Consultation") <span aria-hidden="true">↗</span>
                 </a>
-                <a class="button button-outline" href="@BuildWhatsAppUrl("Quarterly")" target="_blank" rel="noreferrer">
+                <a class="button button-outline" href="@BuildWhatsAppUrl("DevCare Quarterly ($90/quarter)")" target="_blank" rel="noreferrer">
                     @(Lang.IsArabic ? "تواصل عبر واتساب" : "Message on WhatsApp") <span aria-hidden="true">↗</span>
                 </a>
             </div>
@@ -244,11 +377,23 @@
     <div class="section-wrap">
         <div class="section-header-stack">
             <span class="eyebrow">@(Lang.IsArabic ? "الأسئلة الشائعة" : "FAQ")</span>
-            <h2>@(Lang.IsArabic ? "أسئلة شائعة حول خطة الرعاية" : "Common questions about ongoing care")</h2>
+            <h2>@(Lang.IsArabic ? "أسئلة شائعة حول DevCare" : "Common questions about DevCare")</h2>
         </div>
 
         <div class="faq-list">
             <details class="faq-item" open>
+                <summary>
+                    <span>@(Lang.IsArabic ? "ما الفرق بين DevCare وDevCare Plus؟" : "What is the difference between DevCare and DevCare Plus?")</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-answer">
+                    @(Lang.IsArabic
+                        ? "يشمل DevCare جميع الركائز الـ ٦ الأساسية (التحديثات، الأمان، النسخ الاحتياطي واختبار الاستعادة، فحوصات الأداء، مراقبة وقت التشغيل، والدعم المباشر). ويضيف DevCare Plus نسخًا احتياطيًا أسبوعيًا لقواعد البيانات، وتقرير أداء شهريًا، ودعم واتساب بأولوية خلال ١٢ ساعة."
+                        : "DevCare includes all 6 core essentials (updates, security, backups & restore checks, performance checks, uptime monitoring, and direct support). DevCare Plus adds weekly database backups, a monthly performance report, and priority WhatsApp support within 12 hours.")
+                </div>
+            </details>
+
+            <details class="faq-item">
                 <summary>
                     <span>@(Lang.IsArabic ? "هل يجب أن تكون أنت من بنى الموقع للاشتراك؟" : "Do you need to have built the site originally?")</span>
                     <span class="faq-plus" aria-hidden="true">+</span>
@@ -268,19 +413,19 @@
                 <div class="faq-answer">
                     @(Lang.IsArabic
                         ? "اضغط على زر الباقة المناسبة لفتح محادثة واتساب مباشرة برسالة جاهزة. نراجع تفاصيل موقعك ونؤكد نطاق العمل وطريقة الدفع المناسبة شخصيًا بدون بوابات دفع معقدة."
-                        : "Click either plan button to start a prefilled WhatsApp conversation. We confirm your site details, agree on scope, and arrange billing directly—no automated checkout required.")
+                        : "Click any plan button to start a prefilled WhatsApp conversation. We confirm your site details, agree on scope, and arrange billing directly—no automated checkout required.")
                 </div>
             </details>
 
             <details class="faq-item">
                 <summary>
-                    <span>@(Lang.IsArabic ? "هل تشمل الخطة بناء ميزات كبيرة جديدة؟" : "Does the care plan include building major new features?")</span>
+                    <span>@(Lang.IsArabic ? "هل تشمل الخطة بناء ميزات كبيرة جديدة؟" : "Does DevCare include building major new features?")</span>
                     <span class="faq-plus" aria-hidden="true">+</span>
                 </summary>
                 <div class="faq-answer">
                     @(Lang.IsArabic
-                        ? "الخطة تغطي التحديثات، الأمان، النسخ الاحتياطي، إصلاح الأعطال، والتعديلات الصغيرة. الميزات الجديدة الكبيرة يتم تسعيرها بشكل منفصل وواضح مسبقًا."
-                        : "The plan covers updates, security, backups, bug fixes, and minor adjustments. Larger new features or major redesigns are scoped and quoted separately upfront.")
+                        ? "تغطي الخطة التحديثات، الأمان، النسخ الاحتياطي، إصلاح الأعطال، والتعديلات الصغيرة. الميزات الجديدة الكبيرة يتم تسعيرها بشكل منفصل وواضح مسبقًا."
+                        : "DevCare covers updates, security, backups, bug fixes, and minor adjustments. Larger new features or major redesigns are scoped and quoted separately upfront.")
                 </div>
             </details>
 
@@ -293,18 +438,6 @@
                     @(Lang.IsArabic
                         ? "لا توجد عقود مقيدة. يمكنك إيقاف التجديد في أي وقت قبل بداية الدورة القادمة، وتظل جميع ملفاتك وقواعد بياناتك ملكًا كاملًا لك."
                         : "No lock-in contracts. You can cancel anytime before the next billing cycle, and you always retain full ownership of your repository, hosting, and backups.")
-                </div>
-            </details>
-
-            <details class="faq-item">
-                <summary>
-                    <span>@(Lang.IsArabic ? "متى يتم تأكيد السعر النهائي للخطة؟" : "When will the final pricing be published?")</span>
-                    <span class="faq-plus" aria-hidden="true">+</span>
-                </summary>
-                <div class="faq-answer">
-                    @(Lang.IsArabic
-                        ? "الأسعار المعروضة قيد التحديد حاليًا وتُحدد بناءً على حجم المشروع وبيئة الاستضافة. راسلني برابط موقعك للحصول على عرض واضح ومباشر."
-                        : "Public rates are currently marked TBD and confirmed based on your application size and hosting environment. Message me with your site URL for a clear, direct quote.")
                 </div>
             </details>
         </div>
@@ -325,16 +458,14 @@
         profile = await Content.GetProfileAsync();
     }
 
-    private string BuildWhatsAppUrl(string plan)
+    private string BuildWhatsAppUrl(string planLabel)
     {
         var site = string.IsNullOrWhiteSpace(websiteUrl) ? "[site]" : websiteUrl.Trim();
-        var text = plan.Equals("Annual", StringComparison.OrdinalIgnoreCase)
-            ? $"Hi Ibrahim, I want to subscribe to the annual maintenance plan for my website: {site}"
-            : $"Hi Ibrahim, I want to subscribe to the quarterly maintenance plan for my website: {site}";
+        var text = $"Hi Ibrahim, I want to subscribe to {planLabel} for my website: {site}";
         return $"https://wa.me/{WhatsAppNumber}?text={Uri.EscapeDataString(text)}";
     }
 
-    private async Task StartPlanWhatsAppAsync(string plan)
+    private async Task StartPlanWhatsAppAsync(string billingCycle, string planLabel)
     {
         if (isProcessing) return;
         isProcessing = true;
@@ -348,7 +479,7 @@
                     var endpoint = $"{profile.ApiBaseUrl.TrimEnd('/')}/api/leads/maintenance";
                     await Http.PostAsJsonAsync(endpoint, new
                     {
-                        plan,
+                        plan = billingCycle,
                         websiteUrl = string.IsNullOrWhiteSpace(websiteUrl) ? null : websiteUrl.Trim()
                     });
                 }
@@ -358,7 +489,14 @@
                 }
             }
 
-            await JS.InvokeVoidAsync("open", BuildWhatsAppUrl(plan), "_blank", "noopener,noreferrer");
+            try
+            {
+                await JS.InvokeVoidAsync("open", BuildWhatsAppUrl(planLabel), "_blank", "noopener,noreferrer");
+            }
+            catch
+            {
+                // Ignore JS interop failures if popup blocked or disconnected
+            }
         }
         finally
         {
