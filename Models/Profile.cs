@@ -11,7 +11,7 @@ public sealed class Profile
     public string LinkedInUrl { get; set; } = "";
     public string WhatsAppUrl { get; set; } = "";
     public string WhatsAppNumber { get; set; } = "";
-    public string ApiBaseUrl { get; set; } = "";
+    public string ApiBaseUrl { get; set; } = "https://ibrahimtarek-api.runasp.net";
     public string Email { get; set; } = "";
     public string Phone { get; set; } = "";
     public string SecondaryPhone { get; set; } = "";

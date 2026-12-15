@@ -46,7 +46,14 @@ var allowedOrigins = builder.Configuration
     .Get<string[]>()
     ?.Where(o => !string.IsNullOrWhiteSpace(o))
     .ToArray()
-    ?? ["https://ibrahimtarek.dev", "http://localhost:5247"];
+    ?? [
+        "https://ibrahimtarek.dev",
+        "https://www.ibrahimtarek.dev",
+        "http://localhost:5247",
+        "http://127.0.0.1:5247",
+        "https://localhost:7078",
+        "https://localhost:7247"
+    ];
 
 builder.Services.AddCors(options =>
 {
