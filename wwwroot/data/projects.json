@@ -19,10 +19,10 @@
     "status": "live"
   },
   {
-    "title": "Tech Xpress",
+    "title": "TechXpress",
     "slug": "tech-xpress",
-    "description": "An electronics e-commerce platform built with ASP.NET Core MVC, EF Core, SQL Server, and Stripe checkout (DEPI graduation project, graded Excellent).",
-    "period": "DEPI GRADUATION PROJECT · AUG–OCT 2024",
+    "description": "An electronics e-commerce platform built with ASP.NET Core MVC, EF Core, SQL Server, and Stripe checkout (DEPI graduation project, graded Excellent, team leader of 9).",
+    "period": "DEPI GRADUATION PROJECT · OCT 2023–JUN 2024 · GRADED EXCELLENT",
     "architecture": "A full e-commerce application built with ASP.NET Core MVC, Entity Framework Core, and SQL Server. It integrates Stripe API for secure payments and includes ASP.NET Identity authentication and role-based access.",
     "highlights": [
       "Browse products and manage orders with authentication and role-based access.",
@@ -40,8 +40,8 @@
   {
     "title": "E-Learning Platform with AI Chatbot",
     "slug": "ai-elearning-platform",
-    "description": "University graduation project (graded Excellent) helping students learn online with courses, progress tracking, and an integrated AI chatbot.",
-    "period": "GRADUATION PROJECT · 2024 · GRADED EXCELLENT",
+    "description": "University graduation project (graded Excellent, team leader of 7) helping students learn online with courses, progress tracking, and an integrated AI chatbot.",
+    "period": "UNIVERSITY GRADUATION PROJECT · JUN 2024 · GRADED EXCELLENT",
     "architecture": "Built with ASP.NET Core and MVC, using Identity for authentication and SQL Server for data storage. The platform supports course creation, enrollment, assessments, and an integrated AI chatbot for student support.",
     "highlights": [
       "Create and manage courses, lessons, and assessments in one place.",

@@ -10,6 +10,8 @@ public sealed class Profile
     public string GithubUrl { get; set; } = "";
     public string LinkedInUrl { get; set; } = "";
     public string WhatsAppUrl { get; set; } = "";
+    public string WhatsAppNumber { get; set; } = "";
+    public string ApiBaseUrl { get; set; } = "";
     public string Email { get; set; } = "";
     public string Phone { get; set; } = "";
     public string SecondaryPhone { get; set; } = "";

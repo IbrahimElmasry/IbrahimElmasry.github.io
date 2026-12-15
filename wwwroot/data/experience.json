@@ -15,11 +15,11 @@
     "type": "TRAINING",
     "role": "ASP.NET Development Track Intern",
     "company": "Digital Egypt Pioneers Initiative (DEPI)",
-    "period": "2023 — 2024 · 9 MONTHS",
+    "period": "OCT 2023 — JUN 2024 · 9 MONTHS",
     "location": "Alexandria, Egypt",
     "highlights": [
-      "Completed a 9-month ASP.NET Development Track (2023–2024) focused on backend engineering with .NET.",
-      "Led a team of 9 on the Tech Xpress e-commerce graduation project (graded Excellent) using ASP.NET Core MVC, EF Core, SQL Server, and Stripe."
+      "Completed the 9-month ASP.NET Development Track (Oct 2023–Jun 2024) focused on backend engineering with .NET.",
+      "Team leader of 9 on the TechXpress e-commerce graduation project (graded Excellent) using ASP.NET Core MVC, EF Core, SQL Server, and Stripe."
     ],
     "technologies": ["C#", "ASP.NET Core", "Web API", "Entity Framework Core", "SQL Server"]
   },
@@ -27,11 +27,11 @@
     "type": "EDUCATION",
     "role": "Bachelor of Technology in Information Systems, Grade: Good",
     "company": "Faculty of Management Technology and Information Systems, Port Said University",
-    "period": "2020 — 2024",
+    "period": "SEP 2020 — JUN 2024",
     "location": "Port Said, Egypt",
     "highlights": [
-      "Grade: Good.",
-      "Led a team of 7 on the graduation project: E-Learning Platform Powered With AI Chat Bot (graded Excellent)."
+      "Bachelor of Technology in Information Systems — Grade: Good.",
+      "Team leader of 7 on the graduation project: E-Learning Platform Powered With AI Chat Bot (graded Excellent)."
     ],
     "technologies": ["Information Systems", "ASP.NET Core", "SQL Server"]
   }
