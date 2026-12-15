@@ -7,396 +7,881 @@
 
 <PageTitle>@(Lang.IsArabic ? "إبراهيم طارق — مطور باك إند | ASP.NET Core و C#" : $"{profile.Name} — {profile.Title}")</PageTitle>
 
-<section class="hero section-wrap" id="top">
-    <div class="hero-copy">
-        <div class="hero-status">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>@(Lang.IsArabic ? "متاح لفرص عمل ومشاريع ASP.NET · الإسكندرية، مصر" : "Open to backend roles & freelance · Alexandria, Egypt")</span>
-        </div>
+@* ==================== 1. HERO (Pale Mint, 2 Columns) ==================== *@
+<section class="hero-section" id="top">
+    <div class="container">
+        <div class="hero-grid">
+            <div class="hero-copy">
+                <span class="eyebrow eyebrow-bar">
+                    @(Lang.IsArabic ? "مطور باك إند · ASP.NET CORE" : "JUNIOR BACKEND DEVELOPER · ASP.NET CORE")
+                </span>
 
-        <h1 class="hero-title">
-            @(Lang.IsArabic ? "إبراهيم طارق" : "Ibrahim Tarek")
-            <span class="hero-role">
-                @(Lang.IsArabic ? "مطور باك إند — ASP.NET Core و C# و SQL Server" : "Junior Backend Developer · ASP.NET Core, C# & SQL Server")
-            </span>
-        </h1>
+                <h1 class="hero-title">
+                    @(Lang.IsArabic
+                        ? "أنا إبراهيم طارق، مطور الباك إند الخاص بك بـ ASP.NET Core."
+                        : "I'm Ibrahim Tarek, your ASP.NET Core backend developer.")
+                </h1>
 
-        <p class="hero-lead">
-            @if (Lang.IsArabic)
-            {
-                <span>أبني تطبيقات ويب وواجهات برمجية موثوقة باستخدام <strong>ASP.NET Core</strong> و<strong>C#</strong> و<strong>Entity Framework Core</strong> و<strong>SQL Server</strong>، مع تركيز على البنية النظيفة والتسليم الفعلي للمشاريع.</span>
-            }
-            else
-            {
-                <span>I build reliable web applications and RESTful APIs with <strong>ASP.NET Core</strong>, <strong>C#</strong>, <strong>EF Core</strong>, and <strong>SQL Server</strong>—grounded in Clean Architecture and real delivered projects.</span>
-            }
-        </p>
-
-        <div class="hero-actions">
-            <a class="button button-primary" href="#work">
-                @(Lang.IsArabic ? "استعرض المشاريع" : "View projects") <span aria-hidden="true">↘</span>
-            </a>
-            @if (!string.IsNullOrWhiteSpace(profile.ResumeUrl))
-            {
-                <a class="button button-quiet" href="@profile.ResumeUrl" target="_blank" rel="noreferrer">
-                    @(Lang.IsArabic ? "تحميل السيرة الذاتية" : "Download CV") <span aria-hidden="true">↗</span>
-                </a>
-            }
-            <a class="button button-quiet" href="book-a-call">
-                @(Lang.IsArabic ? "احجز مكالمة" : "Book a call") <span aria-hidden="true">↗</span>
-            </a>
-        </div>
-
-        <div class="social-row">
-            @if (!string.IsNullOrWhiteSpace(profile.GithubUrl))
-            {
-                <a href="@profile.GithubUrl" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-            }
-            @if (!string.IsNullOrWhiteSpace(profile.LinkedInUrl))
-            {
-                <a href="@profile.LinkedInUrl" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
-            }
-            @if (!string.IsNullOrWhiteSpace(profile.Email))
-            {
-                <a href="mailto:@profile.Email">@(Lang.IsArabic ? "البريد الإلكتروني" : "Email") <span aria-hidden="true">↗</span></a>
-            }
-            @if (!string.IsNullOrWhiteSpace(profile.WhatsAppUrl))
-            {
-                <a href="@profile.WhatsAppUrl" target="_blank" rel="noreferrer">@(Lang.IsArabic ? "واتساب" : "WhatsApp") <span aria-hidden="true">↗</span></a>
-            }
-        </div>
-
-        <div class="proof-strip">
-            <div class="proof-item">
-                <span class="proof-metric">ASP.NET</span>
-                <span class="proof-label">@(Lang.IsArabic ? "Core و C#" : "Core & C# focus")</span>
-            </div>
-            <div class="proof-item">
-                <span class="proof-metric">@projects.Count.ToString("00")</span>
-                <span class="proof-label">@(Lang.IsArabic ? "مشاريع موثّقة" : "Documented projects")</span>
-            </div>
-            <div class="proof-item">
-                <span class="proof-metric">DEPI</span>
-                <span class="proof-label">@(Lang.IsArabic ? "خريج تراك ASP.NET" : "ASP.NET track graduate")</span>
-            </div>
-            <div class="proof-item">
-                <span class="proof-metric">B.Tech</span>
-                <span class="proof-label">@(Lang.IsArabic ? "نظم المعلومات" : "Information Systems")</span>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="section-wrap work-section" id="work">
-    <div class="section-heading">
-        <div class="section-heading-copy">
-            <span class="section-eyebrow">@(Lang.IsArabic ? "أعمال مختارة" : "Selected work")</span>
-            <h2>@(Lang.IsArabic ? "مشاريع حقيقية" : "Proof in practice")</h2>
-        </div>
-        <p>@(Lang.IsArabic ? "مجموعة من المشاريع الفعلية — منصات عملاء حية، مشاريع تخرج، وأنظمة سطح مكتب." : "Delivered client platforms, graduation systems, and offline-first .NET applications.")</p>
-    </div>
-
-    <div class="project-grid">
-        @foreach (var project in projects)
-        {
-            <article class="project-card">
-                @if (!string.IsNullOrWhiteSpace(project.ImageUrl))
-                {
-                    <div class="project-art">
-                        <img class="project-cover"
-                             src="@ImageSource(project.ImageUrl)"
-                             alt="@(string.IsNullOrWhiteSpace(project.ImageAlt) ? $"Preview of {project.Title}" : project.ImageAlt)"
-                             loading="lazy" />
-                    </div>
-                }
-                <div class="project-body">
-                    <div class="project-info">
-                        <div>
-                            <span class="project-label">@(project.Period.Length > 0 ? project.Period : (Lang.IsArabic ? "مشروع" : "Project"))</span>
-                            <h3>@project.Title</h3>
-                        </div>
-                        <a class="round-link" href="projects/@project.Slug" aria-label="@(Lang.IsArabic ? $"عرض تفاصيل {project.Title}" : $"View {project.Title} details")">
-                            <span aria-hidden="true">↗</span>
-                        </a>
-                    </div>
-
-                    <p class="project-description">@project.Description</p>
-
-                    @if (project.TechStack.Length > 0)
+                <p class="hero-lead">
+                    @if (Lang.IsArabic)
                     {
-                        <div class="tag-row">
-                            @foreach (var tech in project.TechStack)
-                            {
-                                <span class="tech-tag">@tech</span>
-                            }
-                        </div>
+                        <span>حاصل على <strong>بكالوريوس التكنولوجيا في نظم المعلومات</strong> (جامعة بورسعيد) وخريج منحة <strong>DEPI</strong> لمسار ASP.NET. أبني واجهات برمجية موثوقة وتطبيقات ويب وقواعد بيانات SQL Server منظمة تخدم مشاريع حقيقية.</span>
                     }
-
-                    <div class="project-links">
-                        <a href="projects/@project.Slug">@(Lang.IsArabic ? "التفاصيل" : "Details") <span aria-hidden="true">↗</span></a>
-                        @if (!string.IsNullOrWhiteSpace(project.GithubUrl))
-                        {
-                            <a href="@project.GithubUrl" target="_blank" rel="noreferrer">@(Lang.IsArabic ? "الكود" : "Source") <span aria-hidden="true">↗</span></a>
-                        }
-                        @if (!string.IsNullOrWhiteSpace(project.DemoUrl))
-                        {
-                            <a href="@project.DemoUrl" target="_blank" rel="noreferrer">@(Lang.IsArabic ? "الموقع الحي" : "Live site") <span aria-hidden="true">↗</span></a>
-                        }
-                    </div>
-                </div>
-            </article>
-        }
-    </div>
-
-    <GitHubActivity />
-</section>
-
-<ArticlesSection />
-
-<section class="section-wrap about-section" id="about">
-    <div class="section-heading">
-        <div class="section-heading-copy">
-            <span class="section-eyebrow">@(Lang.IsArabic ? "عني" : "About")</span>
-            <h2>@(Lang.IsArabic ? "مهندس باك إند بتركيز عملي" : "Backend engineer, practical builder")</h2>
-        </div>
-        <span class="section-side-note">@(Lang.IsArabic ? "الإسكندرية، مصر · متاح للعمل الحضوري والريموت" : "Alexandria, Egypt · Open to remote & on-site roles")</span>
-    </div>
-
-    <div class="about-grid">
-        <div class="about-narrative">
-            <p class="about-lead">
-                @if (Lang.IsArabic)
-                {
-                    <span>أنا إبراهيم طارق، مطور باك إند متخصص في ASP.NET Core وC# وSQL Server، خريج مبادرة رواد مصر الرقمية (DEPI) وبكالوريوس نظم المعلومات من جامعة بورسعيد. أعمل حاليًا في مشاريع فريلانس حقيقية — من بينها منصة روافد (CMS مخصص يخدم أكثر من 2,000 مستخدم) وموقع مكتب الوكيل للمحاماة — إلى جانب بناء أنظمة .NET نظيفة وقابلة للصيانة. خلفيتي السابقة في الدعم الفني للأنظمة أكسبتني منهجية هادئة ودقيقة في تشخيص الأعطال وحل المشكلات التقنية.</span>
-                }
-                else
-                {
-                    <span>I'm Ibrahim Tarek, a Junior Backend Developer focused on ASP.NET Core, C#, EF Core, and SQL Server, with a B.Tech in Information Systems (Port Said University) and a 9-month ASP.NET track from DEPI. Alongside backend engineering, I actively deliver live freelance client platforms—including Rawafid Collective (a custom multilingual CMS serving 2,000+ users) and El Wakeel Law Firm. My earlier background in technical IT support gave me a methodical diagnostic habit that carries directly into debugging and writing dependable code.</span>
-                }
-            </p>
-            <div class="about-actions">
-                <a class="button button-primary" href="#contact">@(Lang.IsArabic ? "تواصل معي" : "Get in touch") <span aria-hidden="true">↗</span></a>
-                @if (!string.IsNullOrWhiteSpace(profile.ResumeUrl))
-                {
-                    <a class="button button-quiet" href="@profile.ResumeUrl" target="_blank" rel="noreferrer">@(Lang.IsArabic ? "تحميل السيرة الذاتية" : "Download CV") <span aria-hidden="true">↗</span></a>
-                }
-            </div>
-        </div>
-
-        <div class="about-pillars">
-            <div class="pillar-card">
-                <h3>@(Lang.IsArabic ? "تطبيقات وواجهات ASP.NET Core" : "ASP.NET Core & RESTful APIs")</h3>
-                <p>@(Lang.IsArabic ? "بناء تطبيقات MVC وWeb API مع المصادقة بـ ASP.NET Identity وJWT وبنية نظيفة — كما في Tech Xpress ومنصة التعليم." : "Layered MVC and Web API backends with ASP.NET Identity, JWT, and Clean Architecture—proven in Tech Xpress and the AI E-Learning Platform.")</p>
-            </div>
-            <div class="pillar-card">
-                <h3>@(Lang.IsArabic ? "قواعد البيانات وEF Core" : "SQL Server & EF Core")</h3>
-                <p>@(Lang.IsArabic ? "تصميم مخططات علائقية منظمة، استعلامات T-SQL، وتخزين محلي بـ SQLite لأنظمة سطح المكتب مثل DevERP." : "Normalized SQL Server schemas, T-SQL queries, and offline-first SQLite persistence with EF Core as built in DevERP.")</p>
-            </div>
-            <div class="pillar-card">
-                <h3>@(Lang.IsArabic ? "حلول CMS ومواقع العملاء" : "Custom CMS & Client Websites")</h3>
-                <p>@(Lang.IsArabic ? "تسليم منصات محتوى متعددة اللغات ومواقع شركات سريعة ومتجاوبة مثل روافد والوكيل للمحاماة." : "End-to-end delivery of multilingual custom CMS platforms and fast corporate sites, including Rawafid Collective and El Wakeel Law Firm.")</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="section-wrap experience-section" id="experience">
-    <div class="section-heading">
-        <div class="section-heading-copy">
-            <span class="section-eyebrow">@(Lang.IsArabic ? "الخبرة والتعليم" : "Experience & Education")</span>
-            <h2>@(Lang.IsArabic ? "المسار المهني والأكاديمي" : "Experience & Education")</h2>
-        </div>
-    </div>
-
-    <div class="timeline">
-        @foreach (var item in experience)
-        {
-            <article class="timeline-item">
-                <div class="timeline-date">@item.Period</div>
-                <div class="timeline-content">
-                    <div>
-                        <span class="timeline-type">@item.Type</span>
-                        <h3>@item.Role</h3>
-                        <p class="timeline-org">@item.Company · @item.Location</p>
-                    </div>
-                    <ul>
-                        @foreach (var point in item.Highlights)
-                        {
-                            <li>@point</li>
-                        }
-                    </ul>
-                    @if (item.Technologies.Length > 0)
+                    else
                     {
-                        <div class="tag-row">
-                            @foreach (var tech in item.Technologies)
-                            {
-                                <span class="tech-tag">@tech</span>
-                            }
-                        </div>
+                        <span>Holding a <strong>Bachelor of Technology in Information Systems</strong> (Port Said University) and a 9-month <strong>DEPI</strong> ASP.NET track graduate. I build reliable RESTful APIs, clean .NET backends, and structured SQL Server databases for real-world products.</span>
                     }
+                </p>
+
+                <div class="hero-actions">
+                    <a class="button button-primary" href="book-a-call">
+                        <span>@(Lang.IsArabic ? "احجز استشارة مجانية" : "Free Consultation")</span>
+                        <span class="arrow-icon" aria-hidden="true">@(Lang.IsArabic ? "←" : "→")</span>
+                    </a>
+                    <a class="button button-outline" href="#services">
+                        <span>@(Lang.IsArabic ? "استكشف خدماتي" : "Explore my services")</span>
+                    </a>
                 </div>
-            </article>
-        }
+
+                <p class="hero-note">
+                    @(Lang.IsArabic
+                        ? "الإسكندرية، مصر · متاح لوظائف الباك إند (حضوري / عن بُعد) ومشاريع الفريلانس المختارة."
+                        : "Alexandria, Egypt · Open to full-time .NET backend roles (on-site / remote) & selective freelance projects.")
+                </p>
+            </div>
+
+            <div class="hero-portrait-col">
+                <div class="hero-portrait-frame">
+                    <img src="images/ibrahim.jpg"
+                         alt="@(Lang.IsArabic ? "صورة شخصية لإبراهيم طارق، مطور باك إند ASP.NET Core" : "Portrait of Ibrahim Tarek, Junior Backend Developer")"
+                         class="hero-portrait-img"
+                         width="520"
+                         height="572" />
+                </div>
+                <div class="hero-portrait-caption">
+                    <div class="hero-portrait-meta">
+                        <strong>@(Lang.IsArabic ? "إبراهيم طارق" : "Ibrahim Tarek")</strong>
+                        <span>@(Lang.IsArabic ? "مطور باك إند · ASP.NET Core و C#" : "Junior Backend Developer · ASP.NET Core")</span>
+                    </div>
+                    <a class="link-underline" href="#about">
+                        <span>@(Lang.IsArabic ? "تعرّف على إبراهيم" : "Meet Ibrahim")</span>
+                        <span class="arrow-icon" aria-hidden="true">@(Lang.IsArabic ? "←" : "→")</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-stats-band reveal">
+            <div class="hero-stats-grid">
+                <div class="hero-stat">
+                    <span class="hero-stat-num">2,000<span>+</span></span>
+                    <span class="hero-stat-label">@(Lang.IsArabic ? "مستخدم على منصة عميل حية (روافد)" : "Users on live client CMS (RAWAFID)")</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-num">@projects.Count.ToString("00")</span>
+                    <span class="hero-stat-label">@(Lang.IsArabic ? "مشاريع موثّقة ومسلّمة" : "Documented projects shipped")</span>
+                </div>
+                <div class="hero-stat">
+                    <span class="hero-stat-num">@(Lang.IsArabic ? "امتياز" : "Excellent")</span>
+                    <span class="hero-stat-label">@(Lang.IsArabic ? "مشروعا تخرج DEPI والجامعة" : "DEPI & University graduation projects")</span>
+                </div>
+            </div>
+            <div class="hero-tagline-box">
+                @(Lang.IsArabic
+                    ? "كود .NET نظيف وقابل للصيانة، تواصل مباشر وواضح، وتسليم حقيقي بدون مبالغة أو تعقيد غير ضروري."
+                    : "Clean, maintainable .NET backends, direct communication, and honest delivery—built to stay reliable long after launch.")
+            </div>
+        </div>
     </div>
 </section>
 
-<section class="stack-band" id="skills">
+@* ==================== 2. SERVICES ("Build. Maintain. Learn.") ==================== *@
+<section class="band band-white" id="services">
     <div class="section-wrap">
-        <div class="section-heading">
-            <div class="section-heading-copy">
-                <span class="section-eyebrow">@(Lang.IsArabic ? "المهارات" : "Skills")</span>
-                <h2>@(Lang.IsArabic ? "الأدوات والتقنيات الأساسية" : "Core stack & practical tools")</h2>
+        <div class="section-header-split reveal">
+            <div>
+                <span class="eyebrow">@(Lang.IsArabic ? "الخدمات" : "SERVICES")</span>
+                <h2>@(Lang.IsArabic ? "ابنِ. حافظ. تعلّم." : "Build. Maintain. Learn.")</h2>
             </div>
-            <p>@(Lang.IsArabic ? "التقنيات التي أستخدمها فعليًا في مشاريعي وأستطيع مناقشتها بثقة في المقابلات التقنية." : "Technologies I actively use in projects and can defend in technical interviews.")</p>
+            <p>
+                @(Lang.IsArabic
+                    ? "سواء كنت تحتاج بناء نظام باك إند جديد بـ .NET، أو متابعة وصيانة مستمرة لموقعك، أو تعلم بناء أنظمة عملية — إليك كيف يمكنني مساعدتك."
+                    : "Whether you need a custom .NET backend built from scratch, ongoing technical care to keep your platform healthy, or practical backend training—here is how we can work together.")
+            </p>
         </div>
 
-        <div class="skill-categories">
-            @foreach (var group in skills.GroupBy(s => s.Category))
-            {
-                <div class="skill-group">
-                    <div class="skill-group-heading">
-                        <h3>@TranslateCategory(group.Key)</h3>
-                        <span class="skill-count">@group.Count().ToString("00")</span>
-                    </div>
-                    <div class="skill-list">
-                        @foreach (var skill in group)
-                        {
-                            <span class="skill-chip">@skill.Name</span>
-                        }
+        <div class="services-grid">
+            <a href="book-a-call" class="service-card reveal">
+                <div class="service-card-media">
+                    <img src="images/projects/tech-xpress.png"
+                         alt="@(Lang.IsArabic ? "تطوير أنظمة الباك إند وواجهات البرمجة بـ .NET" : "Custom ASP.NET Core backend and API development")"
+                         loading="lazy" />
+                </div>
+                <div class="service-card-body">
+                    <span class="service-card-eyebrow">@(Lang.IsArabic ? "ابنِ نظامك" : "BUILD YOUR SYSTEM")</span>
+                    <h3>@(Lang.IsArabic ? "تطوير الباك إند المخصص (.NET)" : "Custom Backend Development (.NET)")</h3>
+                    <p>@(Lang.IsArabic ? "تطوير تطبيقات ASP.NET Core وواجهات RESTful APIs وقواعد بيانات SQL Server ولوحات تحكم مخصصة بمعمارية نظيفة." : "Tailored ASP.NET Core applications, RESTful APIs, relational SQL Server schemas, and custom dashboards built with Clean Architecture.")</p>
+                    <span class="service-card-meta">@(Lang.IsArabic ? "واجهات API · لوحات تحكم · تكامل أنظمة" : "APIs, dashboards, integrations")</span>
+                    <div class="service-card-footer">
+                        <span>@(Lang.IsArabic ? "ناقش مشروعك" : "Discuss your project")</span>
+                        <span class="arrow-icon" aria-hidden="true">@(Lang.IsArabic ? "←" : "→")</span>
                     </div>
                 </div>
-            }
+            </a>
+
+            <a href="maintenance" class="service-card reveal">
+                <div class="service-card-media">
+                    <div class="service-card-visual">
+                        <span class="service-visual-tag">@(Lang.IsArabic ? "دعم فني مستمر" : "ONGOING CARE")</span>
+                        <div class="service-visual-lines">
+                            <span class="service-visual-title">@(Lang.IsArabic ? "تحديثات · نسخ احتياطي · أمان" : "Updates · Backups · Security")</span>
+                            <span class="service-visual-sub">uptime · patching · db-restore</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-card-body">
+                    <span class="service-card-eyebrow">@(Lang.IsArabic ? "حافظ على استقراره" : "KEEP IT RUNNING")</span>
+                    <h3>@(Lang.IsArabic ? "خدمة الرعاية والصيانة [الاسم قيد التحديد]" : "Care Plan [Name TBD]")</h3>
+                    <p>@(Lang.IsArabic ? "دعم فني مستمر، تحديثات دورية، نسخ احتياطي لقواعد البيانات، مراقبة الأمان وحل المشكلات — أكثر من مجرد صيانة شكلية." : "Ongoing technical support, runtime and dependency updates, database backups, security checks, and issue resolution—not just surface maintenance.")</p>
+                    <span class="service-card-meta">@(Lang.IsArabic ? "ابتداءً من [السعر يحدده إبراهيم] / ربع سنوي" : "From [Price TBD] / quarter")</span>
+                    <div class="service-card-footer">
+                        <span>@(Lang.IsArabic ? "استكشف خطة الصيانة" : "Explore Care Plan")</span>
+                        <span class="arrow-icon" aria-hidden="true">@(Lang.IsArabic ? "←" : "→")</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="courses" class="service-card reveal">
+                <div class="service-card-media">
+                    <div class="service-card-visual">
+                        <span class="service-visual-tag">@(Lang.IsArabic ? "قيد التطوير" : "IN DEVELOPMENT")</span>
+                        <div class="service-visual-lines">
+                            <span class="service-visual-title">@(Lang.IsArabic ? "مشاريع .NET عملية مع أدوات AI" : "Practical .NET + AI Workflows")</span>
+                            <span class="service-visual-sub">C# · ASP.NET Core · EF Core</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-card-body">
+                    <span class="service-card-eyebrow">@(Lang.IsArabic ? "تعلّم البناء" : "LEARN TO BUILD")</span>
+                    <h3>@(Lang.IsArabic ? "دورات تطوير الباك إند" : "Backend Dev Courses")</h3>
+                    <p>@(Lang.IsArabic ? "محتوى عملي يركز على بناء مشاريع .NET وASP.NET Core حقيقية مع الاستفادة المسؤولة من أدوات الذكاء الاصطناعي في سير العمل." : "Hands-on backend training focused on real .NET and ASP.NET Core projects paired with practical AI-assisted development workflows.")</p>
+                    <span class="service-card-meta">@(Lang.IsArabic ? "قريبًا" : "Coming soon")</span>
+                    <div class="service-card-footer">
+                        <span>@(Lang.IsArabic ? "انضم لقائمة الانتظار" : "Join the waiting list")</span>
+                        <span class="arrow-icon" aria-hidden="true">@(Lang.IsArabic ? "←" : "→")</span>
+                    </div>
+                </div>
+            </a>
         </div>
     </div>
 </section>
 
-<CertificatesSection />
-
-@if (testimonials.Count > 0)
-{
-    <section class="section-wrap testimonials-section" id="testimonials">
-        <div class="section-heading">
-            <div class="section-heading-copy">
-                <span class="section-eyebrow">@(Lang.IsArabic ? "التوصيات" : "Testimonials")</span>
-                <h2>@(Lang.IsArabic ? "آراء المشرفين والعملاء" : "What mentors & clients say")</h2>
+@* ==================== 3. SELECTED WORK ==================== *@
+<section class="band band-offwhite band-border-top" id="work">
+    <div class="section-wrap">
+        <div class="section-header-split reveal">
+            <div>
+                <span class="eyebrow">@(Lang.IsArabic ? "أعمال مختارة" : "SELECTED WORK")</span>
+                <h2>@(Lang.IsArabic ? "مشاريع حقيقية موثّقة" : "Real systems shipped")</h2>
             </div>
-            <p>@(Lang.IsArabic ? "توصيات مباشرة من مشرفين أكاديميين ومدربين وعملاء مشاريع حقيقية." : "Direct feedback from project supervisors, instructors, and freelance clients.")</p>
+            <p>
+                @(Lang.IsArabic
+                    ? "مشاريع فعلية تشمل منصات عملاء حية، ومشاريع تخرج بتقدير امتياز، وتطبيقات سطح مكتب بـ .NET."
+                    : "Production freelance client platforms, top-graded graduation projects, and offline-first .NET applications.")
+            </p>
         </div>
 
-        <div class="testimonials-grid">
-            @foreach (var testimonial in testimonials)
+        <div class="work-grid">
+            @foreach (var project in projects)
             {
-                <article class="testimonial-card">
-                    <div class="testimonial-card-header">
-                        <span class="testimonial-badge">@testimonial.Relationship · @testimonial.Project</span>
-                        <span class="testimonial-date">@testimonial.Date</span>
-                    </div>
+                <article class="work-card reveal">
+                    @if (!string.IsNullOrWhiteSpace(project.ImageUrl))
+                    {
+                        <a class="work-card-media" href="projects/@project.Slug" aria-label="@(Lang.IsArabic ? $"تفاصيل {project.Title}" : $"{project.Title} details")">
+                            <img src="@ImageSource(project.ImageUrl)"
+                                 alt="@(string.IsNullOrWhiteSpace(project.ImageAlt) ? $"Preview of {project.Title}" : project.ImageAlt)"
+                                 loading="lazy" />
+                        </a>
+                    }
+                    <div class="work-card-body">
+                        <span class="work-card-period">@(project.Period.Length > 0 ? project.Period : (Lang.IsArabic ? "مشروع" : "PROJECT"))</span>
+                        <h3>@project.Title</h3>
+                        <p>@project.Description</p>
 
-                    <blockquote class="testimonial-quote">@testimonial.Quote</blockquote>
+                        @if (project.TechStack.Length > 0)
+                        {
+                            <div class="tag-row">
+                                @foreach (var tech in project.TechStack)
+                                {
+                                    <span class="tech-tag">@tech</span>
+                                }
+                            </div>
+                        }
 
-                    <div class="testimonial-footer">
-                        <div class="testimonial-avatar" aria-hidden="true">
-                            @GetInitials(testimonial.Author)
-                        </div>
-                        <div class="testimonial-meta">
-                            <strong class="testimonial-name">@testimonial.Author</strong>
-                            <span class="testimonial-role">@testimonial.Role</span>
-                            <span class="testimonial-company">@testimonial.Company</span>
+                        <div class="work-card-links">
+                            <a href="projects/@project.Slug">
+                                <span>@(Lang.IsArabic ? "التفاصيل" : "Details")</span>
+                                <span class="arrow-icon" aria-hidden="true">@(Lang.IsArabic ? "←" : "→")</span>
+                            </a>
+                            @if (!string.IsNullOrWhiteSpace(project.GithubUrl))
+                            {
+                                <a href="@project.GithubUrl" target="_blank" rel="noreferrer">
+                                    <span>@(Lang.IsArabic ? "الكود" : "Source")</span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(project.DemoUrl))
+                            {
+                                <a href="@project.DemoUrl" target="_blank" rel="noreferrer">
+                                    <span>@(Lang.IsArabic ? "الموقع الحي" : "Live site")</span>
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                            }
                         </div>
                     </div>
                 </article>
             }
         </div>
+
+        <GitHubActivity />
+    </div>
+</section>
+
+@* ==================== 4. TRUSTED BY / REAL CLIENTS STRIP ==================== *@
+<section class="band band-white band-border-y clients-strip" aria-label="@(Lang.IsArabic ? "عملاء حقيقيون" : "Real clients")">
+    <div class="container">
+        <div class="clients-strip-inner reveal">
+            <span class="clients-strip-label">@(Lang.IsArabic ? "موثوق به من عملاء حقيقيين" : "DELIVERED FOR REAL CLIENTS")</span>
+            <div class="clients-logos">
+                <a href="projects/rawafid" class="client-wordmark">
+                    <strong>RAWAFID</strong>
+                    <span>@(Lang.IsArabic ? "منصة CMS مخصصة · +2,000 مستخدم" : "Custom CMS Platform · 2,000+ Users")</span>
+                </a>
+                <a href="projects/el-wakeel" class="client-wordmark">
+                    <strong>El Wakeel</strong>
+                    <span>@(Lang.IsArabic ? "موقع مكتب الوكيل للمحاماة" : "Law Firm Corporate Website")</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ==================== 5. PROCESS 01-06 ==================== *@
+<section class="band band-mint" id="process">
+    <div class="section-wrap">
+        <div class="section-header-split reveal">
+            <div>
+                <span class="eyebrow">@(Lang.IsArabic ? "منهجية العمل" : "THE PROCESS")</span>
+                <h2>@(Lang.IsArabic ? "من الفكرة إلى التشغيل المستقر في 6 خطوات" : "From first call to stable launch in 6 steps")</h2>
+            </div>
+            <p>
+                @(Lang.IsArabic
+                    ? "خطوات واضحة ومباشرة بدون غموض، بحيث تعرف دائمًا أين وصل المشروع وما هي الخطوة التالية."
+                    : "A transparent, structured workflow so you always know what is being built, why it matters, and what comes next.")
+            </p>
+        </div>
+
+        <div class="process-grid">
+            <article class="process-step reveal">
+                <span class="process-num">01</span>
+                <h3>@(Lang.IsArabic ? "استشارة مجانية" : "Free Consultation")</h3>
+                <p>@(Lang.IsArabic ? "نناقش أهداف مشروعك أو متطلبات الوظيفة، والقيود التقنية، ونحدد إن كنا مناسبين للعمل معًا." : "We discuss your goals, technical constraints, and timeline to confirm the right direction with zero pressure.")</p>
+            </article>
+            <article class="process-step reveal">
+                <span class="process-num">02</span>
+                <h3>@(Lang.IsArabic ? "التخطيط والمعمارية" : "Planning")</h3>
+                <p>@(Lang.IsArabic ? "تحديد نطاق العمل، تصميم مخطط قاعدة البيانات، وتقسيم المهام لمراحل واضحة وقابلة للقياس." : "Defining scope, relational database schema, API contracts, and clear milestones before writing code.")</p>
+            </article>
+            <article class="process-step reveal">
+                <span class="process-num">03</span>
+                <h3>@(Lang.IsArabic ? "التصميم والبناء" : "Design & Build")</h3>
+                <p>@(Lang.IsArabic ? "كتابة كود ASP.NET Core وC# نظيف ومنظم مع تحديثات مستمرة ومراجعات دورية للتقدم." : "Implementing clean ASP.NET Core and C# layers with EF Core and SQL Server, sharing regular progress updates.")</p>
+            </article>
+            <article class="process-step reveal">
+                <span class="process-num">04</span>
+                <h3>@(Lang.IsArabic ? "الاختبار والمراجعة" : "Testing")</h3>
+                <p>@(Lang.IsArabic ? "التحقق من حالات الخطأ، الأمان، سرعة الاستعلامات، وتجربة الاستخدام الفعلية قبل النشر." : "Verifying edge cases, authentication, SQL query behavior, and end-to-end flows before going live.")</p>
+            </article>
+            <article class="process-step reveal">
+                <span class="process-num">05</span>
+                <h3>@(Lang.IsArabic ? "الإطلاق والتسليم" : "Launch")</h3>
+                <p>@(Lang.IsArabic ? "نشر منظم للنظام مع توثيق واضح للإعدادات والاعتمادات بحيث يسهل تشغيله وإدارته." : "Smooth deployment with clean configuration notes and handover documentation so your team stays in control.")</p>
+            </article>
+            <article class="process-step reveal">
+                <span class="process-num">06</span>
+                <h3>@(Lang.IsArabic ? "الدعم والمتابعة" : "Ongoing Support")</h3>
+                <p>@(Lang.IsArabic ? "متابعة ما بعد الإطلاق عبر التحديثات الدورية، النسخ الاحتياطي، وحل أي مشكلة تظهر بسرعة." : "Post-launch care with updates, backups, and dependable support whenever your system evolves.")</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+@* ==================== 6. WORK PHILOSOPHY ==================== *@
+<section class="band band-white band-border-top" id="philosophy">
+    <div class="section-wrap">
+        <div class="philosophy-panel reveal">
+            <p class="philosophy-quote">
+                @if (Lang.IsArabic)
+                {
+                    <span>الكود الجيد ليس الأكثر تعقيدًا — بل الكود الذي <em>يحل المشكلة بوضوح</em> ويسهل صيانته بعد ستة أشهر.</span>
+                }
+                else
+                {
+                    <span>Good backend software isn't the most complex—it is the code that <em>solves the real problem clearly</em> and stays easy to maintain six months later.</span>
+                }
+            </p>
+            <p class="philosophy-sub">
+                @(Lang.IsArabic
+                    ? "أفضل الحلول العملية الموثوقة على الاستعراض التقني. كل طبقة في النظام لها سبب واضح، وكل رقم أو ادعاء مبني على واقع حقيقي."
+                    : "I choose practical reliability over over-engineering. Every layer earns its place, every query is written deliberately, and communication stays straightforward.")
+            </p>
+        </div>
+
+        <div class="philosophy-grid">
+            <article class="philosophy-item reveal">
+                <span class="icon-badge" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </span>
+                <h3>@(Lang.IsArabic ? "الوضوح قبل التعقيد" : "Clarity over cleverness")</h3>
+                <p>@(Lang.IsArabic ? "كود مقروء ومباشر يسهل على أي مطور في الفريق فهمه وتطويره بدون مفاجآت." : "Readable, well-structured C# that any teammate can pick up and extend without guesswork.")</p>
+            </article>
+            <article class="philosophy-item reveal">
+                <span class="icon-badge" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                </span>
+                <h3>@(Lang.IsArabic ? "البيانات أولًا" : "Data integrity first")</h3>
+                <p>@(Lang.IsArabic ? "تصميم جداول وعلاقات SQL Server صحيحة من البداية يمنع معظم مشاكل الأداء لاحقًا." : "Normalized schemas, clean constraints, and intentional EF Core queries prevent most bugs before they happen.")</p>
+            </article>
+            <article class="philosophy-item reveal">
+                <span class="icon-badge" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                </span>
+                <h3>@(Lang.IsArabic ? "تشخيص هادئ ودقيق" : "Calm debugging")</h3>
+                <p>@(Lang.IsArabic ? "خلفيتي في الدعم الفني علمتني الوصول لجذر المشكلة بهدوء بدل الحلول المؤقتة." : "My IT support background trained me to isolate root causes methodically instead of applying fragile patches.")</p>
+            </article>
+            <article class="philosophy-item reveal">
+                <span class="icon-badge" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                </span>
+                <h3>@(Lang.IsArabic ? "الصدق في الالتزام" : "Honest commitments")</h3>
+                <p>@(Lang.IsArabic ? "أوضح ما أستطيع تسليمه بدقة، وأبلغ مبكرًا بأي مقايضة تقنية أو جدول زمني." : "Clear expectations, realistic timelines, and early visibility on trade-offs—no inflated claims.")</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+@* ==================== 7. MY APPROACH (Dark Teal 2-Col) ==================== *@
+<section class="band band-dark" id="approach">
+    <div class="section-wrap">
+        <div class="section-header-split reveal">
+            <div>
+                <span class="eyebrow">@(Lang.IsArabic ? "أسلوبي في التنفيذ" : "MY APPROACH")</span>
+                <h2>@(Lang.IsArabic ? "كيف أعمل، وما الذي تحصل عليه" : "How I work, and what you get")</h2>
+            </div>
+            <p>
+                @(Lang.IsArabic
+                    ? "تركيز عملي على بناء باك إند يعتمد عليه — واضح في بنيته، سهل في توثيقه، ومستقر في التشغيل."
+                    : "A disciplined backend engineering workflow aimed at one outcome: dependable software that works cleanly in production.")
+            </p>
+        </div>
+
+        <div class="approach-grid">
+            <div class="reveal">
+                <h3 class="approach-col-title">@(Lang.IsArabic ? "كيف أعمل" : "How I Work")</h3>
+                <div class="approach-list">
+                    <div class="approach-row">
+                        <span class="approach-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        </span>
+                        <div>
+                            <h3>@(Lang.IsArabic ? "تواصل مباشر بدون وسطاء" : "Direct, clear communication")</h3>
+                            <p>@(Lang.IsArabic ? "تتحدث مباشرة مع المطور الذي يكتب الكود — تحديثات واضحة وأسئلة تقنية في وقتها." : "You work directly with the developer writing your code—fast feedback loops and honest progress updates.")</p>
+                        </div>
+                    </div>
+                    <div class="approach-row">
+                        <span class="approach-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </span>
+                        <div>
+                            <h3>@(Lang.IsArabic ? "بنية ASP.NET Core نظيفة ومنظمة" : "Layered ASP.NET Core architecture")</h3>
+                            <p>@(Lang.IsArabic ? "فصل واضح بين الواجهات، منطق الأعمال، والبيانات مع التحقق من المدخلات والمصادقة." : "Clean separation between endpoints, business logic, and EF Core persistence with proper validation and auth.")</p>
+                        </div>
+                    </div>
+                    <div class="approach-row">
+                        <span class="approach-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                        </span>
+                        <div>
+                            <h3>@(Lang.IsArabic ? "تسليم مرحلي قابل للمراجعة" : "Incremental, verifiable milestones")</h3>
+                            <p>@(Lang.IsArabic ? "تستلم أجزاء شغالة أولًا بأول بدل الانتظار حتى نهاية المشروع لاكتشاف المفاجآت." : "Working deliverables at every milestone so requirements stay aligned before final handover.")</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal">
+                <h3 class="approach-col-title">@(Lang.IsArabic ? "النتيجة" : "The Result")</h3>
+                <div class="approach-list">
+                    <div class="approach-row">
+                        <span class="approach-num">01</span>
+                        <div>
+                            <h3>@(Lang.IsArabic ? "واجهات API موثوقة" : "Reliable APIs")</h3>
+                            <p>@(Lang.IsArabic ? "نقاط نهاية واضحة، معالجة أخطاء متسقة، واستجابات متوقعة تسهل ربط أي واجهة أمامية." : "Predictable REST endpoints, consistent error handling, and clean DTO contracts ready for any frontend.")</p>
+                        </div>
+                    </div>
+                    <div class="approach-row">
+                        <span class="approach-num">02</span>
+                        <div>
+                            <h3>@(Lang.IsArabic ? "طبقة بيانات نظيفة" : "Clean data layer")</h3>
+                            <p>@(Lang.IsArabic ? "مخطط SQL Server منظم واستعلامات EF Core مضبوطة بدون استعلامات مكررة غير ضرورية." : "Structured SQL Server tables, migrations, and lean EF Core queries free of accidental N+1 bottlenecks.")</p>
+                        </div>
+                    </div>
+                    <div class="approach-row">
+                        <span class="approach-num">03</span>
+                        <div>
+                            <h3>@(Lang.IsArabic ? "موثّق وسهل الفهم" : "Documented")</h3>
+                            <p>@(Lang.IsArabic ? "توثيق Swagger/OpenAPI وإرشادات تشغيل واضحة بحيث لا يعتمد المشروع على ذاكرة شخص واحد." : "Swagger/OpenAPI documentation and clear setup instructions so your codebase is never a black box.")</p>
+                        </div>
+                    </div>
+                    <div class="approach-row">
+                        <span class="approach-num">04</span>
+                        <div>
+                            <h3>@(Lang.IsArabic ? "قابل للدعم والتوسع" : "Supportable")</h3>
+                            <p>@(Lang.IsArabic ? "كود جاهز للتحديث والنسخ الاحتياطي والنمو المستقبلي بدون إعادة كتابة من الصفر." : "Code structured for smooth updates, backups, and future features without costly rewrites.")</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* ==================== 8. WRITTEN TESTIMONIALS DRAG CAROUSEL ==================== *@
+@if (testimonials.Count > 0)
+{
+    <section class="band band-mint" id="testimonials" data-carousel-root>
+        <div class="section-wrap">
+            <div class="section-header-split reveal">
+                <div>
+                    <span class="eyebrow">@(Lang.IsArabic ? "التوصيات" : "TESTIMONIALS")</span>
+                    <h2>@(Lang.IsArabic ? "آراء المشرفين والعملاء" : "What mentors & clients say")</h2>
+                </div>
+                <p>
+                    @(Lang.IsArabic
+                        ? "شهادات مكتوبة من مشرفين أكاديميين ومدربين وعملاء مشاريع فعلية."
+                        : "Written feedback from academic supervisors, instructors, and real freelance clients.")
+                </p>
+            </div>
+
+            <div class="carousel-track" data-drag-carousel tabindex="0" aria-label="@(Lang.IsArabic ? "شريط التوصيات" : "Testimonials carousel")">
+                @foreach (var item in testimonials)
+                {
+                    var isExpanded = expandedTestimonials.Contains(item.Author);
+                    var isLong = item.Quote.Length > 210;
+                    var shownQuote = isLong && !isExpanded ? item.Quote[..210].TrimEnd() + "…" : item.Quote;
+
+                    <article class="testimonial-card">
+                        <div class="testimonial-stars" aria-label="5 out of 5 stars">
+                            <span aria-hidden="true">★★★★★</span>
+                        </div>
+
+                        <blockquote class="testimonial-quote">“@shownQuote”</blockquote>
+
+                        @if (isLong)
+                        {
+                            <button type="button"
+                                    class="testimonial-expand-btn"
+                                    @onclick="() => ToggleTestimonial(item.Author)">
+                                @(isExpanded
+                                    ? (Lang.IsArabic ? "عرض أقل" : "Show less")
+                                    : (Lang.IsArabic ? "قراءة النص الكامل" : "Read full quote"))
+                            </button>
+                        }
+
+                        <div class="testimonial-footer">
+                            <div class="testimonial-avatar" aria-hidden="true">@GetInitials(item.Author)</div>
+                            <div class="testimonial-meta">
+                                <strong class="testimonial-name">@item.Author</strong>
+                                <span class="testimonial-role">@item.Role · @item.Company</span>
+                                <span class="testimonial-role">@item.Project (@item.Date)</span>
+                            </div>
+                        </div>
+                    </article>
+                }
+            </div>
+
+            <div class="carousel-controls">
+                <div class="carousel-progress-wrap">
+                    <span class="carousel-drag-hint">@(Lang.IsArabic ? "اسحب للاستكشاف" : "DRAG TO EXPLORE")</span>
+                    <div class="carousel-progress-track" aria-hidden="true">
+                        <span class="carousel-progress-bar" data-carousel-progress></span>
+                    </div>
+                </div>
+                <div class="carousel-nav-btns">
+                    <button type="button" class="carousel-arrow-btn" data-carousel-prev aria-label="@(Lang.IsArabic ? "السابق" : "Previous testimonial")">
+                        <span aria-hidden="true">@(Lang.IsArabic ? "→" : "←")</span>
+                    </button>
+                    <button type="button" class="carousel-arrow-btn" data-carousel-next aria-label="@(Lang.IsArabic ? "التالي" : "Next testimonial")">
+                        <span aria-hidden="true">@(Lang.IsArabic ? "←" : "→")</span>
+                    </button>
+                </div>
+            </div>
+        </div>
     </section>
 }
 
-<section class="section-wrap newsletter-section" id="newsletter">
-    <NewsletterForm />
-</section>
+@* ==================== 9. ARTICLES LATEST 3 ==================== *@
+<div class="band band-white band-border-top">
+    <ArticlesSection />
+</div>
 
-<section class="section-wrap contact-section" id="contact">
-    <div class="section-heading">
-        <div class="section-heading-copy">
-            <span class="section-eyebrow">@(Lang.IsArabic ? "تواصل معي" : "Contact")</span>
-            <h2>@(Lang.IsArabic ? "عندك فرصة أو مشروع؟ تواصل معي" : "Have a role or project? Let's talk")</h2>
-        </div>
-        <span class="section-side-note">@(Lang.IsArabic ? "متاح لوظائف الباك إند ومشاريع الفريلانس" : "Open to backend roles & selective freelance")</span>
-    </div>
-
-    <div class="contact-layout">
-        <div class="contact-copy">
-            <p>@(Lang.IsArabic ? "متاح لوظائف Junior Backend Developer (.NET / ASP.NET Core) في مصر أو ريموت، ومشاريع فريلانس مختارة." : "Open to full-time Junior Backend Developer (.NET / ASP.NET Core) roles in Egypt or remote, plus selective freelance projects.")</p>
-
-            <div class="contact-booking-callout">
-                <span>@(Lang.IsArabic ? "تفضل مكالمة سريعة؟" : "Prefer a quick call?")</span>
-                <a class="button button-primary" href="book-a-call">
-                    @(Lang.IsArabic ? "احجز مكالمة" : "Book a call") <span aria-hidden="true">↗</span>
-                </a>
+@* ==================== 10. ABOUT + EXPERIENCE + SKILLS + CERTIFICATES ==================== *@
+<section class="band band-offwhite band-border-top" id="about">
+    <div class="section-wrap">
+        <div class="about-layout">
+            <div class="about-photo-wrap reveal">
+                <span class="about-photo-accent" aria-hidden="true"></span>
+                <div class="about-photo-frame">
+                    <img src="images/ibrahim.jpg"
+                         alt="@(Lang.IsArabic ? "إبراهيم طارق — مطور باك إند" : "Ibrahim Tarek — Backend Developer")"
+                         loading="lazy"
+                         width="480"
+                         height="516" />
+                </div>
+                <div class="about-stat-card">
+                    <strong>2,000+ @(Lang.IsArabic ? "مستخدم" : "Users")</strong>
+                    <span>@(Lang.IsArabic ? "على منصة روافد الحية · عميل فريلانس فعلي" : "Served on RAWAFID · Live freelance client platform")</span>
+                </div>
             </div>
 
-            <div class="contact-methods">
+            <div class="about-copy reveal">
+                <span class="eyebrow eyebrow-bar">@(Lang.IsArabic ? "عني" : "ABOUT IBRAHIM")</span>
+                <h2>@(Lang.IsArabic ? "مطور باك إند عملي، يركز على البساطة والاعتمادية" : "A practical backend developer focused on dependable systems")</h2>
+                <p>
+                    @if (Lang.IsArabic)
+                    {
+                        <span>أنا إبراهيم طارق من الإسكندرية، حاصل على بكالوريوس التكنولوجيا في نظم المعلومات من جامعة بورسعيد (سبتمبر 2020 – يونيو 2024، تقدير جيد) وخريج منحة رواد مصر الرقمية DEPI في مسار ASP.NET (أكتوبر 2023 – يونيو 2024). أعمل حاليًا على تسليم منصات حقيقية لعملاء مثل روافد ومكتب الوكيل للمحاماة، إلى جانب بناء أنظمة .NET نظيفة. خلفيتي السابقة في الدعم الفني للأنظمة أكسبتني عادة تشخيص هادئة ودقيقة تنعكس مباشرة في كتابة وتتبع الكود.</span>
+                    }
+                    else
+                    {
+                        <span>I'm Ibrahim Tarek from Alexandria, Egypt. I hold a Bachelor of Technology in Information Systems from Port Said University (Sep 2020 – Jun 2024, Grade: Good) and completed the 9-month DEPI ASP.NET track (Oct 2023 – Jun 2024). Alongside backend engineering, I deliver live freelance client websites—including RAWAFID (a custom PHP/MySQL CMS serving 2,000+ users) and El Wakeel Law Firm. My earlier IT support background built a methodical debugging habit that carries directly into writing dependable code.</span>
+                    }
+                </p>
+
+                <div>
+                    <h3 class="sub-block-title" style="font-size: 1.125rem; margin-bottom: 12px;">
+                        @(Lang.IsArabic ? "لماذا تعمل معي؟" : "Why work with me")
+                    </h3>
+                    <ul class="check-list two-col">
+                        <li>
+                            <span class="check-icon" aria-hidden="true">✓</span>
+                            <span>@(Lang.IsArabic ? "أساس قوي في ASP.NET Core وC# وEF Core وSQL Server" : "Solid ASP.NET Core, C#, EF Core & SQL Server foundation")</span>
+                        </li>
+                        <li>
+                            <span class="check-icon" aria-hidden="true">✓</span>
+                            <span>@(Lang.IsArabic ? "خبرة فعلية في قيادة فرق (9 في DEPI و7 في مشروع التخرج)" : "Proven team leadership (team of 9 at DEPI, team of 7 at graduation)")</span>
+                        </li>
+                        <li>
+                            <span class="check-icon" aria-hidden="true">✓</span>
+                            <span>@(Lang.IsArabic ? "تسليم مشاريع حية لعملاء حقيقيين بمواعيد ملتزمة" : "Delivered live paid client platforms with dependable follow-through")</span>
+                        </li>
+                        <li>
+                            <span class="check-icon" aria-hidden="true">✓</span>
+                            <span>@(Lang.IsArabic ? "تواصل صادق بالعربية والإنجليزية بدون وعود مبالغ فيها" : "Honest bilingual (EN/AR) communication with zero fluff")</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="hero-actions">
+                    <a class="button button-primary" href="book-a-call">
+                        <span>@(Lang.IsArabic ? "احجز استشارة مجانية" : "Book a Free Consultation")</span>
+                        <span class="arrow-icon" aria-hidden="true">@(Lang.IsArabic ? "←" : "→")</span>
+                    </a>
+                    @if (!string.IsNullOrWhiteSpace(profile.ResumeUrl))
+                    {
+                        <a class="button button-outline" href="@profile.ResumeUrl" target="_blank" rel="noreferrer">
+                            <span>@(Lang.IsArabic ? "تحميل السيرة الذاتية (PDF)" : "Download CV (PDF)")</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        @* Experience & Education *@
+        <div class="credentials-block reveal" id="experience">
+            <h3 class="sub-block-title">@(Lang.IsArabic ? "الخبرة والتعليم" : "Experience & Education")</h3>
+            <div class="timeline">
+                @foreach (var item in experience)
+                {
+                    <article class="timeline-item">
+                        <span class="timeline-date">@item.Period</span>
+                        <h4>@item.Role</h4>
+                        <p class="timeline-org">@item.Company · @item.Location</p>
+                        <ul>
+                            @foreach (var point in item.Highlights)
+                            {
+                                <li>@point</li>
+                            }
+                        </ul>
+                    </article>
+                }
+            </div>
+        </div>
+
+        @* Equal-Height Skills Cards (Zero Empty Space) *@
+        <div class="credentials-block reveal" id="skills">
+            <h3 class="sub-block-title">@(Lang.IsArabic ? "المهارات الأساسية" : "Core Technical Stack")</h3>
+            <div class="skill-categories">
+                @foreach (var group in skills.GroupBy(s => s.Category))
+                {
+                    <div class="skill-group">
+                        <div class="skill-group-heading">
+                            <h4>@TranslateCategory(group.Key)</h4>
+                            <span class="skill-count">@group.Count().ToString("00")</span>
+                        </div>
+                        <div class="skill-list">
+                            @foreach (var skill in group)
+                            {
+                                <span class="skill-chip">@skill.Name</span>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        @* Verified Certificates (DEPI & Udemy .NET) *@
+        <div class="credentials-block reveal" id="certifications">
+            <CertificatesSection />
+        </div>
+    </div>
+</section>
+
+@* ==================== 11. FREE CONSULTATION (Dark Teal Band) ==================== *@
+<section class="band band-dark" id="consultation">
+    <div class="section-wrap">
+        <div class="section-header-split reveal">
+            <div>
+                <span class="eyebrow">@(Lang.IsArabic ? "استشارة مجانية" : "FREE CONSULTATION")</span>
+                <h2>@(Lang.IsArabic ? "لنتحدث عن مشروعك أو الدور الوظيفي قبل أي التزام" : "Let's talk through your project or role—zero commitment")</h2>
+            </div>
+            <p>
+                @(Lang.IsArabic
+                    ? "مكالمة تعريفية مباشرة لمراجعة المتطلبات التقنية، أو مناقشة فرصة عمل في تطوير الباك إند، والخروج بخطوات عملية واضحة."
+                    : "A focused introductory call to discuss your backend requirements, technical architecture, or hiring needs and agree on clear next steps.")
+            </p>
+        </div>
+
+        <div class="consult-grid">
+            <div class="consult-card reveal">
+                <h3>@(Lang.IsArabic ? "هذه المكالمة مناسبة لك إذا كنت:" : "This Is For You If")</h3>
+                <ul class="check-list">
+                    <li>
+                        <span class="check-icon" aria-hidden="true">✓</span>
+                        <span>@(Lang.IsArabic ? "تبحث عن مطور Junior Backend Developer (.NET / ASP.NET Core) لفريقك." : "You are hiring a Junior Backend Developer (.NET / ASP.NET Core) for your engineering team.")</span>
+                    </li>
+                    <li>
+                        <span class="check-icon" aria-hidden="true">✓</span>
+                        <span>@(Lang.IsArabic ? "تحتاج بناء واجهة برمجية (API) أو موقع أو لوحة إدارة مخصصة لعملك." : "You need a custom web backend, REST API, or tailored CMS built cleanly from scratch.")</span>
+                    </li>
+                    <li>
+                        <span class="check-icon" aria-hidden="true">✓</span>
+                        <span>@(Lang.IsArabic ? "لديك موقع قائم وتريد خطة رعاية وتحديثات ونسخ احتياطي منتظمة." : "You have an existing website and want ongoing updates, backups, and dependable technical care.")</span>
+                    </li>
+                    <li>
+                        <span class="check-icon" aria-hidden="true">✓</span>
+                        <span>@(Lang.IsArabic ? "تفضل رأيًا تقنيًا صريحًا وعمليًا قبل اتخاذ قرار الاستثمار." : "You value straightforward, honest technical advice before committing to a build.")</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="consult-card reveal">
+                <h3>@(Lang.IsArabic ? "كيف تستعد للمكالمة" : "How to Prepare")</h3>
+                <ol class="consult-prep-list">
+                    <li>
+                        <span class="approach-num">01</span>
+                        <div>
+                            <strong style="display:block; margin-bottom:2px;">@(Lang.IsArabic ? "ملخص سريع للفكرة أو الوظيفة" : "A brief summary")</strong>
+                            <span style="color: var(--text-on-dark-muted); font-size:0.9375rem;">@(Lang.IsArabic ? "سطران عما تريد بناءه أو تفاصيل الدور الوظيفي المطلوب." : "A couple of sentences on what you are building or hiring for.")</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="approach-num">02</span>
+                        <div>
+                            <strong style="display:block; margin-bottom:2px;">@(Lang.IsArabic ? "الروابط أو المتطلبات الحالية" : "Links or current context")</strong>
+                            <span style="color: var(--text-on-dark-muted); font-size:0.9375rem;">@(Lang.IsArabic ? "رابط الموقع الحالي أو المستودع أو أي مستند مواصفات إن وجد." : "Any existing site URL, repository, or brief specification if you have one.")</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="approach-num">03</span>
+                        <div>
+                            <strong style="display:block; margin-bottom:2px;">@(Lang.IsArabic ? "أسئلتك الأساسية والجدول الزمني" : "Key questions & timeline")</strong>
+                            <span style="color: var(--text-on-dark-muted); font-size:0.9375rem;">@(Lang.IsArabic ? "أهم الأسئلة التي تريد حسمها ومتى تخطط للبدء." : "The main questions you want answered and your target timeframe.")</span>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="consult-cta-row reveal">
+            <a class="button button-primary" href="book-a-call">
+                <span>@(Lang.IsArabic ? "احجز استشارتك المجانية" : "Book Your Free Consultation")</span>
+                <span class="arrow-icon" aria-hidden="true">@(Lang.IsArabic ? "←" : "→")</span>
+            </a>
+            <span style="color: var(--text-on-dark-muted); font-size: 0.9375rem;">
+                @(Lang.IsArabic ? "عبر Google Meet · المدة قابلة للتحديد (30–60 دقيقة)" : "Via Google Meet · Introductory session (duration TBD 30–60 min)")
+            </span>
+        </div>
+    </div>
+</section>
+
+@* ==================== 12. FAQ ACCORDION (9 Honest Q&As, First Open) ==================== *@
+<section class="band band-white" id="faq">
+    <div class="section-wrap">
+        <div class="section-header-split reveal">
+            <div>
+                <span class="eyebrow">@(Lang.IsArabic ? "الأسئلة الشائعة" : "FAQ")</span>
+                <h2>@(Lang.IsArabic ? "إجابات مباشرة على الأسئلة المتكررة" : "Straight answers to common questions")</h2>
+            </div>
+            <p>
+                @(Lang.IsArabic
+                    ? "كل ما تحتاج معرفته عن التوفر للعمل، التقنيات، الصيانة، وكيفية البدء."
+                    : "Everything you might want to know about availability, tech stack, maintenance, and working together.")
+            </p>
+        </div>
+
+        <div class="faq-list reveal">
+            <details class="faq-item" open>
+                <summary>
+                    <span>@(Lang.IsArabic ? "هل أنت متاح لوظائف بدوام كامل أم فريلانس فقط؟" : "Are you available for full-time roles or freelance only?")</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                </summary>
+                <p class="faq-answer">
+                    @(Lang.IsArabic
+                        ? "متاح لكليهما: أبحث عن وظيفة Junior Backend Developer (.NET / ASP.NET Core) في مصر (حضوري أو هجين) أو عن بُعد، مع قبول مشاريع فريلانس مختارة ومحددة النطاق."
+                        : "Both. I am actively open to full-time Junior Backend Developer (.NET / ASP.NET Core) roles in Egypt or remote, while also taking on selective, well-scoped freelance projects.")
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>@(Lang.IsArabic ? "ما هو الستاك التقني الأساسي الذي تعمل به؟" : "What is your core technical stack?")</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                </summary>
+                <p class="faq-answer">
+                    @(Lang.IsArabic
+                        ? "تخصصي الأساسي هو ASP.NET Core وC# وRESTful APIs وEntity Framework Core وSQL Server مع Clean Architecture، بالإضافة إلى خبرة عملية في Blazor WebAssembly وPHP/MySQL (كما في منصة روافد) وWPF/SQLite (كما في DevERP)."
+                        : "My primary stack is ASP.NET Core, C#, RESTful APIs, Entity Framework Core, and SQL Server with Clean Architecture. I also have delivered project experience with Blazor WebAssembly, PHP/MySQL (RAWAFID), and .NET WPF/SQLite (DevERP).")
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>@(Lang.IsArabic ? "ما هي أقوى المشاريع الحقيقية التي يمكنني مراجعتها؟" : "Which real projects best show your work?")</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                </summary>
+                <p class="faq-answer">
+                    @(Lang.IsArabic
+                        ? "منصة RAWAFID (عميل فريلانس حي، CMS مخصص يخدم أكثر من 2,000 مستخدم)، وموقع مكتب الوكيل للمحاماة، ومشروع تخرج DEPI (TechXpress بتقدير امتياز كقائد فريق من 9)، ومنصة التعليم الإلكتروني (مشروع تخرج الجامعة بتقدير امتياز كقائد فريق من 7)، وتطبيق DevERP المكتبي."
+                        : "RAWAFID (a live paid client CMS serving 2,000+ users), El Wakeel Law Firm, TechXpress (DEPI graduation project, Excellent, team leader of 9), the AI E-Learning Platform (university graduation project, Excellent, team leader of 7), and DevERP.")
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>@(Lang.IsArabic ? "كيف تعمل خدمة الصيانة والدعم الفني؟" : "How does your maintenance & care service work?")</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                </summary>
+                <p class="faq-answer">
+                    @(Lang.IsArabic
+                        ? "تشمل التحديثات الدورية، فحص الأمان، النسخ الاحتياطي لقواعد البيانات، مراقبة التوقف، والدعم الفني المباشر — بدون عقود طويلة ويمكن الإلغاء في أي وقت. يمكنك مراجعة التفاصيل في صفحة الصيانة والتواصل مباشرة عبر واتساب."
+                        : "It covers runtime and dependency updates, security checks, database backups and restore checks, uptime monitoring, and priority support—with no long-term contracts. See the Maintenance page for details and start via WhatsApp.")
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>@(Lang.IsArabic ? "هل الدورات التدريبية متاحة الآن؟" : "Are the backend courses available now?")</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                </summary>
+                <p class="faq-answer">
+                    @(Lang.IsArabic
+                        ? "لا، الدورات حاليًا قيد التطوير ولا يوجد تاريخ إطلاق أو سعر محدد بعد. يمكنك التسجيل في قائمة الانتظار في صفحة الدورات ليصلك إشعار عند الإطلاق."
+                        : "Not yet—the courses are currently in development with no release date or price announced. You can join the waiting list on the Courses page to be notified first.")
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>@(Lang.IsArabic ? "هل يمكنك العمل مع فرق عن بُعد في مناطق زمنية مختلفة؟" : "Can you collaborate with remote teams across time zones?")</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                </summary>
+                <p class="faq-answer">
+                    @(Lang.IsArabic
+                        ? "نعم، أعمل من الإسكندرية (توقيت شرق أوروبا UTC+2)، وهو توقيت متوافق تمامًا مع دول الخليج وأوروبا، مع مرونة لترتيب اجتماعات مع فرق أخرى."
+                        : "Yes. I am based in Alexandria, Egypt (UTC+2), which overlaps cleanly with Middle East/Gulf and European work hours, with flexibility for async remote teams.")
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>@(Lang.IsArabic ? "ما هي أسرع طريقة للتواصل معك؟" : "What is the fastest way to reach you?")</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                </summary>
+                <p class="faq-answer">
+                    @(Lang.IsArabic
+                        ? "يمكنك استخدام زر «راسلني» أسفل الشاشة، أو حجز استشارة مجانية، أو مراسلتي مباشرة على البريد ibrahimtarek1965@outlook.com أو عبر واتساب."
+                        : "Use the floating Message button, book a Free Consultation call, or reach me directly at ibrahimtarek1965@outlook.com or WhatsApp.")
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>@(Lang.IsArabic ? "هل تكتب المقالات التقنية بنفسك؟" : "Do you write the technical articles yourself?")</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                </summary>
+                <p class="faq-answer">
+                    @(Lang.IsArabic
+                        ? "نعم، قسم المقالات هو مساحتي الشخصية لمشاركة الدروس العملية من مشاريع .NET وقواعد البيانات والمعمارية النظيفة."
+                        : "Yes. The Articles section is my personal technical writing space covering practical .NET, EF Core, SQLite/SQL Server, and Clean Architecture lessons.")
+                </p>
+            </details>
+        </div>
+    </div>
+</section>
+
+@* ==================== 13. FINAL DARK CTA BAND ==================== *@
+<section class="band band-dark" id="contact">
+    <div class="section-wrap">
+        <div class="final-cta-inner reveal">
+            <span class="eyebrow">@(Lang.IsArabic ? "لنبدأ العمل معًا" : "READY TO START?")</span>
+            <h2>@(Lang.IsArabic ? "عندك فرصة باك إند أو مشروع يحتاج تنفيذًا موثوقًا؟" : "Have a backend role or project that needs reliable execution?")</h2>
+            <p>
+                @(Lang.IsArabic
+                    ? "احجز استشارة مجانية، أو راسلني مباشرة عبر البريد الإلكتروني أو واتساب — عادة أرد خلال ١–٢ يوم عمل."
+                    : "Book a free consultation call, or reach out directly via email or WhatsApp—I typically reply within 1–2 business days.")
+            </p>
+            <div class="final-cta-actions">
+                <a class="button button-primary" href="book-a-call">
+                    <span>@(Lang.IsArabic ? "احجز استشارة مجانية" : "Book a Free Consultation")</span>
+                    <span class="arrow-icon" aria-hidden="true">@(Lang.IsArabic ? "←" : "→")</span>
+                </a>
                 @if (!string.IsNullOrWhiteSpace(profile.Email))
                 {
-                    <a class="contact-method" href="mailto:@profile.Email">
-                        <span class="contact-method-info">
-                            <small>@(Lang.IsArabic ? "البريد الإلكتروني" : "Email")</small>
-                            <strong>@profile.Email</strong>
-                        </span>
+                    <a class="button button-outline" href="mailto:@profile.Email">
+                        <span dir="ltr">@profile.Email</span>
                         <span aria-hidden="true">↗</span>
                     </a>
                 }
                 @if (!string.IsNullOrWhiteSpace(profile.WhatsAppUrl))
                 {
-                    <a class="contact-method" href="@profile.WhatsAppUrl" target="_blank" rel="noreferrer">
-                        <span class="contact-method-info">
-                            <small>@(Lang.IsArabic ? "واتساب" : "WhatsApp")</small>
-                            <strong>@(Lang.IsArabic ? "راسلني مباشرة" : "Message directly")</strong>
-                        </span>
-                        <span aria-hidden="true">↗</span>
-                    </a>
-                }
-                @if (!string.IsNullOrWhiteSpace(profile.Phone))
-                {
-                    <a class="contact-method" href="tel:@profile.Phone">
-                        <span class="contact-method-info">
-                            <small>@(Lang.IsArabic ? "الهاتف" : "Phone")</small>
-                            <strong dir="ltr">@profile.Phone</strong>
-                        </span>
+                    <a class="button button-outline" href="@profile.WhatsAppUrl" target="_blank" rel="noreferrer">
+                        <span>@(Lang.IsArabic ? "واتساب" : "WhatsApp")</span>
                         <span aria-hidden="true">↗</span>
                     </a>
                 }
             </div>
-        </div>
-
-        <div class="contact-card">
-            <h3 class="contact-card-title">@(Lang.IsArabic ? "أرسل رسالة سريعة" : "Send a quick message")</h3>
-            @if (!string.IsNullOrWhiteSpace(profile.FormspreeEndpoint))
-            {
-                <form class="contact-form" action="@profile.FormspreeEndpoint" method="POST">
-                    <label class="form-field">
-                        <span>@(Lang.IsArabic ? "الاسم" : "Your name")</span>
-                        <input name="name" autocomplete="name" required placeholder="@(Lang.IsArabic ? "الاسم الكامل" : "Jane Smith")" />
-                    </label>
-                    <label class="form-field">
-                        <span>@(Lang.IsArabic ? "البريد الإلكتروني" : "Email address")</span>
-                        <input name="email" type="email" autocomplete="email" required placeholder="name@company.com" />
-                    </label>
-                    <label class="form-field">
-                        <span>@(Lang.IsArabic ? "الرسالة" : "Message")</span>
-                        <textarea name="message" required rows="4" placeholder="@(Lang.IsArabic ? "اكتب تفاصيل الفرصة أو المشروع..." : "Share a few details about the role or project...")"></textarea>
-                    </label>
-                    <button class="button button-primary" type="submit">
-                        @(Lang.IsArabic ? "إرسال الرسالة" : "Send message") <span aria-hidden="true">↗</span>
-                    </button>
-                </form>
-            }
-            else
-            {
-                <a class="button button-primary" href="mailto:@profile.Email">
-                    @(Lang.IsArabic ? "أرسل بريدًا إلكترونيًا" : "Send an email") <span aria-hidden="true">↗</span>
-                </a>
-            }
-            <p class="contact-card-footer">@(Lang.IsArabic ? "الرد عادة خلال ١–٢ يوم عمل." : "Usually replies within 1–2 business days.")</p>
         </div>
     </div>
 </section>
@@ -407,6 +892,7 @@
     private List<Experience> experience = [];
     private List<Skill> skills = [];
     private List<Testimonial> testimonials = [];
+    private readonly HashSet<string> expandedTestimonials = new(StringComparer.OrdinalIgnoreCase);
     private bool contentReady;
     private bool initialHashHandled;
 
@@ -422,6 +908,14 @@
     }
 
     private void HandleLangChanged() => StateHasChanged();
+
+    private void ToggleTestimonial(string author)
+    {
+        if (!expandedTestimonials.Add(author))
+        {
+            expandedTestimonials.Remove(author);
+        }
+    }
 
     public void Dispose()
     {
@@ -451,7 +945,7 @@
     {
         if (Uri.TryCreate(imageUrl, UriKind.Absolute, out _)) return imageUrl;
         var resolved = new Uri(new Uri(Nav.BaseUri), imageUrl.TrimStart('/')).ToString();
-        return resolved + (resolved.Contains('?') ? "&" : "?") + "v=20261215-2";
+        return resolved + (resolved.Contains('?') ? "&" : "?") + "v=20261215-v2";
     }
 
     private static string GetInitials(string name)

@@ -1,0 +1,258 @@
+@using System.Net.Http.Json
+@inject ContentService Content
+@inject LanguageService Lang
+@inject HttpClient Http
+@inject Microsoft.JSInterop.IJSRuntime JS
+@implements IDisposable
+
+<div class="fab-wrap @(isOpen ? "is-visible" : "")">
+    <button type="button"
+            class="fab-trigger"
+            @onclick="OpenPopupAsync"
+            aria-haspopup="dialog"
+            aria-expanded="@isOpen"
+            aria-label="@(Lang.IsArabic ? "هل لديك سؤال؟ راسلني" : "Got a question? Message me.")">
+        <span class="fab-text">
+            <span class="fab-text-top">@(Lang.IsArabic ? "عندك سؤال؟" : "Got a question?")</span>
+            <span class="fab-text-bottom">@(Lang.IsArabic ? "راسلني." : "Message me.")</span>
+        </span>
+        <span class="fab-circle" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+        </span>
+    </button>
+</div>
+
+@if (isOpen)
+{
+    <div class="msg-popup-backdrop" @onclick="ClosePopupAsync" @onkeydown="HandleKeyDown" role="dialog" aria-modal="true" aria-labelledby="msg-popup-title">
+        <div class="msg-popup-panel" @onclick:stopPropagation="true">
+            <div class="msg-popup-header">
+                <div class="msg-popup-author">
+                    <img src="images/ibrahim.jpg" alt="@(Lang.IsArabic ? "إبراهيم طارق" : "Ibrahim Tarek")" class="msg-popup-avatar" width="48" height="48" />
+                    <div class="msg-popup-title-wrap">
+                        <span class="msg-popup-name">@(Lang.IsArabic ? "إبراهيم طارق" : "Ibrahim Tarek")</span>
+                        <h2 id="msg-popup-title" class="msg-popup-heading">@(Lang.IsArabic ? "أرسل رسالة" : "Send a Message")</h2>
+                        <span class="msg-popup-sub">@(Lang.IsArabic ? "سأرد عليك في أقرب وقت." : "I will get back to you soon.")</span>
+                    </div>
+                </div>
+                <button type="button"
+                        class="msg-popup-close"
+                        @onclick="ClosePopupAsync"
+                        aria-label="@(Lang.IsArabic ? "إغلاق نافذة الرسائل" : "Close message popup")">
+                    <span aria-hidden="true">✕</span>
+                </button>
+            </div>
+
+            <form class="msg-popup-form" @onsubmit="HandleSubmitAsync">
+                <div class="form-row-2">
+                    <label class="form-field">
+                        <span>@(Lang.IsArabic ? "الاسم الأول *" : "First Name *")</span>
+                        <input type="text" @bind="firstName" required autocomplete="given-name" placeholder="@(Lang.IsArabic ? "أحمد" : "Ahmed")" />
+                    </label>
+                    <label class="form-field">
+                        <span>@(Lang.IsArabic ? "الاسم الأخير *" : "Last Name *")</span>
+                        <input type="text" @bind="lastName" required autocomplete="family-name" placeholder="@(Lang.IsArabic ? "حسن" : "Hassan")" />
+                    </label>
+                </div>
+
+                <label class="form-field">
+                    <span>@(Lang.IsArabic ? "البريد الإلكتروني *" : "Email *")</span>
+                    <input type="email" @bind="email" required autocomplete="email" dir="ltr" placeholder="name@company.com" />
+                </label>
+
+                <div class="form-field">
+                    <label for="msg-phone-input">@(Lang.IsArabic ? "رقم الهاتف *" : "Phone *")</label>
+                    <div class="phone-input-group" dir="ltr">
+                        <span class="phone-prefix" aria-label="Egypt +20">
+                            <svg width="20" height="14" viewBox="0 0 21 15" aria-hidden="true">
+                                <rect width="21" height="5" fill="#CE1126" />
+                                <rect y="5" width="21" height="5" fill="#FFFFFF" />
+                                <rect y="10" width="21" height="5" fill="#000000" />
+                                <circle cx="10.5" cy="7.5" r="1.4" fill="#C09300" />
+                            </svg>
+                            <span>+20</span>
+                        </span>
+                        <input id="msg-phone-input" type="tel" @bind="phone" required autocomplete="tel-national" placeholder="10 1234 5678" />
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <span>@(Lang.IsArabic ? "طريقة التواصل المفضلة *" : "Preferred contact method *")</span>
+                    <div class="pref-pills" role="radiogroup" aria-label="@(Lang.IsArabic ? "طريقة التواصل المفضلة" : "Preferred contact method")">
+                        <button type="button"
+                                role="radio"
+                                aria-checked="@(preferredMethod == "Email")"
+                                class="pref-pill @(preferredMethod == "Email" ? "is-selected" : "")"
+                                @onclick='() => preferredMethod = "Email"'>
+                            @(Lang.IsArabic ? "البريد الإلكتروني" : "Email")
+                        </button>
+                        <button type="button"
+                                role="radio"
+                                aria-checked="@(preferredMethod == "WhatsApp")"
+                                class="pref-pill @(preferredMethod == "WhatsApp" ? "is-selected" : "")"
+                                @onclick='() => preferredMethod = "WhatsApp"'>
+                            @(Lang.IsArabic ? "واتساب" : "WhatsApp")
+                        </button>
+                    </div>
+                </div>
+
+                <label class="form-field">
+                    <span>@(Lang.IsArabic ? "الرسالة *" : "Message *")</span>
+                    <textarea @bind="message" required rows="3" placeholder="@(Lang.IsArabic ? "أخبرني باختصار عن مشروعك أو الفرصة..." : "Tell me briefly about your project or role...")"></textarea>
+                </label>
+
+                @if (!string.IsNullOrEmpty(statusMessage))
+                {
+                    <div class="msg-status-box" role="status" aria-live="polite">
+                        <span>@statusMessage</span>
+                        <div class="msg-status-actions">
+                            @if (preferredMethod == "WhatsApp")
+                            {
+                                <a class="button button-primary button-sm" href="@BuildWhatsAppUrl()" target="_blank" rel="noreferrer">
+                                    @(Lang.IsArabic ? "أكمل عبر واتساب" : "Continue on WhatsApp") <span aria-hidden="true">↗</span>
+                                </a>
+                            }
+                            <a class="button button-outline button-sm" href="@BuildMailtoUrl()">
+                                @(Lang.IsArabic ? "إرسال عبر البريد" : "Send via Email") <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
+                    </div>
+                }
+
+                <button type="submit" class="button button-primary" disabled="@isSubmitting">
+                    @if (isSubmitting)
+                    {
+                        <span>@(Lang.IsArabic ? "جارٍ الإرسال..." : "Sending...")</span>
+                    }
+                    else
+                    {
+                        <span>@(Lang.IsArabic ? "إرسال الرسالة" : "Send Message")</span>
+                    }
+                </button>
+            </form>
+        </div>
+    </div>
+}
+
+@code {
+    private Profile profile = new();
+    private bool isOpen;
+    private bool isSubmitting;
+    private string firstName = "";
+    private string lastName = "";
+    private string email = "";
+    private string phone = "";
+    private string preferredMethod = "WhatsApp";
+    private string message = "";
+    private string statusMessage = "";
+
+    private string ContactEmail => string.IsNullOrWhiteSpace(profile.Email) ? "ibrahimtarek1965@outlook.com" : profile.Email;
+    private string WhatsAppNumber => string.IsNullOrWhiteSpace(profile.WhatsAppNumber) ? "201019804919" : profile.WhatsAppNumber;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Lang.OnLanguageChanged += HandleLanguageChanged;
+        profile = await Content.GetProfileAsync();
+    }
+
+    private void HandleLanguageChanged() => StateHasChanged();
+
+    private async Task OpenPopupAsync()
+    {
+        isOpen = true;
+        statusMessage = "";
+        await SetBodyLockAsync(true);
+    }
+
+    private async Task ClosePopupAsync()
+    {
+        isOpen = false;
+        await SetBodyLockAsync(false);
+    }
+
+    private async Task HandleKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape")
+        {
+            await ClosePopupAsync();
+        }
+    }
+
+    private async Task HandleSubmitAsync()
+    {
+        if (string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(lastName) ||
+            string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(phone) ||
+            string.IsNullOrWhiteSpace(message))
+        {
+            return;
+        }
+
+        isSubmitting = true;
+        statusMessage = "";
+
+        var apiBase = profile.ApiBaseUrl?.Trim().TrimEnd('/') ?? "";
+        if (!string.IsNullOrWhiteSpace(apiBase))
+        {
+            try
+            {
+                var payload = new
+                {
+                    firstName = firstName.Trim(),
+                    lastName = lastName.Trim(),
+                    email = email.Trim(),
+                    phone = $"+20{phone.Trim()}",
+                    preferredContactMethod = preferredMethod,
+                    message = message.Trim()
+                };
+
+                var response = await Http.PostAsJsonAsync($"{apiBase}/api/leads/contact", payload);
+                if (response.IsSuccessStatusCode)
+                {
+                    statusMessage = Lang.IsArabic
+                        ? "تم استلام رسالتك بنجاح. شكرًا لتواصلك، وسأرد عليك قريبًا."
+                        : "Your message was received. Thank you for reaching out—I will reply soon.";
+                    isSubmitting = false;
+                    return;
+                }
+            }
+            catch
+            {
+                // Fall through to honest direct fallback
+            }
+        }
+
+        statusMessage = Lang.IsArabic
+            ? "واجهة حفظ الرسائل الخلفية (API) غير مفعلة حاليًا على هذا النطاق. يمكنك إرسال رسالتك مباشرة عبر واتساب أو البريد الإلكتروني أدناه:"
+            : "The backend message API is not connected yet. Send your message directly using WhatsApp or email below:";
+        isSubmitting = false;
+    }
+
+    private string BuildWhatsAppUrl()
+    {
+        var text = $"Hi Ibrahim, I'm {firstName.Trim()} {lastName.Trim()} ({email.Trim()}, +20{phone.Trim()}). {message.Trim()}";
+        return $"https://wa.me/{WhatsAppNumber}?text={Uri.EscapeDataString(text)}";
+    }
+
+    private string BuildMailtoUrl()
+    {
+        var subject = $"Portfolio Inquiry from {firstName.Trim()} {lastName.Trim()}";
+        var body = $"Name: {firstName.Trim()} {lastName.Trim()}\nEmail: {email.Trim()}\nPhone: +20{phone.Trim()}\nPreferred reply: {preferredMethod}\n\n{message.Trim()}";
+        return $"mailto:{ContactEmail}?subject={Uri.EscapeDataString(subject)}&body={Uri.EscapeDataString(body)}";
+    }
+
+    private async Task SetBodyLockAsync(bool locked)
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("portfolioSetBodyLock", locked);
+        }
+        catch { }
+    }
+
+    public void Dispose()
+    {
+        Lang.OnLanguageChanged -= HandleLanguageChanged;
+    }
+}

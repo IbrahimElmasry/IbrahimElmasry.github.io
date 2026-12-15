@@ -4,201 +4,175 @@
 @inject LanguageService Lang
 @implements IDisposable
 
-<PageTitle>@(Lang.IsArabic ? "احجز مكالمة — إبراهيم طارق" : $"Book a Call — {(profile.Name.Length > 0 ? profile.Name : "Ibrahim Tarek")}")</PageTitle>
+<PageTitle>@(Lang.IsArabic ? "استشارة مجانية — إبراهيم طارق" : $"Free Consultation — {(profile.Name.Length > 0 ? profile.Name : "Ibrahim Tarek")}")</PageTitle>
 
-<section class="section-wrap book-call-page">
-    <a class="back-link" href="@Nav.BaseUri">
-        <span aria-hidden="true">@(Lang.IsArabic ? "→" : "←")</span>
-        <span>@(Lang.IsArabic ? "العودة للرئيسية" : "Back to portfolio")</span>
-    </a>
+<section class="band band-mint band-border-y">
+    <div class="section-wrap" style="padding-block: clamp(36px, 5vw, 60px);">
+        <a class="back-link" href="@Nav.BaseUri">
+            <span aria-hidden="true">@(Lang.IsArabic ? "→" : "←")</span>
+            <span>@(Lang.IsArabic ? "العودة للرئيسية" : "Back to portfolio")</span>
+        </a>
 
-    <div class="booking-header">
-        <span class="section-eyebrow">@(Lang.IsArabic ? "حجز موعد" : "Schedule a discussion")</span>
-        <h1>@(Lang.IsArabic ? "احجز مكالمة" : "Book a call")</h1>
-        <p class="detail-lead">
-            @(Lang.IsArabic
-                ? "مكالمة تعارفية تقنية لمناقشة فرص عمل في تطوير الباك إند (ASP.NET Core)، أو مراجعة متطلبات مشروع فريلانس."
-                : "An introductory technical discussion to review ASP.NET Core project requirements, backend architecture, or engineering role opportunities.")
-        </p>
+        <div class="booking-header">
+            <span class="eyebrow eyebrow-bar">@(Lang.IsArabic ? "استشارة مجانية" : "FREE CONSULTATION")</span>
+            <h1>@(Lang.IsArabic ? "احجز استشارتك المجانية" : "Book a Free Consultation")</h1>
+            <p class="detail-lead" style="margin-bottom: 0;">
+                @(Lang.IsArabic
+                    ? "مكالمة تعريفية لمناقشة فرص عمل في تطوير الباك إند (ASP.NET Core)، أو مراجعة متطلبات مشروع فريلانس أو خطة الصيانة."
+                    : "An introductory technical discussion to review ASP.NET Core project requirements, maintenance care, or engineering role opportunities.")
+            </p>
+        </div>
     </div>
+</section>
 
-    <div class="booking-grid">
-        <aside class="booking-overview-col">
-            <div class="booking-card">
-                <h2>@(Lang.IsArabic ? "ما سنناقشه" : "What we will cover")</h2>
-                <ul class="booking-checklist">
-                    <li>
-                        <strong>@(Lang.IsArabic ? "المتطلبات والنطاق" : "Requirements & scope")</strong>
-                        <span>@(Lang.IsArabic ? "مراجعة أهداف المشروع أو تفاصيل الدور الوظيفي المطلوب." : "Review your product goals, technical specifications, or engineering role requirements.")</span>
-                    </li>
-                    <li>
-                        <strong>@(Lang.IsArabic ? "توافق التقنيات والمعمارية" : "Architecture & tech stack fit")</strong>
-                        <span>@(Lang.IsArabic ? "مناقشة كيفية توظيف ASP.NET Core وC# وEF Core وSQL Server لاحتياجاتك." : "Examine how ASP.NET Core, C#, Entity Framework Core, and SQL Server fit your needs.")</span>
-                    </li>
-                    <li>
-                        <strong>@(Lang.IsArabic ? "الخطوات العملية التالية" : "Actionable next steps")</strong>
-                        <span>@(Lang.IsArabic ? "تحديد خطوات واضحة للبدء في التنفيذ أو التعاون أو التوظيف." : "Establish concrete paths forward for development, collaboration, or recruitment.")</span>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="booking-card">
-                <h2>@(Lang.IsArabic ? "للاستفادة القصوى من المكالمة" : "To make the most of our time")</h2>
-                <ol class="booking-prep-list">
-                    <li>
-                        <strong>@(Lang.IsArabic ? "ملخص المشروع أو الوظيفة" : "Project or role summary")</strong>
-                        <span>@(Lang.IsArabic ? "فكرة مختصرة عما تبنيه أو الدور الذي توظف له." : "A concise outline of what you are building or hiring for.")</span>
-                    </li>
-                    <li>
-                        <strong>@(Lang.IsArabic ? "روابط أو مستندات" : "Links or documentation")</strong>
-                        <span>@(Lang.IsArabic ? "أي مستودع كود أو مستند مواصفات متاح إن وجد." : "Any existing repository or specifications document.")</span>
-                    </li>
-                    <li>
-                        <strong>@(Lang.IsArabic ? "الأسئلة الأساسية" : "Core questions")</strong>
-                        <span>@(Lang.IsArabic ? "الأسئلة التقنية أو المخرجات أو الجدول الزمني المتوقع." : "Specific technical questions, deliverables, or target timeline.")</span>
-                    </li>
-                </ol>
-            </div>
-
-            <div class="booking-card format-card">
-                <h2>@(Lang.IsArabic ? "تفاصيل المكالمة" : "Format & details")</h2>
-                <div class="format-items">
-                    <div class="format-item">
-                        <span class="format-label">@(Lang.IsArabic ? "الموقع والمنطقة الزمنية" : "Location & time zone")</span>
-                        <strong>@(Lang.IsArabic ? "الإسكندرية، مصر (UTC+2)" : "Alexandria, Egypt (EET / UTC+2)")</strong>
-                    </div>
-                    @if (!string.IsNullOrWhiteSpace(profile.BookingDuration))
-                    {
-                        <div class="format-item">
-                            <span class="format-label">@(Lang.IsArabic ? "مدة المكالمة" : "Call duration")</span>
-                            <strong>@profile.BookingDuration</strong>
-                        </div>
-                    }
-                    @if (!string.IsNullOrWhiteSpace(profile.BookingFormat))
-                    {
-                        <div class="format-item">
-                            <span class="format-label">@(Lang.IsArabic ? "المنصة" : "Meeting format")</span>
-                            <strong>@profile.BookingFormat</strong>
-                        </div>
-                    }
-                    <div class="format-item">
-                        <span class="format-label">@(Lang.IsArabic ? "تأكيد الموعد" : "Calendar confirmation")</span>
-                        <strong>@(Lang.IsArabic ? "دعوة تقويم تلقائية مع رابط Google Meet فور الاختيار" : "Automatic calendar invite with Google Meet link upon selection")</strong>
-                    </div>
+<section class="band band-offwhite">
+    <div class="section-wrap">
+        <div class="booking-grid">
+            <aside class="booking-overview-col">
+                <div class="booking-card">
+                    <h2>@(Lang.IsArabic ? "ما سنناقشه" : "What we will cover")</h2>
+                    <ul class="booking-checklist">
+                        <li>
+                            <strong>@(Lang.IsArabic ? "المتطلبات والنطاق" : "Requirements & scope")</strong>
+                            <span>@(Lang.IsArabic ? "مراجعة أهداف المشروع أو تفاصيل الدور الوظيفي المطلوب." : "Review your product goals, technical specifications, or engineering role requirements.")</span>
+                        </li>
+                        <li>
+                            <strong>@(Lang.IsArabic ? "توافق التقنيات والمعمارية" : "Architecture & tech stack fit")</strong>
+                            <span>@(Lang.IsArabic ? "مناقشة كيفية توظيف ASP.NET Core وC# وEF Core وSQL Server لاحتياجاتك." : "Examine how ASP.NET Core, C#, Entity Framework Core, and SQL Server fit your needs.")</span>
+                        </li>
+                        <li>
+                            <strong>@(Lang.IsArabic ? "الخطوات العملية التالية" : "Actionable next steps")</strong>
+                            <span>@(Lang.IsArabic ? "تحديد خطوات واضحة للبدء في التنفيذ أو التعاون أو التوظيف." : "Establish concrete paths forward for development, maintenance, or hiring.")</span>
+                        </li>
+                    </ul>
                 </div>
-            </div>
-        </aside>
 
-        <div class="booking-scheduler-col">
-            @if (!string.IsNullOrWhiteSpace(profile.BookingUrl))
-            {
-                <div class="scheduler-card">
-                    <div class="scheduler-header">
-                        <span class="scheduler-status">@(Lang.IsArabic ? "اختر موعدًا مناسبًا" : "Select an available time slot")</span>
-                        <a class="button button-quiet button-sm" href="@profile.BookingUrl" target="_blank" rel="noopener noreferrer">
-                            @(Lang.IsArabic ? "فتح في صفحة كاملة" : "Open full page") <span aria-hidden="true">↗</span>
-                        </a>
-                    </div>
-
-                    <p class="scheduler-instruction">
-                        @(Lang.IsArabic
-                            ? "اختر اليوم والوقت المناسبين من التقويم أدناه، ثم أدخل بياناتك لتصلك دعوة فورية مع رابط Google Meet."
-                            : "Select an available date on the calendar below, choose your preferred time slot, and enter your details to receive an instant calendar invitation and Google Meet link.")
-                    </p>
-
-                    <div class="scheduler-frame-wrap">
-                        <iframe src="@EmbedUrl"
-                                title="@(Lang.IsArabic ? "اختر تاريخ ووقت الموعد" : "Select an appointment date and time slot")"
-                                class="scheduler-frame"
-                                loading="lazy"></iframe>
-                    </div>
-
-                    <div class="scheduler-fallback">
-                        <div class="fallback-text">
-                            <strong>@(Lang.IsArabic ? "تفضل الشاشة الكاملة؟" : "Prefer full screen or having display issues?")</strong>
-                            <p>@(Lang.IsArabic ? "يمكنك فتح صفحة المواعيد مباشرة على Google Calendar:" : "You can open the appointment schedule directly on Google Calendar:")</p>
-                        </div>
-                        <a class="button button-primary" href="@profile.BookingUrl" target="_blank" rel="noopener noreferrer">
-                            @(Lang.IsArabic ? "اختر الموعد على Google Calendar" : "Open on Google Calendar") <span aria-hidden="true">↗</span>
-                        </a>
-                    </div>
+                <div class="booking-card">
+                    <h2>@(Lang.IsArabic ? "للاستفادة القصوى من المكالمة" : "To make the most of our time")</h2>
+                    <ol class="booking-prep-list">
+                        <li>
+                            <strong>@(Lang.IsArabic ? "ملخص المشروع أو الوظيفة" : "Project or role summary")</strong>
+                            <span>@(Lang.IsArabic ? "فكرة مختصرة عما تبنيه أو الدور الذي توظف له." : "A concise outline of what you are building or hiring for.")</span>
+                        </li>
+                        <li>
+                            <strong>@(Lang.IsArabic ? "روابط أو مستندات" : "Links or documentation")</strong>
+                            <span>@(Lang.IsArabic ? "أي مستودع كود أو مستند مواصفات متاح إن وجد." : "Any existing repository or specifications document.")</span>
+                        </li>
+                        <li>
+                            <strong>@(Lang.IsArabic ? "الأسئلة الأساسية" : "Core questions")</strong>
+                            <span>@(Lang.IsArabic ? "الأسئلة التقنية أو المخرجات أو الجدول الزمني المتوقع." : "Specific technical questions, deliverables, or target timeline.")</span>
+                        </li>
+                    </ol>
                 </div>
-            }
-            else
-            {
-                <div class="scheduler-card">
-                    <div class="scheduler-header">
-                        <span class="scheduler-status">@(Lang.IsArabic ? "تواصل مباشر لترتيب الموعد" : "Direct scheduling")</span>
-                    </div>
-                    <p class="scheduler-instruction">
-                        @(Lang.IsArabic
-                            ? "يمكنك مراسلتي مباشرة عبر البريد الإلكتروني أو واتساب لترتيب موعد مناسب."
-                            : "Reach out directly via email or WhatsApp to arrange a convenient time.")
-                    </p>
-                    <div class="closing-cta-actions">
-                        <a class="button button-primary" href="mailto:@profile.Email">
-                            @(Lang.IsArabic ? "راسلني بالبريد" : "Email Ibrahim") <span aria-hidden="true">↗</span>
-                        </a>
-                        @if (!string.IsNullOrWhiteSpace(profile.WhatsAppUrl))
+
+                <div class="booking-card">
+                    <h2>@(Lang.IsArabic ? "تفاصيل المكالمة" : "Format & details")</h2>
+                    <div class="format-items">
+                        <div class="format-item">
+                            <span class="format-label">@(Lang.IsArabic ? "الموقع والمنطقة الزمنية" : "Location & time zone")</span>
+                            <strong>@(Lang.IsArabic ? "الإسكندرية، مصر (UTC+2)" : "Alexandria, Egypt (EET / UTC+2)")</strong>
+                        </div>
+                        @if (!string.IsNullOrWhiteSpace(profile.BookingDuration))
                         {
-                            <a class="button button-quiet" href="@profile.WhatsAppUrl" target="_blank" rel="noreferrer">
-                                @(Lang.IsArabic ? "واتساب" : "WhatsApp") <span aria-hidden="true">↗</span>
+                            <div class="format-item">
+                                <span class="format-label">@(Lang.IsArabic ? "مدة المكالمة" : "Call duration")</span>
+                                <strong>@profile.BookingDuration</strong>
+                            </div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(profile.BookingFormat))
+                        {
+                            <div class="format-item">
+                                <span class="format-label">@(Lang.IsArabic ? "المنصة" : "Meeting format")</span>
+                                <strong>@profile.BookingFormat</strong>
+                            </div>
+                        }
+                        <div class="format-item">
+                            <span class="format-label">@(Lang.IsArabic ? "تأكيد الموعد" : "Calendar confirmation")</span>
+                            <strong>@(Lang.IsArabic ? "دعوة تقويم تلقائية مع رابط Google Meet فور الاختيار" : "Automatic calendar invite with Google Meet link upon selection")</strong>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="booking-scheduler-col">
+                @if (!string.IsNullOrWhiteSpace(profile.BookingUrl))
+                {
+                    <div class="scheduler-card">
+                        <div class="scheduler-header">
+                            <span class="scheduler-status">@(Lang.IsArabic ? "اختر موعدًا مناسبًا" : "Select an available time slot")</span>
+                            <a class="button button-outline button-sm" href="@profile.BookingUrl" target="_blank" rel="noopener noreferrer">
+                                @(Lang.IsArabic ? "فتح في صفحة كاملة" : "Open full page") <span aria-hidden="true">↗</span>
                             </a>
-                        }
+                        </div>
+
+                        <p class="scheduler-instruction">
+                            @(Lang.IsArabic
+                                ? "اختر اليوم والوقت المناسبين من التقويم أدناه، ثم أدخل بياناتك لتصلك دعوة فورية مع رابط Google Meet."
+                                : "Select an available date on the calendar below, choose your preferred time slot, and enter your details to receive an instant calendar invitation and Google Meet link.")
+                        </p>
+
+                        <div class="scheduler-frame-wrap">
+                            <iframe src="@EmbedUrl"
+                                    title="@(Lang.IsArabic ? "اختر تاريخ ووقت الموعد" : "Select an appointment date and time slot")"
+                                    class="scheduler-frame"
+                                    loading="lazy"></iframe>
+                        </div>
+
+                        <div class="scheduler-fallback">
+                            <div class="fallback-text">
+                                <strong>@(Lang.IsArabic ? "تفضل الشاشة الكاملة؟" : "Prefer full screen or having display issues?")</strong>
+                                <p>@(Lang.IsArabic ? "يمكنك فتح صفحة المواعيد مباشرة على Google Calendar:" : "You can open the appointment schedule directly on Google Calendar:")</p>
+                            </div>
+                            <a class="button button-primary" href="@profile.BookingUrl" target="_blank" rel="noopener noreferrer">
+                                @(Lang.IsArabic ? "اختر الموعد على Google Calendar" : "Open on Google Calendar") <span aria-hidden="true">↗</span>
+                            </a>
+                        </div>
                     </div>
+                }
+                else
+                {
+                    <div class="scheduler-card">
+                        <div class="scheduler-header">
+                            <span class="scheduler-status">@(Lang.IsArabic ? "تواصل مباشر لترتيب الموعد" : "Direct scheduling")</span>
+                        </div>
+                        <p class="scheduler-instruction">
+                            @(Lang.IsArabic
+                                ? "يمكنك مراسلتي مباشرة عبر البريد الإلكتروني أو واتساب لترتيب موعد مناسب."
+                                : "Reach out directly via email or WhatsApp to arrange a convenient time.")
+                        </p>
+                        <div class="closing-cta-actions">
+                            <a class="button button-primary" href="mailto:@profile.Email">
+                                @(Lang.IsArabic ? "راسلني بالبريد" : "Email Ibrahim") <span aria-hidden="true">↗</span>
+                            </a>
+                            @if (!string.IsNullOrWhiteSpace(profile.WhatsAppUrl))
+                            {
+                                <a class="button button-outline" href="@profile.WhatsAppUrl" target="_blank" rel="noreferrer">
+                                    @(Lang.IsArabic ? "واتساب" : "WhatsApp") <span aria-hidden="true">↗</span>
+                                </a>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="booking-bottom-section">
+            <div class="booking-closing-card">
+                <div>
+                    <strong style="display:block; margin-bottom:4px;">@(Lang.IsArabic ? "تفضل إرسال رسالة مباشرة؟" : "Prefer sending a direct message?")</strong>
+                    <p style="color: var(--text-secondary);">@(Lang.IsArabic ? $"يمكنك مراسلتي مباشرة على {profile.Email} أو عبر واتساب." : $"You can email {profile.Email} directly or start a conversation on WhatsApp.")</p>
                 </div>
-            }
-        </div>
-    </div>
-
-    <div class="booking-bottom-section">
-        <div class="booking-faq-card">
-            <h2>@(Lang.IsArabic ? "أسئلة شائعة" : "Frequently asked questions")</h2>
-            <div class="booking-faq-list">
-                <details class="booking-faq-item">
-                    <summary>@(Lang.IsArabic ? "هل يمكن مناقشة المشروع عبر البريد الإلكتروني أولًا؟" : "Can we discuss the project over email first?")</summary>
-                    <p>
-                        @if (Lang.IsArabic)
-                        {
-                            <span>نعم بالتأكيد. يمكنك إرسال التفاصيل أو الأسئلة التقنية مباشرة إلى <a href="mailto:@profile.Email">@profile.Email</a>.</span>
-                        }
-                        else
-                        {
-                            <span>Yes. If you prefer to share specifications, architecture questions, or role details asynchronously before scheduling a call, write directly to <a href="mailto:@profile.Email">@profile.Email</a>.</span>
-                        }
-                    </p>
-                </details>
-                <details class="booking-faq-item">
-                    <summary>@(Lang.IsArabic ? "ما هي منطقتك الزمنية؟" : "What time zone are you in?")</summary>
-                    <p>
-                        @(Lang.IsArabic
-                            ? "أقيم في الإسكندرية، مصر (توقيت شرق أوروبا UTC+2). يمكن ترتيب المكالمات في أوقات مناسبة للشرق الأوسط وأوروبا."
-                            : "I am based in Alexandria, Egypt (Eastern European Time, UTC+2). Meetings can be arranged across Middle Eastern, European, and US-compatible hours.")
-                    </p>
-                </details>
-                <details class="booking-faq-item">
-                    <summary>@(Lang.IsArabic ? "لمن هذه المكالمة؟" : "Who is this call intended for?")</summary>
-                    <p>
-                        @(Lang.IsArabic
-                            ? "مسؤولي التوظيف، مديري الهندسة، قادة الفرق، وأصحاب الأعمال الباحثين عن مطور ASP.NET Core أو تنفيذ مشروع ويب."
-                            : "Recruiters, engineering managers, tech leads, founders, and business owners looking for ASP.NET Core backend development or project collaboration.")
-                    </p>
-                </details>
-            </div>
-        </div>
-
-        <div class="booking-closing-card">
-            <div>
-                <strong>@(Lang.IsArabic ? "تفضل إرسال رسالة مباشرة؟" : "Prefer sending a direct message?")</strong>
-                <p>@(Lang.IsArabic ? $"يمكنك استخدام نموذج التواصل في الصفحة الرئيسية أو مراسلتي على {profile.Email}." : $"You can use the contact form on the home page or email {profile.Email} directly.")</p>
-            </div>
-            <div class="closing-cta-actions">
-                <a class="button button-primary" href="@($"{Nav.BaseUri}#contact")">
-                    @(Lang.IsArabic ? "نموذج التواصل" : "Go to contact form") <span aria-hidden="true">↗</span>
-                </a>
-                <a class="button button-quiet" href="mailto:@profile.Email">
-                    @(Lang.IsArabic ? "إرسال بريد" : "Email directly") <span aria-hidden="true">↗</span>
-                </a>
+                <div class="closing-cta-actions">
+                    <a class="button button-primary" href="mailto:@profile.Email">
+                        @(Lang.IsArabic ? "إرسال بريد" : "Email directly") <span aria-hidden="true">↗</span>
+                    </a>
+                    @if (!string.IsNullOrWhiteSpace(profile.WhatsAppUrl))
+                    {
+                        <a class="button button-outline" href="@profile.WhatsAppUrl" target="_blank" rel="noreferrer">
+                            @(Lang.IsArabic ? "واتساب" : "WhatsApp") <span aria-hidden="true">↗</span>
+                        </a>
+                    }
+                </div>
             </div>
         </div>
     </div>
