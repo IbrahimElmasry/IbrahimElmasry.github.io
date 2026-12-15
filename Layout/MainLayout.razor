@@ -45,7 +45,7 @@
                                 <span>@(Lang.IsArabic ? "تطبيقات ASP.NET Core وواجهات برمجية" : "ASP.NET Core APIs & systems")</span>
                             </a>
                             <a href="maintenance" role="menuitem" @onclick="CloseAllMenus">
-                                <strong>@(Lang.IsArabic ? "الصيانة والدعم" : "Maintenance")</strong>
+                                <strong>@(Lang.IsArabic ? "DevCare — الرعاية المستمرة" : "DevCare")</strong>
                                 <span>@(Lang.IsArabic ? "تحديثات، نسخ احتياطي، أمان ودعم" : "Updates, backups, security & care")</span>
                             </a>
                             <a href="courses" role="menuitem" @onclick="CloseAllMenus">
@@ -118,7 +118,7 @@
                     <span aria-hidden="true">↗</span>
                 </a>
                 <a class="mobile-sublink" href="maintenance" @onclick="CloseAllMenus" tabindex="@(isMobileMenuOpen ? 0 : -1)">
-                    <span>@(Lang.IsArabic ? "الصيانة والدعم" : "Maintenance")</span>
+                    <span>@(Lang.IsArabic ? "DevCare — الرعاية المستمرة" : "DevCare")</span>
                     <span aria-hidden="true">↗</span>
                 </a>
                 <a class="mobile-sublink" href="courses" @onclick="CloseAllMenus" tabindex="@(isMobileMenuOpen ? 0 : -1)">
@@ -189,7 +189,7 @@
                     <span class="footer-col-title">@(Lang.IsArabic ? "الخدمات" : "Services")</span>
                     <nav class="footer-nav-list" aria-label="@(Lang.IsArabic ? "روابط الخدمات" : "Services navigation")">
                         <a href="@($"{Nav.BaseUri}#services")">@(Lang.IsArabic ? "تطوير الباك إند" : "Backend Development")</a>
-                        <a href="maintenance">@(Lang.IsArabic ? "الصيانة والدعم" : "Maintenance")</a>
+                        <a href="maintenance">@(Lang.IsArabic ? "DevCare — الرعاية المستمرة" : "DevCare")</a>
                         <a href="courses">@(Lang.IsArabic ? "الدورات التدريبية" : "Courses")</a>
                         <a href="book-a-call">@(Lang.IsArabic ? "استشارة مجانية" : "Free Consultation")</a>
                     </nav>

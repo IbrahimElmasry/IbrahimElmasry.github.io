@@ -131,21 +131,17 @@
 
             <a href="maintenance" class="service-card reveal">
                 <div class="service-card-media">
-                    <div class="service-card-visual">
-                        <span class="service-visual-tag">@(Lang.IsArabic ? "دعم فني مستمر" : "ONGOING CARE")</span>
-                        <div class="service-visual-lines">
-                            <span class="service-visual-title">@(Lang.IsArabic ? "تحديثات · نسخ احتياطي · أمان" : "Updates · Backups · Security")</span>
-                            <span class="service-visual-sub">uptime · patching · db-restore</span>
-                        </div>
-                    </div>
+                    <img src="images/services/devcare.svg"
+                         alt="@(Lang.IsArabic ? "DevCare — الرعاية التقنية المستمرة والتحديثات والنسخ الاحتياطي" : "DevCare ongoing technical support, updates, backups, and security")"
+                         loading="lazy" />
                 </div>
                 <div class="service-card-body">
                     <span class="service-card-eyebrow">@(Lang.IsArabic ? "حافظ على استقراره" : "KEEP IT RUNNING")</span>
-                    <h3>@(Lang.IsArabic ? "خدمة الرعاية والصيانة [الاسم قيد التحديد]" : "Care Plan [Name TBD]")</h3>
-                    <p>@(Lang.IsArabic ? "دعم فني مستمر، تحديثات دورية، نسخ احتياطي لقواعد البيانات، مراقبة الأمان وحل المشكلات — أكثر من مجرد صيانة شكلية." : "Ongoing technical support, runtime and dependency updates, database backups, security checks, and issue resolution—not just surface maintenance.")</p>
-                    <span class="service-card-meta">@(Lang.IsArabic ? "ابتداءً من [السعر يحدده إبراهيم] / ربع سنوي" : "From [Price TBD] / quarter")</span>
+                    <h3>@(Lang.IsArabic ? "DevCare — الرعاية المستمرة" : "DevCare")</h3>
+                    <p>@(Lang.IsArabic ? "دعم فني مستمر، تحديثات دورية، نسخ احتياطي لقواعد البيانات، مراقبة الأمان وحل المشكلات — مع خطط DevCare وDevCare Plus." : "Ongoing technical support, runtime and dependency updates, database backups, security checks, and issue resolution—with DevCare and DevCare Plus plans.")</p>
+                    <span class="service-card-meta">@(Lang.IsArabic ? "ابتداءً من $90 / ربع سنوي" : "From $90 / quarter")</span>
                     <div class="service-card-footer">
-                        <span>@(Lang.IsArabic ? "استكشف خطة الصيانة" : "Explore Care Plan")</span>
+                        <span>@(Lang.IsArabic ? "استكشف DevCare" : "Explore DevCare")</span>
                         <span class="arrow-icon" aria-hidden="true">@(Lang.IsArabic ? "←" : "→")</span>
                     </div>
                 </div>
@@ -154,18 +150,18 @@
             <a href="courses" class="service-card reveal">
                 <div class="service-card-media">
                     <div class="service-card-visual">
-                        <span class="service-visual-tag">@(Lang.IsArabic ? "قيد التطوير" : "IN DEVELOPMENT")</span>
+                        <span class="service-visual-tag">@(Lang.IsArabic ? "5 مسارات · قيد التطوير" : "5 TRACKS · IN DEVELOPMENT")</span>
                         <div class="service-visual-lines">
-                            <span class="service-visual-title">@(Lang.IsArabic ? "مشاريع .NET عملية مع أدوات AI" : "Practical .NET + AI Workflows")</span>
-                            <span class="service-visual-sub">C# · ASP.NET Core · EF Core</span>
+                            <span class="service-visual-title">@(Lang.IsArabic ? "مشاريع .NET وهيكلة الأنظمة مع AI" : "Practical .NET, DSA & System Design")</span>
+                            <span class="service-visual-sub">C# · ASP.NET Core · AI · DSA · System Design</span>
                         </div>
                     </div>
                 </div>
                 <div class="service-card-body">
                     <span class="service-card-eyebrow">@(Lang.IsArabic ? "تعلّم البناء" : "LEARN TO BUILD")</span>
                     <h3>@(Lang.IsArabic ? "دورات تطوير الباك إند" : "Backend Dev Courses")</h3>
-                    <p>@(Lang.IsArabic ? "محتوى عملي يركز على بناء مشاريع .NET وASP.NET Core حقيقية مع الاستفادة المسؤولة من أدوات الذكاء الاصطناعي في سير العمل." : "Hands-on backend training focused on real .NET and ASP.NET Core projects paired with practical AI-assisted development workflows.")</p>
-                    <span class="service-card-meta">@(Lang.IsArabic ? "قريبًا" : "Coming soon")</span>
+                    <p>@(Lang.IsArabic ? "5 مسارات عملية تغطي أساسيات C# و.NET، وASP.NET Core وEF Core، والتطوير بمساعدة AI، وهياكل البيانات والخوارزميات، وتصميم الأنظمة." : "Five practical tracks covering C# & .NET, ASP.NET Core & EF Core, AI-Assisted Dev, Data Structures & Algorithms, and System Design.")</p>
+                    <span class="service-card-meta">@(Lang.IsArabic ? "قريبًا · قائمة الانتظار مفتوحة" : "Coming soon · Waitlist open")</span>
                     <div class="service-card-footer">
                         <span>@(Lang.IsArabic ? "انضم لقائمة الانتظار" : "Join the waiting list")</span>
                         <span class="arrow-icon" aria-hidden="true">@(Lang.IsArabic ? "←" : "→")</span>
@@ -730,7 +726,7 @@
                 <span class="arrow-icon" aria-hidden="true">@(Lang.IsArabic ? "←" : "→")</span>
             </a>
             <span style="color: var(--text-on-dark-muted); font-size: 0.9375rem;">
-                @(Lang.IsArabic ? "عبر Google Meet · المدة قابلة للتحديد (30–60 دقيقة)" : "Via Google Meet · Introductory session (duration TBD 30–60 min)")
+                @(Lang.IsArabic ? "عبر Google Meet · جلسة تعريفية مجانية لمدة 60 دقيقة" : "Via Google Meet · 60-minute free consultation")
             </span>
         </div>
     </div>
@@ -790,13 +786,13 @@
 
             <details class="faq-item">
                 <summary>
-                    <span>@(Lang.IsArabic ? "كيف تعمل خدمة الصيانة والدعم الفني؟" : "How does your maintenance & care service work?")</span>
+                    <span>@(Lang.IsArabic ? "كيف تعمل خدمة DevCare للرعاية والصيانة؟" : "How does DevCare maintenance & support work?")</span>
                     <span class="faq-plus" aria-hidden="true">+</span>
                 </summary>
                 <p class="faq-answer">
                     @(Lang.IsArabic
-                        ? "تشمل التحديثات الدورية، فحص الأمان، النسخ الاحتياطي لقواعد البيانات، مراقبة التوقف، والدعم الفني المباشر — بدون عقود طويلة ويمكن الإلغاء في أي وقت. يمكنك مراجعة التفاصيل في صفحة الصيانة والتواصل مباشرة عبر واتساب."
-                        : "It covers runtime and dependency updates, security checks, database backups and restore checks, uptime monitoring, and priority support—with no long-term contracts. See the Maintenance page for details and start via WhatsApp.")
+                        ? "تشمل DevCare (ابتداءً من $90/ربع سنوي) وDevCare Plus (ابتداءً من $120/ربع سنوي) التحديثات الدورية، فحص الأمان، النسخ الاحتياطي لقواعد البيانات، مراقبة التوقف، والدعم الفني المباشر — بدون عقود طويلة. يمكنك استعراض الباقات في صفحة DevCare والاشتراك مباشرة عبر واتساب."
+                        : "DevCare (from $90/quarter) and DevCare Plus (from $120/quarter) cover runtime and dependency updates, security checks, database backups and restore checks, uptime monitoring, and priority support—with no long-term contracts. See the DevCare page for full details and start via WhatsApp.")
                 </p>
             </details>
 
@@ -926,7 +922,14 @@
     {
         if (!contentReady || initialHashHandled) return;
         initialHashHandled = true;
-        await JS.InvokeVoidAsync("portfolioScrollToHash");
+        try
+        {
+            await JS.InvokeVoidAsync("portfolioScrollToHash");
+        }
+        catch
+        {
+            // Ignore JS interop failures during prerender or disconnect
+        }
     }
 
     private string TranslateCategory(string category)

@@ -18,8 +18,8 @@
             <h1>@(Lang.IsArabic ? "احجز استشارتك المجانية" : "Book a Free Consultation")</h1>
             <p class="detail-lead" style="margin-bottom: 0;">
                 @(Lang.IsArabic
-                    ? "مكالمة تعريفية لمناقشة فرص عمل في تطوير الباك إند (ASP.NET Core)، أو مراجعة متطلبات مشروع فريلانس أو خطة الصيانة."
-                    : "An introductory technical discussion to review ASP.NET Core project requirements, maintenance care, or engineering role opportunities.")
+                    ? "مكالمة تعريفية مجانية لمدة 60 دقيقة عبر Google Meet لمناقشة فرص عمل في تطوير الباك إند (ASP.NET Core)، أو مراجعة متطلبات مشروع فريلانس أو خطة DevCare."
+                    : "A free 60-minute introductory technical discussion via Google Meet to review ASP.NET Core project requirements, DevCare plans, or engineering role opportunities.")
             </p>
         </div>
     </div>
@@ -72,13 +72,10 @@
                             <span class="format-label">@(Lang.IsArabic ? "الموقع والمنطقة الزمنية" : "Location & time zone")</span>
                             <strong>@(Lang.IsArabic ? "الإسكندرية، مصر (UTC+2)" : "Alexandria, Egypt (EET / UTC+2)")</strong>
                         </div>
-                        @if (!string.IsNullOrWhiteSpace(profile.BookingDuration))
-                        {
-                            <div class="format-item">
-                                <span class="format-label">@(Lang.IsArabic ? "مدة المكالمة" : "Call duration")</span>
-                                <strong>@profile.BookingDuration</strong>
-                            </div>
-                        }
+                        <div class="format-item">
+                            <span class="format-label">@(Lang.IsArabic ? "مدة المكالمة" : "Call duration")</span>
+                            <strong>@(Lang.IsArabic ? "60 دقيقة" : (string.IsNullOrWhiteSpace(profile.BookingDuration) ? "60 minutes" : profile.BookingDuration))</strong>
+                        </div>
                         @if (!string.IsNullOrWhiteSpace(profile.BookingFormat))
                         {
                             <div class="format-item">
