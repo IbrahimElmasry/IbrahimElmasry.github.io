@@ -10,6 +10,8 @@ public sealed class Profile
     public string GithubUrl { get; set; } = "";
     public string LinkedInUrl { get; set; } = "";
     public string WhatsAppUrl { get; set; } = "";
+    public string WhatsAppNumber { get; set; } = "";
+    public string ApiBaseUrl { get; set; } = "https://ibrahimtarek-api.runasp.net";
     public string Email { get; set; } = "";
     public string Phone { get; set; } = "";
     public string SecondaryPhone { get; set; } = "";
@@ -18,4 +20,7 @@ public sealed class Profile
     public string BookingUrl { get; set; } = "";
     public string BookingDuration { get; set; } = "";
     public string BookingFormat { get; set; } = "";
+    public string NewsletterProvider { get; set; } = "";
+    public string NewsletterReachFormId { get; set; } = "";
+    public string NewsletterFormEndpoint { get; set; } = "";
 }

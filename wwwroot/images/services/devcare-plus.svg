@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="DevCare Plus dual-monitor workstation with weekly backups and performance telemetry">
+  <defs>
+    <linearGradient id="dcp-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#092d34"/>
+      <stop offset="60%" stop-color="#0b353d"/>
+      <stop offset="100%" stop-color="#0f5e63"/>
+    </linearGradient>
+    <linearGradient id="dcp-area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eb881f" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#eb881f" stop-opacity="0.02"/>
+    </linearGradient>
+    <pattern id="dcp-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="800" height="500" fill="url(#dcp-bg)"/>
+  <rect width="800" height="500" fill="url(#dcp-grid)"/>
+
+  <!-- Top Editorial Badge -->
+  <rect x="44" y="38" width="156" height="28" rx="14" fill="#eb881f" fill-opacity="0.18" stroke="#eb881f" stroke-opacity="0.55"/>
+  <circle cx="62" cy="52" r="4.5" fill="#eb881f"/>
+  <text x="76" y="56" fill="#f3f7f5" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">DEVCARE PLUS</text>
+
+  <!-- Priority Badge (Top Right) -->
+  <rect x="612" y="38" width="144" height="28" rx="14" fill="#f3f7f5" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.18"/>
+  <text x="630" y="56" fill="#f1ac62" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.8">12H PRIORITY SLA</text>
+
+  <!-- Desk Surface -->
+  <rect x="0" y="388" width="800" height="112" fill="#f3f7f5"/>
+  <rect x="0" y="388" width="800" height="3" fill="#dce4e0"/>
+
+  <!-- Left Monitor: Weekly Database Backups -->
+  <g transform="translate(88, 120)">
+    <rect x="0" y="0" width="290" height="216" rx="14" fill="#10262b" stroke="#89ccd5" stroke-opacity="0.3" stroke-width="2"/>
+    <rect x="12" y="12" width="266" height="192" rx="8" fill="#0b353d"/>
+    <!-- Stand -->
+    <rect x="128" y="216" width="34" height="44" fill="#10444e"/>
+    <rect x="92" y="256" width="106" height="12" rx="6" fill="#dce4e0"/>
+
+    <!-- Header -->
+    <rect x="26" y="26" width="136" height="10" rx="5" fill="#f3f7f5"/>
+    <rect x="218" y="24" width="46" height="14" rx="7" fill="#0f5e63"/>
+    <circle cx="228" cy="31" r="3" fill="#4ade80"/>
+
+    <!-- Weekly Backup Schedule Rows -->
+    <g transform="translate(26, 54)">
+      <rect width="238" height="32" rx="6" fill="#10444e" stroke="#ffffff" stroke-opacity="0.08"/>
+      <circle cx="18" cy="16" r="6" fill="#eb881f"/>
+      <rect x="34" y="10" width="94" height="5" rx="2.5" fill="#f3f7f5"/>
+      <rect x="34" y="19" width="60" height="4" rx="2" fill="#89ccd5" fill-opacity="0.7"/>
+      <rect x="182" y="11" width="44" height="10" rx="5" fill="#0f5e63"/>
+    </g>
+    <g transform="translate(26, 96)">
+      <rect width="238" height="32" rx="6" fill="#10444e" stroke="#ffffff" stroke-opacity="0.08"/>
+      <circle cx="18" cy="16" r="6" fill="#eb881f"/>
+      <rect x="34" y="10" width="110" height="5" rx="2.5" fill="#f3f7f5"/>
+      <rect x="34" y="19" width="72" height="4" rx="2" fill="#89ccd5" fill-opacity="0.7"/>
+      <rect x="182" y="11" width="44" height="10" rx="5" fill="#0f5e63"/>
+    </g>
+    <g transform="translate(26, 138)">
+      <rect width="238" height="32" rx="6" fill="#10444e" stroke="#ffffff" stroke-opacity="0.08"/>
+      <circle cx="18" cy="16" r="6" fill="#4ade80"/>
+      <rect x="34" y="10" width="102" height="5" rx="2.5" fill="#f3f7f5"/>
+      <rect x="34" y="19" width="68" height="4" rx="2" fill="#89ccd5" fill-opacity="0.7"/>
+      <rect x="182" y="11" width="44" height="10" rx="5" fill="#eb881f"/>
+    </g>
+  </g>
+
+  <!-- Right Monitor: Performance Telemetry & Monthly Report -->
+  <g transform="translate(404, 102)">
+    <rect x="0" y="0" width="310" height="234" rx="14" fill="#10262b" stroke="#eb881f" stroke-opacity="0.45" stroke-width="2"/>
+    <rect x="12" y="12" width="286" height="210" rx="8" fill="#0b353d"/>
+    <!-- Stand -->
+    <rect x="138" y="234" width="34" height="44" fill="#10444e"/>
+    <rect x="102" y="274" width="106" height="12" rx="6" fill="#dce4e0"/>
+
+    <!-- Top KPI Strip -->
+    <rect x="26" y="26" width="78" height="42" rx="6" fill="#10444e"/>
+    <rect x="34" y="35" width="36" height="5" rx="2.5" fill="#89ccd5" fill-opacity="0.75"/>
+    <rect x="34" y="48" width="54" height="9" rx="3" fill="#eb881f"/>
+
+    <rect x="114" y="26" width="78" height="42" rx="6" fill="#10444e"/>
+    <rect x="122" y="35" width="40" height="5" rx="2.5" fill="#89ccd5" fill-opacity="0.75"/>
+    <rect x="122" y="48" width="50" height="9" rx="3" fill="#f3f7f5"/>
+
+    <rect x="202" y="26" width="82" height="42" rx="6" fill="#10444e"/>
+    <rect x="210" y="35" width="44" height="5" rx="2.5" fill="#89ccd5" fill-opacity="0.75"/>
+    <rect x="210" y="48" width="56" height="9" rx="3" fill="#4ade80"/>
+
+    <!-- Telemetry Graph -->
+    <rect x="26" y="82" width="258" height="124" rx="8" fill="#10444e"/>
+    <line x1="38" y1="114" x2="272" y2="114" stroke="#ffffff" stroke-opacity="0.08" stroke-dasharray="4 4"/>
+    <line x1="38" y1="146" x2="272" y2="146" stroke="#ffffff" stroke-opacity="0.08" stroke-dasharray="4 4"/>
+    <line x1="38" y1="178" x2="272" y2="178" stroke="#ffffff" stroke-opacity="0.08" stroke-dasharray="4 4"/>
+
+    <!-- Bar accents -->
+    <rect x="46" y="160" width="14" height="34" rx="4" fill="#0f5e63"/>
+    <rect x="74" y="146" width="14" height="48" rx="4" fill="#0f5e63"/>
+    <rect x="102" y="152" width="14" height="42" rx="4" fill="#0f5e63"/>
+    <rect x="130" y="132" width="14" height="62" rx="4" fill="#16697a"/>
+    <rect x="158" y="138" width="14" height="56" rx="4" fill="#16697a"/>
+    <rect x="186" y="118" width="14" height="76" rx="4" fill="#16697a"/>
+    <rect x="214" y="124" width="14" height="70" rx="4" fill="#eb881f" fill-opacity="0.75"/>
+    <rect x="242" y="102" width="14" height="92" rx="4" fill="#eb881f"/>
+
+    <!-- Trend Line -->
+    <path d="M52 152 L80 138 L108 142 L136 122 L164 126 L192 108 L220 112 L249 94" fill="none" stroke="#f3f7f5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="249" cy="94" r="4.5" fill="#eb881f" stroke="#f3f7f5" stroke-width="2"/>
+  </g>
+
+  <!-- Orange Notebook & Pen Accent on Desk (Bottom Right) -->
+  <g transform="translate(612, 410)">
+    <rect x="0" y="0" width="126" height="58" rx="8" fill="#eb881f"/>
+    <rect x="0" y="0" width="16" height="58" rx="4" fill="#d87710"/>
+    <rect x="28" y="16" width="76" height="6" rx="3" fill="#171b1a" fill-opacity="0.22"/>
+    <rect x="28" y="29" width="54" height="5" rx="2.5" fill="#171b1a" fill-opacity="0.16"/>
+    <!-- Pen -->
+    <rect x="-24" y="42" width="90" height="7" rx="3.5" transform="rotate(-14)" fill="#0b353d"/>
+  </g>
+
+  <!-- Minimal Keyboard on Desk (Bottom Left-Center) -->
+  <rect x="278" y="422" width="212" height="24" rx="6" fill="#dce4e0" stroke="#b8cac2"/>
+  <rect x="292" y="429" width="184" height="10" rx="3" fill="#ffffff"/>
+</svg>

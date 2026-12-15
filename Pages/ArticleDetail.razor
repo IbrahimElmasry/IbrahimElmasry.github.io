@@ -1,0 +1,297 @@
+@page "/articles/{Slug}"
+@inject ArticleService ArticleStore
+@inject LanguageService Lang
+@inject IJSRuntime JS
+@implements IDisposable
+
+@if (article is not null)
+{
+    <PageTitle>@article.Title — @(Lang.IsArabic ? "إبراهيم طارق" : "Ibrahim Tarek")</PageTitle>
+
+    <HeadContent>
+        <meta name="description" content="@article.Description" />
+        <meta property="og:type" content="article" />
+        <meta property="og:title" content="@article.Title" />
+        <meta property="og:description" content="@article.Description" />
+        <meta property="og:url" content="@CanonicalUrl" />
+        <meta property="og:image" content="@OgImageUrl" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="@article.Title" />
+        <meta name="twitter:description" content="@article.Description" />
+        <meta name="twitter:image" content="@OgImageUrl" />
+        <link rel="canonical" href="@CanonicalUrl" />
+    </HeadContent>
+}
+else if (!isLoading)
+{
+    <PageTitle>@(Lang.IsArabic ? "المقال غير موجود — إبراهيم طارق" : "Article Not Found — Ibrahim Tarek")</PageTitle>
+}
+
+@if (isLoading)
+{
+    <div class="article-detail-body">
+        <div class="articles-empty-state" role="status">
+            <p>@(Lang.IsArabic ? "جاري تحميل المقال..." : "Loading article...")</p>
+        </div>
+    </div>
+}
+else if (article is null)
+{
+    <div class="article-detail-body">
+        <nav class="article-breadcrumb" aria-label="@(Lang.IsArabic ? "مسار التنقل" : "Breadcrumb")">
+            <a class="article-back-link" href="articles">
+                <span aria-hidden="true">@(Lang.IsArabic ? "→" : "←")</span>
+                <span>@(Lang.IsArabic ? "كل المقالات" : "All articles")</span>
+            </a>
+        </nav>
+
+        <div class="article-not-found">
+            <h1>@(Lang.IsArabic ? "المقال غير موجود" : "Article not found")</h1>
+            <p>
+                @(Lang.IsArabic
+                    ? "قد يكون هذا الرابط غير صحيح أو أن المقال غير منشور حاليًا."
+                    : "This link may be incorrect or the article is not published.")
+            </p>
+            <a class="button button-primary" href="articles">
+                @(Lang.IsArabic ? "العودة إلى المقالات" : "Back to articles")
+            </a>
+        </div>
+    </div>
+}
+else
+{
+    <article>
+        <section class="article-detail-hero">
+            <div class="article-detail-hero-inner">
+                <nav class="article-breadcrumb" aria-label="@(Lang.IsArabic ? "مسار التنقل" : "Breadcrumb")">
+                    <a class="article-back-link" href="articles">
+                        <span aria-hidden="true">@(Lang.IsArabic ? "→" : "←")</span>
+                        <span>@(Lang.IsArabic ? "كل المقالات" : "All articles")</span>
+                    </a>
+                </nav>
+
+                <header class="article-header">
+                    <div class="article-header-meta">
+                        <span class="article-category-pill">@article.Category</span>
+                        <time datetime="@article.Date">@ArticleService.FormatDisplayDate(article.Date, Lang.IsArabic)</time>
+                        @if (!string.IsNullOrWhiteSpace(article.ReadingTime))
+                        {
+                            <span class="article-meta-sep" aria-hidden="true">·</span>
+                            <span>@ArticleService.FormatReadingTime(article.ReadingTime, Lang.IsArabic)</span>
+                        }
+                    </div>
+
+                    <h1>@article.Title</h1>
+
+                    @if (!string.IsNullOrWhiteSpace(article.Description))
+                    {
+                        <p class="article-header-desc">@article.Description</p>
+                    }
+
+                    <div class="article-author-line">
+                        <img class="article-author-avatar"
+                             src="images/ibrahim.jpg"
+                             alt="@(Lang.IsArabic ? "إبراهيم طارق" : "Ibrahim Tarek")"
+                             width="40"
+                             height="40" />
+                        <div class="article-author-info">
+                            <span class="article-author-name">@(Lang.IsArabic ? "إبراهيم طارق" : "Ibrahim Tarek")</span>
+                            <span class="article-author-role">@(Lang.IsArabic ? "مطور باك إند | ASP.NET Core و C#" : "Junior Backend Developer · ASP.NET Core & C#")</span>
+                        </div>
+                    </div>
+                </header>
+            </div>
+        </section>
+
+        <div class="article-detail-body">
+            <div class="article-hero-cover">
+                @if (!string.IsNullOrWhiteSpace(article.Cover))
+                {
+                    <img src="@article.Cover" alt="@article.Title" />
+                }
+                else
+                {
+                    <div class="article-hero-cover-editorial" aria-hidden="true">
+                        <span class="article-cover-editorial-pattern"></span>
+                        <div class="article-hero-cover-copy">
+                            <span class="article-cover-accent-bar"></span>
+                            <span class="article-hero-cover-topic">@GetCoverTopic(article)</span>
+                            <span class="article-hero-cover-slug">ibrahimtarek.dev/articles/@article.Slug</span>
+                        </div>
+                        <span class="article-cover-motif">
+                            @RenderCategoryIcon(article.Slug)
+                        </span>
+                    </div>
+                }
+            </div>
+
+            <div class="article-prose" dir="ltr">
+                @((MarkupString)article.HtmlContent)
+            </div>
+
+            <div class="article-share-bar">
+                <span class="article-share-label">
+                    @(Lang.IsArabic ? "شارك المقال" : "Share this article")
+                </span>
+                <div class="article-share-actions">
+                    <a class="article-share-btn"
+                       href="@LinkedInShareUrl"
+                       target="_blank"
+                       rel="noreferrer"
+                       aria-label="@(Lang.IsArabic ? "مشاركة على LinkedIn" : "Share on LinkedIn")">
+                        <span>LinkedIn</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                    <a class="article-share-btn"
+                       href="@XShareUrl"
+                       target="_blank"
+                       rel="noreferrer"
+                       aria-label="@(Lang.IsArabic ? "مشاركة على X" : "Share on X")">
+                        <span>X</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                    <button type="button"
+                            class="article-share-btn"
+                            @onclick="CopyArticleLinkAsync">
+                        @(linkCopied
+                            ? (Lang.IsArabic ? "تم نسخ الرابط" : "Link copied")
+                            : (Lang.IsArabic ? "نسخ الرابط" : "Copy link"))
+                    </button>
+                </div>
+            </div>
+
+            <div id="article-newsletter-slot" class="article-newsletter-slot">
+                <NewsletterForm Theme="light" />
+            </div>
+        </div>
+    </article>
+
+    @if (relatedArticles.Count > 0)
+    {
+        <section class="article-related-band" aria-labelledby="related-articles-heading">
+            <div class="article-related-inner">
+                <div class="article-related-heading">
+                    <h2 id="related-articles-heading">@(Lang.IsArabic ? "مقالات ذات صلة" : "Related articles")</h2>
+                    <a class="article-back-link" href="articles">
+                        <span>@(Lang.IsArabic ? "عرض كل المقالات" : "View all articles")</span>
+                        <span aria-hidden="true">@(Lang.IsArabic ? "←" : "→")</span>
+                    </a>
+                </div>
+
+                <div class="article-related-grid">
+                    @foreach (var related in relatedArticles)
+                    {
+                        <a class="article-card-link" href="articles/@related.Slug">
+                            <div class="article-card-body">
+                                <div class="article-card-meta">
+                                    <span class="article-category-pill">@related.Category</span>
+                                    <time datetime="@related.Date">@ArticleService.FormatDisplayDate(related.Date, Lang.IsArabic)</time>
+                                    @if (!string.IsNullOrWhiteSpace(related.ReadingTime))
+                                    {
+                                        <span class="article-meta-sep" aria-hidden="true">·</span>
+                                        <span>@ArticleService.FormatReadingTime(related.ReadingTime, Lang.IsArabic)</span>
+                                    }
+                                </div>
+                                <h3 class="article-card-title">@related.Title</h3>
+                                <p class="article-card-desc">@related.Description</p>
+                                <div class="article-card-footer">
+                                    <span class="article-card-readmore">
+                                        <span>@(Lang.IsArabic ? "اقرأ المقال" : "Read Article")</span>
+                                        <span class="article-card-arrow" aria-hidden="true">@(Lang.IsArabic ? "←" : "→")</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                </div>
+            </div>
+        </section>
+    }
+}
+
+@code {
+    [Parameter] public string Slug { get; set; } = "";
+
+    private ArticleItem? article;
+    private List<ArticleItem> relatedArticles = [];
+    private bool isLoading = true;
+    private bool linkCopied;
+    private string loadedSlug = "";
+
+    private string CanonicalUrl => $"https://ibrahimtarek.dev/articles/{article?.Slug ?? Slug}";
+    private string OgImageUrl =>
+        !string.IsNullOrWhiteSpace(article?.Cover)
+            ? (article.Cover.StartsWith("http", StringComparison.OrdinalIgnoreCase)
+                ? article.Cover
+                : $"https://ibrahimtarek.dev/{article.Cover.TrimStart('/')}")
+            : "https://ibrahimtarek.dev/images/social/social-share-og.png";
+
+    private string LinkedInShareUrl =>
+        $"https://www.linkedin.com/sharing/share-offsite/?url={Uri.EscapeDataString(CanonicalUrl)}";
+
+    private string XShareUrl =>
+        $"https://twitter.com/intent/tweet?url={Uri.EscapeDataString(CanonicalUrl)}&text={Uri.EscapeDataString(article?.Title ?? "")}";
+
+    protected override void OnInitialized()
+    {
+        Lang.OnLanguageChanged += HandleLanguageChanged;
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Slug.Equals(loadedSlug, StringComparison.OrdinalIgnoreCase) && !isLoading)
+            return;
+
+        loadedSlug = Slug;
+        isLoading = true;
+        linkCopied = false;
+        article = await ArticleStore.GetArticleBySlugAsync(Slug);
+        relatedArticles = article is not null
+            ? await ArticleStore.GetRelatedArticlesAsync(article, 2)
+            : [];
+        isLoading = false;
+    }
+
+    private async Task CopyArticleLinkAsync()
+    {
+        try
+        {
+            var ok = await JS.InvokeAsync<bool>("portfolioCopyText", CanonicalUrl);
+            if (ok)
+            {
+                linkCopied = true;
+                StateHasChanged();
+                await Task.Delay(1800);
+                linkCopied = false;
+            }
+        }
+        catch
+        {
+            // Clipboard unavailable
+        }
+    }
+
+    private static string GetCoverTopic(ArticleItem item)
+    {
+        var colon = item.Title.IndexOf(':');
+        return colon > 0 ? item.Title[..colon].Trim() : item.Category;
+    }
+
+    private static RenderFragment RenderCategoryIcon(string slug) => builder =>
+    {
+        var path = slug.ToLowerInvariant() switch
+        {
+            "deverp-wal" => "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M21 12c0 1.66-4 3-9 3s-9-1.34-9-3\"/><path d=\"M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5\"/></svg>",
+            "efcore-tuning" => "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polyline points=\"22 12 18 12 15 21 9 3 6 12 2 12\"/></svg>",
+            _ => "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"12 2 2 7 12 12 22 7 12 2\"/><polyline points=\"2 17 12 22 22 17\"/><polyline points=\"2 12 12 17 22 12\"/></svg>"
+        };
+        builder.AddMarkupContent(0, path);
+    };
+
+    private void HandleLanguageChanged() => StateHasChanged();
+
+    public void Dispose()
+    {
+        Lang.OnLanguageChanged -= HandleLanguageChanged;
+    }
+}

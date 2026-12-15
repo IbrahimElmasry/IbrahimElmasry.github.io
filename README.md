@@ -1,89 +1,108 @@
-# Ibrahim Tarek — ASP.NET Developer Portfolio
+# Ibrahim Tarek — Junior Backend Developer Portfolio (v2)
 
-A responsive, dark-first developer portfolio built with standalone Blazor WebAssembly on .NET 8. It runs as static files on GitHub Pages and uses JSON files for portfolio content, so it needs no database or custom server. The interface includes animated light trails, scroll reveals, a career timeline, interactive project cards, and a reduced-motion mode.
+A fast, honest, bilingual (EN/AR + RTL) developer portfolio built with standalone **Blazor WebAssembly (.NET 8)** and hosted for free on **GitHub Pages** at [ibrahimtarek.dev](https://ibrahimtarek.dev/), paired with a separate, deploy-ready **ASP.NET Core 8 Web API + SQL Server** backend (`PortfolioApi/`) for leads and admin management.
 
-Live portfolio: [ibrahimelmasry.github.io](https://ibrahimelmasry.github.io/)
+- **Design System (`DESIGN.md`):** v2 Light Consultancy Theme — off-white (`#fbfcfb`), pale mint (`#f3f7f5`), dark teal full-width bands (`#0b353d`), teal (`#0f5e63`), orange accent (`#eb881f`), and unified `IBM Plex Sans Arabic` typography across `/`, `/maintenance`, `/courses`, `/articles`, `/articles/{slug}`, `/projects/{slug}`, and `/book-a-call`.
+- **Content & CMS:** Static JSON (`wwwroot/data/*.json`) + Markdown articles (`wwwroot/content/articles/*.md`) editable directly in Git or via **Pages CMS** (`.pages.yml`).
+- **Leads Backend (`PortfolioApi/`):** Separate ASP.NET Core 8 Web API + EF Core SQL Server project with a built-in `/admin` dashboard (deployable to MonsterASP free tier or Oracle Cloud Free Tier VPS). Frontend stays 100% static on GitHub Pages.
 
-## Run locally
+---
 
-Install the .NET 8 SDK, then run from this directory:
+## Run Locally
+
+Install the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
+
+### 1. Run the Blazor WASM Frontend
 
 ```powershell
 dotnet run --project PortfolioApp.csproj
 ```
 
-## Update portfolio content
+Build and publish static files:
 
-- `profile.json` — name, role, biography, contact details, social links, resume, Formspree endpoint, and optional `bookingUrl` (e.g. your Calendly or Cal.com scheduling link).
-- `projects.json` — project descriptions, architecture, images, tags, source and demo links.
-- `services.json` — services offered, capabilities, and links to relevant projects.
-- `process.json` — step-by-step engineering workflow and approach principles.
-- `faqs.json` — common questions and answers about stack, services, and availability.
-- `testimonials.json` — approved client testimonials and quotes (section is omitted when empty).
-- `experience.json` — experience and education entries, highlights, dates, and technologies.
-- `skills.json` — skill categories and names.
+```powershell
+dotnet build PortfolioApp.csproj
+dotnet publish PortfolioApp.csproj -c Release -o publish
+```
 
-### Booking a Call Integration (Appointment Scheduling)
+### 2. Run the Separate Leads Backend (`PortfolioApi/`)
 
-The portfolio includes a dedicated appointment booking route at `/book-a-call`. It connects with modern third-party scheduling providers (**Cal.com** or **Calendly**) without requiring any backend server, calendar credentials, or complex OAuth setup.
+See [`PortfolioApi/README.md`](PortfolioApi/README.md) for local user-secrets (`Admin:ApiKey`, `ConnectionStrings:DefaultConnection`), EF Core SQL Server migrations, MonsterASP free-tier deployment, and `/admin` dashboard usage.
 
-#### How to configure your live scheduler:
+```powershell
+dotnet build PortfolioApi/PortfolioApi.csproj
+```
 
-1. **Create an account with a scheduling provider:**
-   - **Cal.com** (Recommended, free): [https://cal.com](https://cal.com)
-   - **Calendly** (Free tier): [https://calendly.com](https://calendly.com)
-2. **Connect your personal or work calendar:**
-   - Connect your Google Calendar or Outlook calendar so the scheduler automatically checks your real-time availability and prevents double-booking.
-3. **Create a technical discussion event:**
-   - Name: e.g. *Introductory Technical Call* or *ASP.NET Project Discussion*.
-   - Duration: e.g. `30 minutes`.
-   - Location: Google Meet, Zoom, or Phone.
-   - Copy your public event booking link (e.g. `https://cal.com/ibrahimtarek/30min` or `https://calendly.com/ibrahimtarek/30min`).
-4. **Update `wwwroot/data/profile.json`:**
-   ```json
-   "bookingUrl": "https://cal.com/your-username/30min",
-   "bookingDuration": "30 minutes",
-   "bookingFormat": "Google Meet"
-   ```
-5. **How it operates:**
-   - **When `bookingUrl` is configured:** The `/book-a-call` page embeds the live interactive scheduler allowing visitors to browse dates, pick an open time slot, submit their details, and immediately receive automated calendar invitations and confirmation emails. A prominent direct link to the provider's event page is also included in case the embed does not load.
-   - **When `bookingUrl` is empty (`""`):** The `/book-a-call` page honestly displays an *Awaiting Scheduler Event URL* status with clear setup guidance, ensuring no fake appointment confirmations are implied, while keeping direct contact channels (email, phone, WhatsApp) available.
-6. **How to test:**
-   - Run `dotnet run --project PortfolioApp.csproj` and navigate to `http://localhost:5247/book-a-call`.
-   - Confirm that the provider's date and time slots load, choose a test slot, and verify the confirmation email arrives in your inbox.
+---
 
-The contact form submits directly to the configured Formspree endpoint using a standard HTML `POST`. Keep `formspreeEndpoint` set in `profile.json` to enable the form; the contact email and phone links remain available as direct contact options.
+## Architecture & Data Flow
 
-WhatsApp is configured with a `wa.me` link in `whatsAppUrl`. Use the full international number without a leading `+`, spaces, or punctuation.
+1. **Public Portfolio Frontend (GitHub Pages — Free):**
+   - `Pages/Home.razor` — 14-section consultancy homepage (Hero, Services, Selected Work, Real Clients, Process 01–06, Philosophy, Approach, Testimonials drag carousel, Latest Articles, About/Credentials/Skills/Certificates, Free Consultation, FAQ, Final CTA, Footer).
+   - `Pages/Maintenance.razor` (`/maintenance`) — SiteCare-style Care Plan page (`[Name TBD]` / `[Price TBD]`), 6 care cards, Quarterly & Annual pricing cards, FAQ, and direct WhatsApp deep-link CTA (`wa.me/201019804919` with prefilled plan message — no payment gateway).
+   - `Pages/Courses.razor` (`/courses`) — "In Development" courses page with 3 proposed `.NET` tracks (TBD), accessible Waitlist Modal (`POST /api/leads/waitlist`), and FAQ.
+   - `Pages/Articles.razor` & `Pages/ArticleDetail.razor` (`/articles`, `/articles/{slug}`) — Markdown-backed articles with typographic covers, code copy buttons, share links, related posts, and hidden drafts (`draft: true`).
+   - `Components/MessagePopup.razor` — Scroll-triggered bottom-right contact pill opening a contact modal (`POST /api/leads/contact`, WhatsApp/Email reply preference).
+   - `Components/NewsletterForm.razor` — Footer & article newsletter signup (`POST /api/leads/newsletter`).
+2. **Honest Fallback Until Backend Is Deployed:**
+   - When `apiBaseUrl` in `wwwroot/data/profile.json` is empty (`""`), **no form ever fakes a submission**. Newsletter shows an honest "Coming soon" state, while MessagePopup and the Courses Waitlist Modal offer direct prefilled WhatsApp (`wa.me/201019804919`) and Outlook email (`ibrahimtarek1965@outlook.com`) links.
+   - Once `PortfolioApi` is deployed (e.g. MonsterASP free tier), set `"apiBaseUrl": "https://your-api-domain"` in `wwwroot/data/profile.json` to activate live lead capture across MessagePopup, Newsletter, Courses Waitlist, and Maintenance inquiries.
 
-This repository does not include a browser CMS. Make content changes in the JSON files and deploy them through GitHub.
+---
 
-## Deploy to GitHub Pages
+## CMS Setup (Pages CMS — Free, Git-Backed)
 
-1. Push the repository to GitHub with the default branch named `main`.
-2. Under **Settings → Pages → Build and deployment**, select **GitHub Actions**.
-3. For a project site such as `https://OWNER.github.io/REPOSITORY/`, add the repository Actions variable `PAGES_BASE_PATH` with the value `REPOSITORY`. For a user site such as `https://OWNER.github.io/`, leave the variable unset.
-4. Push to `main` or run **Actions → Deploy portfolio to GitHub Pages → Run workflow**.
+This repository includes [`.pages.yml`](.pages.yml) at the repo root for **[Pages CMS](https://app.pagescms.org)** (no backend server, no OAuth Worker, and no secrets in the repo).
 
-The workflow in `.github/workflows/deploy.yml` publishes the Blazor app and configures the base path and SPA fallback for GitHub Pages.
+### Connect Pages CMS (after your approval):
 
-## Project structure
+1. Sign in at **[https://app.pagescms.org](https://app.pagescms.org)** with GitHub.
+2. Install the Pages CMS GitHub App on **`IbrahimElmasry/IbrahimElmasry.github.io` only** (Selected repositories).
+3. Pages CMS automatically loads `.pages.yml`, letting you edit:
+   - **Articles (Markdown)** (`wwwroot/content/articles/*.md`)
+   - **Articles Index (`index.json`)** (`wwwroot/content/articles/index.json`)
+   - **Profile & Settings**, **Projects**, **Experience & Education**, **Skills**, **Certificates**, and **Testimonials**
+   - **Media** (`wwwroot/images` → `/images`)
+4. Every save commits to GitHub and triggers GitHub Pages deployment.
+
+### Keeping `wwwroot/content/articles/index.json` in Sync
+
+Because Blazor WebAssembly runs statically in the browser, `ArticleService` reads `wwwroot/content/articles/index.json` to list articles. Whenever you add, rename, or toggle `draft` on an article `.md` file, update its matching entry in **Articles Index (`index.json`)** inside Pages CMS. Any article with `draft: true` is hidden from Home, `/articles`, and direct `/articles/{slug}` URLs.
+
+---
+
+## Privacy-Friendly Analytics Activation
+
+No analytics scripts are active by default (and Google Analytics is omitted). After approving a free account on **Cloudflare Web Analytics** or **GoatCounter**, uncomment one of the prepared `<script>` blocks at the bottom of `wwwroot/index.html` and paste your token/subdomain.
+
+---
+
+## Booking a Call (`/book-a-call`)
+
+Update `bookingUrl`, `bookingDuration`, and `bookingFormat` in `wwwroot/data/profile.json` to connect Google Calendar Appointment Schedules, Cal.com, or Calendly.
+
+---
+
+## Project Structure
 
 ```text
 PortfolioApp/
-├── Components/             # Interactive widgets (CommandPalette, CodeOptimizer, ResumeModal, ChatWidget, ProjectScoper, GitHubActivity, ArchitectureDiagram)
-├── Models/                 # Profile, Project, Experience, Skill, Service, Process, FAQ models
-├── Pages/                  # Home, ProjectDetails, and BookCall pages
-├── Services/               # Static JSON content reader
-├── Layout/                 # MainLayout (header, section nav, footer)
-├── wwwroot/data/           # Editable JSON (profile, projects, services, process, faqs, skills, etc.)
-├── wwwroot/css/            # app.css, motion.css, and polish.css
-├── wwwroot/js/             # Scroll observer, light trails, and card interactions
-├── wwwroot/404.html         # GitHub Pages SPA route fallback
-└── .github/workflows/      # GitHub Pages deployment workflow
+├── .pages.yml                  # Pages CMS configuration (app.pagescms.org)
+├── DESIGN.md                   # v2 Light Consultancy Design System
+├── PortfolioApi/               # Separate ASP.NET Core 8 Web API + SQL Server + /admin dashboard
+├── Components/                 # ArticlesSection, CertificatesSection, GitHubActivity, MessagePopup, NewsletterForm
+├── Layout/                     # MainLayout (signature logo, Services dropdown, mobile drawer, footer)
+├── Models/                     # Profile, Project, Experience, Skill, Certificate, Testimonial, ArticleItem
+├── Pages/                      # Home, Maintenance, Courses, Articles, ArticleDetail, ProjectDetails, BookCall
+├── Services/                   # ContentService, ArticleService, LanguageService
+├── wwwroot/content/articles/   # Markdown articles + index.json manifest
+├── wwwroot/data/               # Editable JSON portfolio data
+├── wwwroot/css/                # app.css (v2 tokens & layout) + articles.css (articles polish)
+├── wwwroot/js/                 # motion.js (reveal, drag carousel, FAB) + articles.js (copy buttons)
+├── wwwroot/404.html            # GitHub Pages SPA route fallback
+└── .github/workflows/          # GitHub Pages deployment workflow
 ```
 
-
-## Colophon and rights
+## Colophon and Rights
 
 See [COLOPHON.md](COLOPHON.md) for authorship, design, and rights information.

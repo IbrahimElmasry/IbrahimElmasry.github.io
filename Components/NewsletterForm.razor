@@ -1,0 +1,177 @@
+@using System.Net.Http.Json
+@inject ContentService Content
+@inject LanguageService Lang
+@inject HttpClient Http
+@implements IDisposable
+
+<div class="newsletter-card">
+    <div class="newsletter-copy">
+        <div class="newsletter-eyebrow-row">
+            <span class="section-eyebrow">@(Lang.IsArabic ? "النشرة البريدية" : "Newsletter")</span>
+            @if (!IsApiLive)
+            {
+                <span class="newsletter-status-badge">
+                    @(Lang.IsArabic ? "قريبًا" : "Coming soon")
+                </span>
+            }
+        </div>
+        <h2 class="newsletter-heading">
+            @(Lang.IsArabic ? "مقالات وملاحظات هندسية في .NET" : "Notes on .NET & backend engineering")
+        </h2>
+        <p class="newsletter-desc">
+            @(Lang.IsArabic
+                ? "إشعار بسيط بالبريد عند نشر مقال تقني جديد فقط — بدون رسائل مزعجة، ويمكنك إلغاء الاشتراك في أي وقت."
+                : "An occasional email when a new technical article is published—no spam, unsubscribe anytime.")
+        </p>
+    </div>
+
+    @if (IsApiLive)
+    {
+        <form class="newsletter-form" @onsubmit="HandleSubscribeAsync">
+            <div class="newsletter-input-row">
+                <label class="newsletter-sr-only" for="@inputId">
+                    @(Lang.IsArabic ? "البريد الإلكتروني" : "Email address")
+                </label>
+                <input id="@inputId"
+                       class="newsletter-input"
+                       @bind="subscriberEmail"
+                       type="email"
+                       inputmode="email"
+                       autocomplete="email"
+                       required
+                       dir="ltr"
+                       placeholder="@(Lang.IsArabic ? "name@example.com" : "you@example.com")" />
+                <button class="button button-primary newsletter-submit" type="submit" disabled="@isSubmitting">
+                    @if (isSubmitting)
+                    {
+                        <span>@(Lang.IsArabic ? "جارٍ الاشتراك..." : "Subscribing...")</span>
+                    }
+                    else
+                    {
+                        <span>@(Lang.IsArabic ? "اشترك" : "Subscribe")</span>
+                    }
+                </button>
+            </div>
+            @if (!string.IsNullOrEmpty(feedbackMessage))
+            {
+                <p class="newsletter-note" role="status" aria-live="polite">@feedbackMessage</p>
+            }
+            else
+            {
+                <p class="newsletter-note">
+                    @(Lang.IsArabic
+                        ? "بإدخال بريدك الإلكتروني فإنك توافق على استلام إشعارات المقالات الجديدة فقط."
+                        : "By subscribing, you agree to receive occasional notifications when new articles are published.")
+                </p>
+            }
+        </form>
+    }
+    else
+    {
+        <div class="newsletter-form newsletter-form-pending" aria-describedby="@noteId">
+            <div class="newsletter-input-row">
+                <label class="newsletter-sr-only" for="@inputId">
+                    @(Lang.IsArabic ? "البريد الإلكتروني" : "Email address")
+                </label>
+                <input id="@inputId"
+                       class="newsletter-input"
+                       type="email"
+                       disabled
+                       aria-disabled="true"
+                       dir="ltr"
+                       placeholder="@(Lang.IsArabic ? "name@example.com" : "you@example.com")" />
+                <button class="button button-primary newsletter-submit"
+                        type="button"
+                        disabled
+                        aria-disabled="true">
+                    @(Lang.IsArabic ? "قريبًا" : "Coming soon")
+                </button>
+            </div>
+            <p id="@noteId" class="newsletter-note" role="note">
+                @if (Lang.IsArabic)
+                {
+                    <span>النشرة البريدية جاهزة وتنتظر تفعيل الـ API قريبًا. يمكنك التواصل معي مباشرة عبر </span>
+                    <a class="newsletter-inline-link" href="mailto:@ContactEmail">@ContactEmail</a><span>.</span>
+                }
+                else
+                {
+                    <span>Newsletter signup is prepared and awaiting backend API activation. In the meantime, reach me at </span>
+                    <a class="newsletter-inline-link" href="mailto:@ContactEmail">@ContactEmail</a><span>.</span>
+                }
+            </p>
+        </div>
+    }
+</div>
+
+@code {
+    /// <summary>
+    /// Optional compatibility parameter kept for callers passing Theme="light" or "auto".
+    /// All v2 surfaces share the unified light consultancy token system.
+    /// </summary>
+    [Parameter] public string Theme { get; set; } = "auto";
+
+    private Profile profile = new();
+    private readonly string instanceSuffix = Guid.NewGuid().ToString("N")[..8];
+    private string inputId => $"newsletter-email-{instanceSuffix}";
+    private string noteId => $"newsletter-note-{instanceSuffix}";
+    private string subscriberEmail = "";
+    private string feedbackMessage = "";
+    private bool isSubmitting;
+
+    private bool IsApiLive => !string.IsNullOrWhiteSpace(profile.ApiBaseUrl);
+
+    private string ContactEmail =>
+        string.IsNullOrWhiteSpace(profile.Email) ? "ibrahimtarek1965@outlook.com" : profile.Email;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Lang.OnLanguageChanged += HandleLanguageChanged;
+        profile = await Content.GetProfileAsync();
+    }
+
+    private async Task HandleSubscribeAsync()
+    {
+        if (string.IsNullOrWhiteSpace(subscriberEmail) || !IsApiLive)
+            return;
+
+        isSubmitting = true;
+        feedbackMessage = "";
+
+        try
+        {
+            var endpoint = $"{profile.ApiBaseUrl.TrimEnd('/')}/api/leads/newsletter";
+            var response = await Http.PostAsJsonAsync(endpoint, new { email = subscriberEmail.Trim() });
+
+            if (response.IsSuccessStatusCode)
+            {
+                feedbackMessage = Lang.IsArabic
+                    ? "تم الاشتراك بنجاح. شكرًا لانضمامك!"
+                    : "Subscribed successfully. Thanks for joining!";
+                subscriberEmail = "";
+            }
+            else
+            {
+                feedbackMessage = Lang.IsArabic
+                    ? "تعذر إتمام الاشتراك حاليًا. يرجى التحقق من البريد والمحاولة لاحقًا."
+                    : "Could not complete signup right now. Please check your email and try again.";
+            }
+        }
+        catch
+        {
+            feedbackMessage = Lang.IsArabic
+                ? "تعذر الاتصال بخادم النشرة البريدية حاليًا."
+                : "Could not reach the newsletter server right now.";
+        }
+        finally
+        {
+            isSubmitting = false;
+        }
+    }
+
+    private void HandleLanguageChanged() => StateHasChanged();
+
+    public void Dispose()
+    {
+        Lang.OnLanguageChanged -= HandleLanguageChanged;
+    }
+}

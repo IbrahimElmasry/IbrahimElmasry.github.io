@@ -3,3 +3,4 @@ obj/
 publish/
 build-temp/
 .vs/
+*.publishSettings

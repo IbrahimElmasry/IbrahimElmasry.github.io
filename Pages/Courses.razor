@@ -1,0 +1,483 @@
+@page "/courses"
+@using System.Net.Http.Json
+@inject ContentService Content
+@inject LanguageService Lang
+@inject HttpClient Http
+@inject Microsoft.JSInterop.IJSRuntime JS
+@implements IDisposable
+
+<PageTitle>@(Lang.IsArabic ? "دورات الباك إند (.NET) — قريبًا — إبراهيم طارق" : "Backend Courses (.NET) — Coming Soon — Ibrahim Tarek")</PageTitle>
+
+<HeadContent>
+    <meta name="description" content="Practical C#, .NET, ASP.NET Core, EF Core, AI-Assisted Development, Data Structures & Algorithms, and System Design courses currently in development by Ibrahim Tarek." />
+</HeadContent>
+
+<section class="band band-mint subpage-hero">
+    <div class="section-wrap">
+        <div class="subpage-hero-inner">
+            <span class="status-pill-teal">
+                @(Lang.IsArabic ? "قيد التطوير" : "In Development")
+            </span>
+            <h1 class="subpage-title">
+                @(Lang.IsArabic
+                    ? "تعلّم بناء أنظمة باك إند حقيقية بـ C# وASP.NET Core — عبر ٥ مسارات عملية."
+                    : "Practical .NET backend courses—five focused tracks built around real engineering skills.")
+            </h1>
+            <p class="subpage-lead">
+                @(Lang.IsArabic
+                    ? "محتوى تطبيقي مركّز بدون حشو نظري: من أساسيات C# و.NET وبناء APIs مع EF Core، إلى التطوير بمساعدة الذكاء الاصطناعي، هياكل البيانات والخوارزميات، وتصميم الأنظمة."
+                    : "Focused, project-driven training with zero filler: C# & .NET Foundations, ASP.NET Core APIs & EF Core, AI-Assisted Development, Data Structures & Algorithms, and System Design.")
+            </p>
+            <div class="subpage-hero-actions">
+                <button type="button" class="button button-primary" @onclick="OpenWaitlistAsync">
+                    @(Lang.IsArabic ? "انضم لقائمة الانتظار" : "Join the waiting list") <span aria-hidden="true">→</span>
+                </button>
+                <a class="button button-outline" href="#curriculum">
+                    @(Lang.IsArabic ? "استعرض المسارات الـ ٥" : "Explore the 5 tracks") <span aria-hidden="true">↘</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="band band-white band-border-y">
+    <div class="section-wrap courses-strip-wrap">
+        <div class="courses-info-strip">
+            <div class="courses-info-item">
+                <span class="eyebrow">@(Lang.IsArabic ? "الحالة" : "STATUS")</span>
+                <strong>@(Lang.IsArabic ? "قيد الإعداد والتسجيل قريبًا" : "Currently in development")</strong>
+                <p>@(Lang.IsArabic ? "لم يتم تحديد السعر أو موعد الإطلاق بعد — المسجلون في القائمة يُخطَرون أولًا." : "No launch date or price announced yet—waitlist members hear first.")</p>
+            </div>
+            <div class="courses-info-item">
+                <span class="eyebrow">@(Lang.IsArabic ? "الأسلوب" : "FORMAT")</span>
+                <strong>@(Lang.IsArabic ? "مشاريع وتطبيقات عملية" : "Hands-on project builds")</strong>
+                <p>@(Lang.IsArabic ? "شيفرة حقيقية، معمارية نظيفة، واختبار وتشخيص واقعي بدل الأمثلة السطحية." : "Real codebases, clean architecture, and debugging habits instead of toy snippets.")</p>
+            </div>
+            <div class="courses-info-item">
+                <span class="eyebrow">@(Lang.IsArabic ? "التواصل" : "UPDATES")</span>
+                <strong>@(Lang.IsArabic ? "بدون رسائل مزعجة" : "Zero spam")</strong>
+                <p>@(Lang.IsArabic ? "تواصل واحد فقط عند فتح التسجيل أو توفر نسخة مبكرة." : "You will only be contacted when a course opens or early access is ready.")</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="band band-offwhite" id="curriculum">
+    <div class="section-wrap">
+        <div class="section-header-split">
+            <div>
+                <span class="eyebrow">@(Lang.IsArabic ? "المنهج الدراسي" : "CURRICULUM TRACKS")</span>
+                <h2>@(Lang.IsArabic ? "خمسة مسارات عملية لمهندسي الباك إند" : "Five focused tracks under development")</h2>
+            </div>
+            <p>
+                @(Lang.IsArabic
+                    ? "تغطي المسارات الخمسة المهارات الجوهرية من أساسيات C# وحتى تصميم الأنظمة والمقابلات التقنية."
+                    : "Five structured tracks spanning core .NET fundamentals, production APIs, AI workflows, problem solving, and system architecture.")
+            </p>
+        </div>
+
+        <div class="curriculum-grid">
+            <article class="curriculum-card">
+                <span class="eyebrow">@(Lang.IsArabic ? "المسار ٠١" : "TRACK 01")</span>
+                <h3>@(Lang.IsArabic ? "أساسيات C# و.NET" : "C# & .NET Foundations")</h3>
+                <p>
+                    @(Lang.IsArabic
+                        ? "بناء أساس صلب في لغة C#، البرمجة الكائنية، مبادئ SOLID، وكتابة شيفرة قابلة للقراءة والصيانة."
+                        : "Build a dependable foundation in modern C#, object-oriented design, SOLID principles, LINQ, and maintainable code structure.")
+                </p>
+                <div class="topic-pills">
+                    <span class="topic-pill">C#</span>
+                    <span class="topic-pill">OOP &amp; SOLID</span>
+                    <span class="topic-pill">LINQ</span>
+                    <span class="topic-pill">Async / Await</span>
+                </div>
+            </article>
+
+            <article class="curriculum-card">
+                <span class="eyebrow">@(Lang.IsArabic ? "المسار ٠٢" : "TRACK 02")</span>
+                <h3>@(Lang.IsArabic ? "واجهات ASP.NET Core وEF Core" : "ASP.NET Core APIs & EF Core")</h3>
+                <p>
+                    @(Lang.IsArabic
+                        ? "تصميم RESTful APIs حقيقية، نمذجة قواعد بيانات SQL Server بـ EF Core، المصادقة بـ JWT، وتنظيم المشروع ببنية نظيفة."
+                        : "Design real RESTful APIs, model SQL Server schemas with EF Core, implement Identity & JWT auth, and structure layers cleanly.")
+                </p>
+                <div class="topic-pills">
+                    <span class="topic-pill">ASP.NET Core</span>
+                    <span class="topic-pill">EF Core</span>
+                    <span class="topic-pill">SQL Server</span>
+                    <span class="topic-pill">Clean Architecture</span>
+                    <span class="topic-pill">JWT Auth</span>
+                </div>
+            </article>
+
+            <article class="curriculum-card">
+                <span class="eyebrow">@(Lang.IsArabic ? "المسار ٠٣" : "TRACK 03")</span>
+                <h3>@(Lang.IsArabic ? "التطوير بمساعدة الذكاء الاصطناعي" : "AI-Assisted Development")</h3>
+                <p>
+                    @(Lang.IsArabic
+                        ? "كيف تستخدم أدوات الذكاء الاصطناعي كمساعد هندسي في مراجعة الكود، كتابة الاختبارات، وتسريع التنفيذ مع الحفاظ على الفهم الكامل."
+                        : "Use AI coding tools pragmatically for scaffolding, code reviews, debugging, and testing—without losing engineering ownership.")
+                </p>
+                <div class="topic-pills">
+                    <span class="topic-pill">Engineering Workflows</span>
+                    <span class="topic-pill">Code Review</span>
+                    <span class="topic-pill">Testing</span>
+                    <span class="topic-pill">.NET Prompting</span>
+                </div>
+            </article>
+
+            <article class="curriculum-card">
+                <span class="eyebrow">@(Lang.IsArabic ? "المسار ٠٤" : "TRACK 04")</span>
+                <h3>@(Lang.IsArabic ? "هياكل البيانات والخوارزميات" : "Data Structures & Algorithms")</h3>
+                <p>
+                    @(Lang.IsArabic
+                        ? "فهم عملي لهياكل البيانات الأساسية، تحليل التعقيد الزمني والمكاني، وحل مشكلات المقابلات التقنية بلغة C#."
+                        : "Practical mastery of core data structures, Big-O complexity, recursion, graphs, and interview problem-solving in C#.")
+                </p>
+                <div class="topic-pills">
+                    <span class="topic-pill">Big-O</span>
+                    <span class="topic-pill">Trees &amp; Graphs</span>
+                    <span class="topic-pill">Sorting &amp; Search</span>
+                    <span class="topic-pill">C# Practice</span>
+                </div>
+            </article>
+
+            <article class="curriculum-card">
+                <span class="eyebrow">@(Lang.IsArabic ? "المسار ٠٥" : "TRACK 05")</span>
+                <h3>@(Lang.IsArabic ? "تصميم الأنظمة (System Design)" : "System Design")</h3>
+                <p>
+                    @(Lang.IsArabic
+                        ? "مبادئ تصميم أنظمة قابلة للتوسع والاعتماد: التخزين المؤقت، قوائم الانتظار، تقسيم قواعد البيانات، وموازنة الحمل بأسلوب عملي."
+                        : "Practical backend architecture: caching strategies, indexing, queues, reliability trade-offs, and designing scalable services.")
+                </p>
+                <div class="topic-pills">
+                    <span class="topic-pill">Caching</span>
+                    <span class="topic-pill">Database Scaling</span>
+                    <span class="topic-pill">Queues</span>
+                    <span class="topic-pill">Trade-offs</span>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="band band-dark">
+    <div class="section-wrap">
+        <div class="final-cta-inner">
+            <span class="eyebrow">@(Lang.IsArabic ? "قائمة الانتظار" : "EARLY ACCESS")</span>
+            <h2>@(Lang.IsArabic ? "كن أول من يعلم عند إطلاق الدورات" : "Be the first to know when enrollment opens")</h2>
+            <p>
+                @(Lang.IsArabic
+                    ? "سجّل بياناتك في قائمة الانتظار ليصلك إشعار مباشر فور جاهزية أول مسار، وأخبرني أي مسار يهمك أكثر."
+                    : "Join the waiting list to get notified as soon as the first track is ready, and let me know which track would help you most.")
+            </p>
+            <div class="final-cta-actions">
+                <button type="button" class="button button-primary" @onclick="OpenWaitlistAsync">
+                    @(Lang.IsArabic ? "انضم لقائمة الانتظار" : "Join the waiting list") <span aria-hidden="true">→</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="band band-white">
+    <div class="section-wrap">
+        <div class="section-header-stack">
+            <span class="eyebrow">@(Lang.IsArabic ? "الأسئلة الشائعة" : "FAQ")</span>
+            <h2>@(Lang.IsArabic ? "أسئلة شائعة حول الدورات" : "Questions about the upcoming courses")</h2>
+        </div>
+
+        <div class="faq-list">
+            <details class="faq-item" open>
+                <summary>
+                    <span>@(Lang.IsArabic ? "متى ستكون الدورات متاحة؟" : "When will the courses launch?")</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-answer">
+                    @(Lang.IsArabic
+                        ? "الدورات حاليًا قيد الإعداد ولم يُحدد موعد إطلاق رسمي بعد. المسجلون في قائمة الانتظار سيتلقون إشعارًا فور جاهزية المحتوى الأول."
+                        : "The courses are actively in development with no fixed launch date yet. Everyone on the waiting list will be notified first once the initial track is ready.")
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>@(Lang.IsArabic ? "ما هي التكلفة المتوقعة؟" : "How much will the courses cost?")</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-answer">
+                    @(Lang.IsArabic
+                        ? "لم يتم تحديد السعر بعد. سيتم الإعلان عن التفاصيل والأسعار بوضوح قبل فتح التسجيل."
+                        : "Pricing has not been finalized yet. Full details will be shared transparently before enrollment opens.")
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>@(Lang.IsArabic ? "هل الدورات مناسبة للمبتدئين في .NET؟" : "Are these courses suitable for beginners?")</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-answer">
+                    @(Lang.IsArabic
+                        ? "نعم، المسار الأول يبدأ من أساسيات C# و.NET، ثم يتدرج المسار الثاني إلى بناء واجهات برمجية عملية باستخدام ASP.NET Core وEF Core."
+                        : "Yes. Track 01 starts with C# and .NET fundamentals, while Track 02 builds directly into practical ASP.NET Core Web APIs and EF Core.")
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>@(Lang.IsArabic ? "هل الانضمام لقائمة الانتظار يلزمني بالشراء؟" : "Does joining the waiting list commit me to buying?")</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-answer">
+                    @(Lang.IsArabic
+                        ? "إطلاقًا. قائمة الانتظار فقط لإبلاغك عند الإطلاق وأخذ رأيك في المسارات الأكثر أهمية."
+                        : "Not at all. Joining the waiting list simply lets me notify you when enrollment opens and helps prioritize which track launches first.")
+                </div>
+            </details>
+        </div>
+    </div>
+</section>
+
+@if (isModalOpen)
+{
+    <div class="msg-popup-backdrop waitlist-modal-backdrop"
+         @onclick="CloseWaitlistAsync"
+         @onkeydown="HandleKeyDown"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="waitlist-modal-title">
+        <div class="msg-popup-panel waitlist-modal-panel" @onclick:stopPropagation="true">
+            <div class="msg-popup-header">
+                <div class="msg-popup-title-wrap">
+                    <span class="msg-popup-name">@(Lang.IsArabic ? "دورات الباك إند (.NET)" : "Backend Courses (.NET)")</span>
+                    <h2 id="waitlist-modal-title" class="msg-popup-heading">@(Lang.IsArabic ? "انضم لقائمة الانتظار" : "Join the Waiting List")</h2>
+                    <span class="msg-popup-sub">@(Lang.IsArabic ? "سنخطرك فور فتح التسجيل." : "Get notified as soon as enrollment opens.")</span>
+                </div>
+                <button type="button"
+                        class="msg-popup-close"
+                        @onclick="CloseWaitlistAsync"
+                        aria-label="@(Lang.IsArabic ? "إغلاق نافذة قائمة الانتظار" : "Close waiting list modal")">
+                    <span aria-hidden="true">✕</span>
+                </button>
+            </div>
+
+            <form class="msg-popup-form" @onsubmit="HandleSubmitAsync">
+                <div class="form-row-2">
+                    <label class="form-field">
+                        <span>@(Lang.IsArabic ? "الاسم الأول *" : "First Name *")</span>
+                        <input type="text" @bind="firstName" required autocomplete="given-name" placeholder="@(Lang.IsArabic ? "أحمد" : "Ahmed")" />
+                    </label>
+                    <label class="form-field">
+                        <span>@(Lang.IsArabic ? "الاسم الأخير *" : "Last Name *")</span>
+                        <input type="text" @bind="lastName" required autocomplete="family-name" placeholder="@(Lang.IsArabic ? "حسن" : "Hassan")" />
+                    </label>
+                </div>
+
+                <label class="form-field">
+                    <span>@(Lang.IsArabic ? "البريد الإلكتروني *" : "Email *")</span>
+                    <input type="email" @bind="email" required autocomplete="email" dir="ltr" placeholder="name@example.com" />
+                </label>
+
+                <div class="form-field">
+                    <label for="waitlist-phone-input">@(Lang.IsArabic ? "رقم الهاتف *" : "Phone *")</label>
+                    <div class="phone-input-group" dir="ltr">
+                        <span class="phone-prefix" aria-label="Egypt +20">
+                            <svg width="20" height="14" viewBox="0 0 21 15" aria-hidden="true">
+                                <rect width="21" height="5" fill="#CE1126" />
+                                <rect y="5" width="21" height="5" fill="#FFFFFF" />
+                                <rect y="10" width="21" height="5" fill="#000000" />
+                                <circle cx="10.5" cy="7.5" r="1.4" fill="#C09300" />
+                            </svg>
+                            <span>+20</span>
+                        </span>
+                        <input id="waitlist-phone-input" type="tel" @bind="phone" required autocomplete="tel-national" placeholder="10 1234 5678" />
+                    </div>
+                </div>
+
+                <label class="form-field">
+                    <span>@(Lang.IsArabic ? "المسار الأكثر أهمية لك (اختياري)" : "Track you're most interested in (optional)")</span>
+                    <select @bind="courseTopic" class="waitlist-select">
+                        <option value="">@(Lang.IsArabic ? "كل المسارات الـ ٥" : "All 5 tracks")</option>
+                        <option value="C# & .NET Foundations">@(Lang.IsArabic ? "أساسيات C# و.NET" : "C# & .NET Foundations")</option>
+                        <option value="ASP.NET Core APIs & EF Core">@(Lang.IsArabic ? "واجهات ASP.NET Core وEF Core" : "ASP.NET Core APIs & EF Core")</option>
+                        <option value="AI-Assisted Development">@(Lang.IsArabic ? "التطوير بمساعدة الذكاء الاصطناعي" : "AI-Assisted Development")</option>
+                        <option value="Data Structures & Algorithms">@(Lang.IsArabic ? "هياكل البيانات والخوارزميات" : "Data Structures & Algorithms")</option>
+                        <option value="System Design">@(Lang.IsArabic ? "تصميم الأنظمة (System Design)" : "System Design")</option>
+                    </select>
+                </label>
+
+                @if (!string.IsNullOrEmpty(statusMessage))
+                {
+                    <div class="msg-status-box" role="status" aria-live="polite">
+                        <span>@statusMessage</span>
+                        @if (showDirectFallback)
+                        {
+                            <div class="msg-status-actions">
+                                <a class="button button-primary button-sm" href="@BuildWhatsAppUrl()" target="_blank" rel="noreferrer">
+                                    @(Lang.IsArabic ? "سجّل عبر واتساب" : "Send via WhatsApp") <span aria-hidden="true">↗</span>
+                                </a>
+                                <a class="button button-outline button-sm" href="@BuildMailtoUrl()">
+                                    @(Lang.IsArabic ? "سجّل عبر البريد" : "Send via Email") <span aria-hidden="true">↗</span>
+                                </a>
+                            </div>
+                        }
+                    </div>
+                }
+
+                <button type="submit" class="button button-primary" disabled="@isSubmitting">
+                    @if (isSubmitting)
+                    {
+                        <span>@(Lang.IsArabic ? "جارٍ التسجيل..." : "Submitting...")</span>
+                    }
+                    else
+                    {
+                        <span>@(Lang.IsArabic ? "انضم لقائمة الانتظار" : "Join the Waiting List")</span>
+                    }
+                </button>
+            </form>
+        </div>
+    </div>
+}
+
+@code {
+    private Profile profile = new();
+    private bool isModalOpen;
+    private bool isSubmitting;
+    private bool showDirectFallback;
+    private string firstName = "";
+    private string lastName = "";
+    private string email = "";
+    private string phone = "";
+    private string courseTopic = "";
+    private string statusMessage = "";
+
+    private string ContactEmail =>
+        string.IsNullOrWhiteSpace(profile.Email) ? "ibrahimtarek1965@outlook.com" : profile.Email;
+
+    private string WhatsAppNumber =>
+        string.IsNullOrWhiteSpace(profile.WhatsAppNumber) ? "201019804919" : profile.WhatsAppNumber;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Lang.OnLanguageChanged += HandleLanguageChanged;
+        profile = await Content.GetProfileAsync();
+    }
+
+    private async Task OpenWaitlistAsync()
+    {
+        isModalOpen = true;
+        statusMessage = "";
+        showDirectFallback = false;
+        try
+        {
+            await JS.InvokeVoidAsync("portfolioSetBodyLock", true);
+        }
+        catch
+        {
+            // Ignore JS interop failures during teardown/prerender
+        }
+    }
+
+    private async Task CloseWaitlistAsync()
+    {
+        isModalOpen = false;
+        try
+        {
+            await JS.InvokeVoidAsync("portfolioSetBodyLock", false);
+        }
+        catch
+        {
+            // Ignore JS interop failures during teardown/prerender
+        }
+    }
+
+    private async Task HandleKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape")
+        {
+            await CloseWaitlistAsync();
+        }
+    }
+
+    private async Task HandleSubmitAsync()
+    {
+        statusMessage = "";
+        showDirectFallback = false;
+
+        if (string.IsNullOrWhiteSpace(profile.ApiBaseUrl))
+        {
+            showDirectFallback = true;
+            statusMessage = Lang.IsArabic
+                ? "نقطة حفظ قائمة الانتظار (API) غير مفعّلة بعد على هذا الإصدار الثابت. يمكنك إرسال بياناتك مباشرة عبر واتساب أو البريد الإلكتروني أدناه:"
+                : "The live waitlist API is not activated yet on this static preview. You can register your interest directly via WhatsApp or email below:";
+            return;
+        }
+
+        isSubmitting = true;
+        try
+        {
+            var endpoint = $"{profile.ApiBaseUrl.TrimEnd('/')}/api/leads/waitlist";
+            var response = await Http.PostAsJsonAsync(endpoint, new
+            {
+                firstName = firstName.Trim(),
+                lastName = lastName.Trim(),
+                email = email.Trim(),
+                phone = $"+20{phone.Trim().TrimStart('0')}",
+                courseTopic = string.IsNullOrWhiteSpace(courseTopic) ? null : courseTopic.Trim()
+            });
+
+            if (response.IsSuccessStatusCode)
+            {
+                statusMessage = Lang.IsArabic
+                    ? "تم تسجيلك في قائمة الانتظار بنجاح. سأراسلك فور جاهزية الدورات."
+                    : "You're on the waiting list. I'll notify you as soon as enrollment opens.";
+                firstName = "";
+                lastName = "";
+                email = "";
+                phone = "";
+                courseTopic = "";
+            }
+            else
+            {
+                showDirectFallback = true;
+                statusMessage = Lang.IsArabic
+                    ? "تعذر حفظ الطلب حاليًا عبر الخادم. يمكنك التسجيل مباشرة عبر واتساب أو البريد الإلكتروني أدناه:"
+                    : "Could not save your request right now. You can register directly via WhatsApp or email below:";
+            }
+        }
+        catch
+        {
+            showDirectFallback = true;
+            statusMessage = Lang.IsArabic
+                ? "تعذر الاتصال بخادم قائمة الانتظار حاليًا. يمكنك التسجيل مباشرة عبر واتساب أو البريد الإلكتروني أدناه:"
+                : "Could not reach the waitlist server right now. You can register directly via WhatsApp or email below:";
+        }
+        finally
+        {
+            isSubmitting = false;
+        }
+    }
+
+    private string BuildWhatsAppUrl()
+    {
+        var topic = string.IsNullOrWhiteSpace(courseTopic) ? "All 5 tracks" : courseTopic;
+        var text = $"Hi Ibrahim, please add me to the courses waiting list. Name: {firstName} {lastName}, Email: {email}, Track: {topic}";
+        return $"https://wa.me/{WhatsAppNumber}?text={Uri.EscapeDataString(text)}";
+    }
+
+    private string BuildMailtoUrl()
+    {
+        var subject = Uri.EscapeDataString("Courses Waiting List — Ibrahim Tarek");
+        var topic = string.IsNullOrWhiteSpace(courseTopic) ? "All 5 tracks" : courseTopic;
+        var body = Uri.EscapeDataString($"Name: {firstName} {lastName}\nEmail: {email}\nPhone: +20 {phone}\nTrack: {topic}");
+        return $"mailto:{ContactEmail}?subject={subject}&body={body}";
+    }
+
+    private void HandleLanguageChanged() => StateHasChanged();
+
+    public void Dispose()
+    {
+        Lang.OnLanguageChanged -= HandleLanguageChanged;
+    }
+}
