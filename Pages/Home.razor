@@ -9,35 +9,35 @@
 
 <section class="hero section-wrap" id="top">
     <div class="hero-copy">
-        <div class="eyebrow"><span class="status-dot"></span> @(Lang.IsArabic ? "متاح لفرص ومشاريع ASP.NET" : "OPEN TO ASP.NET OPPORTUNITIES") <span class="eyebrow-line"></span> @(Lang.IsArabic ? "الإسكندرية، مصر" : "ALEXANDRIA, EGYPT")</div>
+        <div class="eyebrow">
+            <span class="status-dot"></span>
+            @(Lang.IsArabic ? "متاح لفرص عمل ومشاريع ASP.NET" : "OPEN TO BACKEND ROLES & FREELANCE")
+            <span class="eyebrow-line"></span>
+            @(Lang.IsArabic ? "الإسكندرية، مصر" : "ALEXANDRIA, EGYPT")
+        </div>
         <h1>
-            <span class="hero-title-line">.NET</span><br />
-            <span class="hero-title-line gradient-title">@(Lang.IsArabic ? "مهندس برمجيات." : "developer.")</span><br />
-            <span class="hero-title-line serif-title">@(Lang.IsArabic ? "أبني حلولاً تصنع فارقاً." : "Building for people.")</span>
+            @(Lang.IsArabic ? "إبراهيم طارق" : "Ibrahim Tarek")
+            <span class="hero-role-sub">@(Lang.IsArabic ? "مطور باك إند — ASP.NET Core و C# و SQL Server" : "Junior Backend Developer · ASP.NET Core, C# & SQL Server")</span>
         </h1>
         <p class="hero-lead">
             @if (Lang.IsArabic)
             {
-                <span>أبني تطبيقات ويب وأنظمة مكتبية موثوقة وعالية الأداء باستخدام <span class="hero-lead-highlight">ASP.NET Core</span> و <span class="hero-lead-highlight">C#</span> و <span class="hero-lead-highlight">SQL Server</span>، مع تركيز دقيق على <span class="hero-lead-highlight">Clean Architecture</span> وتجربة مستخدم متكاملة.</span>
+                <span>أبني تطبيقات ويب وواجهات برمجية موثوقة باستخدام <span class="hero-lead-highlight">ASP.NET Core</span> و<span class="hero-lead-highlight">C#</span> و<span class="hero-lead-highlight">Entity Framework Core</span> و<span class="hero-lead-highlight">SQL Server</span>، مع تركيز على البنية النظيفة والتسليم الفعلي للمشاريع.</span>
             }
             else
             {
-                <span>I build practical web applications with <span class="hero-lead-highlight">ASP.NET Core</span>, <span class="hero-lead-highlight">C#</span>, and <span class="hero-lead-highlight">SQL Server</span>, with a focus on <span class="hero-lead-highlight">clean architecture</span>, useful features, and reliable user experiences.</span>
+                <span>I build reliable web applications and RESTful APIs with <span class="hero-lead-highlight">ASP.NET Core</span>, <span class="hero-lead-highlight">C#</span>, <span class="hero-lead-highlight">EF Core</span>, and <span class="hero-lead-highlight">SQL Server</span>—grounded in Clean Architecture and real delivered projects.</span>
             }
         </p>
-        
+
         <div class="hero-actions">
-            <a class="button button-primary" href="book-a-call">@(Lang.IsArabic ? "احجز مكالمة" : "Book a call") <span>↗</span></a>
-            <a class="button button-quiet" href="#work">@(Lang.IsArabic ? "استكشف الأعمال" : "Explore work") <span>↘</span></a>
-            <a class="button button-quiet" href="#api-explorer">@(Lang.IsArabic ? "واجهة الـ API" : "Live API") <span>⚡</span></a>
-            <a class="button button-quiet" href="#contact">@(Lang.IsArabic ? "تواصل معي" : "Get in touch") <span>↗</span></a>
+            <a class="button button-primary" href="#work">@(Lang.IsArabic ? "شوف المشاريع" : "View projects") <span aria-hidden="true">↘</span></a>
             @if (!string.IsNullOrWhiteSpace(profile.ResumeUrl))
             {
-                <a class="button button-quiet" href="@profile.ResumeUrl" target="_blank" rel="noreferrer">@(Lang.IsArabic ? "السيرة الذاتية" : "Resume") <span>↗</span></a>
+                <a class="button button-quiet" href="@profile.ResumeUrl" target="_blank" rel="noreferrer">@(Lang.IsArabic ? "حمّل السيرة الذاتية" : "Download CV") <span aria-hidden="true">↗</span></a>
             }
+            <a class="button button-quiet" href="book-a-call">@(Lang.IsArabic ? "احجز مكالمة" : "Book a call") <span aria-hidden="true">↗</span></a>
         </div>
-
-        <VoiceGreeting />
 
         <div class="social-row">
             <a href="@profile.GithubUrl" target="_blank" rel="noreferrer">GitHub ↗</a>
@@ -52,152 +52,46 @@
         <div class="proof-strip">
             <div class="proof-item">
                 <span class="proof-metric">ASP.NET</span>
-                <span class="proof-label">Core &amp; C# Focus</span>
+                <span class="proof-label">@(Lang.IsArabic ? "Core و C#" : "Core & C# Focus")</span>
             </div>
             <div class="proof-item">
-                <span class="proof-metric">04</span>
-                <span class="proof-label">Documented Projects</span>
+                <span class="proof-metric">@projects.Count.ToString("00")</span>
+                <span class="proof-label">@(Lang.IsArabic ? "مشاريع موثّقة" : "Documented Projects")</span>
             </div>
             <div class="proof-item">
                 <span class="proof-metric">DEPI</span>
-                <span class="proof-label">Track Graduate</span>
+                <span class="proof-label">@(Lang.IsArabic ? "خريج تراك ASP.NET" : "ASP.NET Track Graduate")</span>
             </div>
             <div class="proof-item">
                 <span class="proof-metric">B.Tech</span>
-                <span class="proof-label">Information Systems</span>
+                <span class="proof-label">@(Lang.IsArabic ? "نظم المعلومات" : "Information Systems")</span>
             </div>
         </div>
-    </div>
-
-    <div class="hero-visual">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <svg class="flow-lines" viewBox="0 0 560 420" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-                <linearGradient id="flowGradient" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0" stop-color="#91f7ed" />
-                    <stop offset=".55" stop-color="#d1edbd" />
-                    <stop offset="1" stop-color="#f3cf9e" />
-                </linearGradient>
-                <filter id="flowGlow" x="-40%" y="-100%" width="180%" height="300%">
-                    <feGaussianBlur stdDeviation="2.8" result="blur" />
-                    <feMerge>
-                        <feMergeNode in="blur" />
-                        <feMergeNode in="SourceGraphic" />
-                    </feMerge>
-                </filter>
-            </defs>
-            <path class="flow-track" d="M10 100 C125 42 157 152 267 112 S426 72 548 128" />
-            <path class="flow-track" d="M12 214 C102 166 190 261 282 213 S432 167 548 220" />
-            <path class="flow-track" d="M15 332 C128 268 173 374 290 328 S431 287 545 344" />
-            <path class="flow-trail flow-trail-one" pathLength="1" d="M10 100 C125 42 157 152 267 112 S426 72 548 128" />
-            <path class="flow-trail flow-trail-two" pathLength="1" d="M12 214 C102 166 190 261 282 213 S432 167 548 220" />
-            <path class="flow-trail flow-trail-three" pathLength="1" d="M15 332 C128 268 173 374 290 328 S431 287 545 344" />
-            <circle class="flow-node node-start" cx="10" cy="100" r="3" />
-            <circle class="flow-node node-end" cx="548" cy="128" r="3" />
-            <circle class="flow-node node-start" cx="12" cy="214" r="3" />
-            <circle class="flow-node node-end" cx="548" cy="220" r="3" />
-            <circle class="flow-node node-start" cx="15" cy="332" r="3" />
-            <circle class="flow-node node-end" cx="545" cy="344" r="3" />
-        </svg>
-        <div class="core-card core-card-branded">
-            <div class="core-top-hud">
-                <span class="core-status-pill">
-                    <span class="live-pulse"></span>
-                    <span>ACTIVE ARCHITECTURE</span>
-                </span>
-                <span class="core-loc-tag">Alexandria, EG</span>
-            </div>
-
-            <div class="core-emblem-stage">
-                <div class="emblem-halo"></div>
-                <div class="emblem-ring"></div>
-                <img src="images/logo/it-architect-3d.png" alt="Ibrahim Tarek 3D Architectural Monogram" class="core-hero-emblem" />
-            </div>
-
-            <div class="core-identity">
-                <h3 class="core-name">Ibrahim Tarek<span class="core-name-dot">.</span></h3>
-                <span class="core-role">JUNIOR BACKEND DEVELOPER · ASP.NET CORE · C#</span>
-            </div>
-
-            <div class="core-spec-chips">
-                <span class="spec-chip">C# / .NET 8</span>
-                <span class="spec-chip">Clean Arch</span>
-                <span class="spec-chip">SQL Server</span>
-            </div>
-
-            <div class="core-footer-hud">
-                <span class="core-perf">99.98% RELIABILITY</span>
-                <span class="core-ping">● 0.8ms LATENCY</span>
-            </div>
-        </div>
-        <span class="float-tag tag-api">API design <b>↗</b></span>
-        <span class="float-tag tag-cloud">problem solver <b>✳</b></span>
-        <span class="float-tag tag-dotnet">.NET <b>✦</b></span>
-        <span class="visual-index">01 / 04</span>
-    </div>
-    <div class="hero-bottom">
-        <span>SCROLL TO EXPLORE <span class="scroll-arrow">↓</span></span>
-        <span>BUILDING THINGS THAT MATTER, ONE REQUEST AT A TIME.</span>
-        <span>01 — 08</span>
     </div>
 </section>
-
-<div class="section-wrap telemetry-wrap">
-    <TelemetryDashboard />
-</div>
 
 <section class="section-wrap work-section" id="work">
     <div class="section-heading">
         <div>
-            <span class="section-kicker">01 / SELECTED WORK</span>
-            <h2>Proof in <em>practice.</em></h2>
+            <span class="section-kicker">@(Lang.IsArabic ? "أعمال مختارة" : "SELECTED WORK")</span>
+            <h2>@(Lang.IsArabic ? "مشاريع" : "Proof in") <em>@(Lang.IsArabic ? "حقيقية." : "practice.")</em></h2>
         </div>
-        <p>A selection of systems and products<br />designed to solve real problems.</p>
+        <p>@(Lang.IsArabic ? "مجموعة من المشاريع الفعلية — شغل فريلانس حي، مشاريع تخرج، وأنظمة سطح مكتب." : "Delivered client platforms, graduation systems, and offline-first .NET applications.")</p>
     </div>
-    <div class="filters">
-        <button class="filter-pill @(activeTag is null ? "active" : "")" @onclick="() => Filter(null)">
-            All projects <span>@projects.Count</span>
-        </button>
-        @foreach (var tag in projects.SelectMany(p => p.Tags).Distinct().Take(5))
-        {
-            <button class="filter-pill @(activeTag == tag ? "active" : "")" @onclick="() => Filter(tag)">@tag</button>
-        }
-    </div>
+
     <div class="project-grid">
-        @foreach (var project in VisibleProjects)
+        @foreach (var project in projects)
         {
             <article class="project-card">
-                <div class="project-art art-@Math.Abs(project.Slug.GetHashCode() % 4)">
+                <div class="project-art">
                     @if (!string.IsNullOrWhiteSpace(project.ImageUrl))
                     {
-                        <div class="project-preview-frame">
-                            <div class="preview-chrome" aria-hidden="true">
-                                <span></span><span></span><span></span>
-                                <i>@project.Title</i>
-                                <b>LIVE PREVIEW</b>
-                            </div>
-                            <img class="project-cover" src="@ImageSource(project.ImageUrl)" alt="@(string.IsNullOrWhiteSpace(project.ImageAlt) ? $"Preview of {project.Title}" : project.ImageAlt)" loading="lazy" />
-                        </div>
+                        <img class="project-cover" src="@ImageSource(project.ImageUrl)" alt="@(string.IsNullOrWhiteSpace(project.ImageAlt) ? $"Preview of {project.Title}" : project.ImageAlt)" loading="lazy" />
                     }
-                    else
-                    {
-                        <div class="art-window">
-                            <div class="window-top"><span></span><span></span><span></span><i>@project.Slug / overview</i></div>
-                            <div class="window-content">
-                                <div class="code-line short"></div>
-                                <div class="code-line"></div>
-                                <div class="code-line medium"></div>
-                                <div class="code-line accent"></div>
-                                <div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                            </div>
-                        </div>
-                    }
-                    <span class="project-number">0@(projects.IndexOf(project) + 1)</span>
                 </div>
                 <div class="project-info">
                     <div>
-                        <span class="project-label">@(project.Period.Length > 0 ? project.Period : project.Featured ? "FEATURED PROJECT" : "ENGINEERING PROJECT")</span>
+                        <span class="project-label">@(project.Period.Length > 0 ? project.Period : "PROJECT")</span>
                         <h3>@project.Title</h3>
                     </div>
                     <a class="round-link" href="projects/@project.Slug" aria-label="View @project.Title">↗</a>
@@ -205,187 +99,73 @@
                 <p class="project-description">@project.Description</p>
                 @if (project.TechStack.Length > 0)
                 {
-                    <div class="project-meta-group">
-                        <span class="meta-caption">TECH STACK</span>
-                        <div class="tag-row">
-                            @foreach (var tech in project.TechStack)
-                            {
-                                <span class="tech-tag">@tech</span>
-                            }
-                        </div>
-                    </div>
-                }
-                <div class="project-meta-group">
-                    <span class="meta-caption">@(project.TechStack.Length > 0 ? "PROJECT TOPICS" : "TECH STACK")</span>
                     <div class="tag-row">
-                        @foreach (var tag in project.Tags)
+                        @foreach (var tech in project.TechStack)
                         {
-                            <button class="tech-tag" @onclick="() => Filter(tag)">@tag</button>
+                            <span class="tech-tag">@tech</span>
                         }
                     </div>
-                </div>
+                }
                 <div class="project-links">
-                    <a href="projects/@project.Slug">Project details <span>↗</span></a>
+                    <a href="projects/@project.Slug">@(Lang.IsArabic ? "التفاصيل" : "Details") <span aria-hidden="true">↗</span></a>
                     @if (!string.IsNullOrWhiteSpace(project.GithubUrl))
                     {
-                        <a href="@project.GithubUrl" target="_blank" rel="noreferrer">Source <span>↗</span></a>
+                        <a href="@project.GithubUrl" target="_blank" rel="noreferrer">@(Lang.IsArabic ? "الكود" : "Source") <span aria-hidden="true">↗</span></a>
                     }
                     @if (!string.IsNullOrWhiteSpace(project.DemoUrl))
                     {
-                        <a href="@project.DemoUrl" target="_blank" rel="noreferrer">Live demo <span>↗</span></a>
+                        <a href="@project.DemoUrl" target="_blank" rel="noreferrer">@(Lang.IsArabic ? "الموقع الحي" : "Live site") <span aria-hidden="true">↗</span></a>
                     }
                 </div>
             </article>
         }
     </div>
+
     <GitHubActivity />
 </section>
 
-<div class="section-wrap interactive-suite-wrap">
-    <ApiExplorer />
-    <ArchitectureViewer />
-    <BenchmarkShowcase />
-</div>
-
-<section class="section-wrap services-section" id="services">
-    <div class="section-heading">
-        <div>
-            <span class="section-kicker">02 / SERVICES &amp; FOCUS</span>
-            <h2>What I can <em>help with.</em></h2>
-        </div>
-        <p>ASP.NET Core backend engineering and database systems<br />grounded in verified project implementations.</p>
-    </div>
-    <div class="services-grid">
-        @foreach (var service in services)
-        {
-            <article class="service-card">
-                <div class="service-card-top">
-                    <span class="service-icon">@service.Icon</span>
-                    <span class="service-index">0@(services.IndexOf(service) + 1)</span>
-                </div>
-                <h3>@service.Title</h3>
-                <p class="service-description">@service.Description</p>
-                <div class="service-capabilities">
-                    <span class="meta-caption">CORE CAPABILITIES</span>
-                    <ul>
-                        @foreach (var cap in service.Capabilities)
-                        {
-                            <li>@cap</li>
-                        }
-                    </ul>
-                </div>
-                <div class="service-footer">
-                    @if (!string.IsNullOrWhiteSpace(service.ProjectSlug))
-                    {
-                        <a class="service-project-link" href="projects/@service.ProjectSlug">
-                            See in @service.ProjectTitle <span>↗</span>
-                        </a>
-                    }
-                    <a class="service-action-link" href="book-a-call">
-                        Discuss <span>↗</span>
-                    </a>
-                </div>
-            </article>
-        }
-    </div>
-</section>
-
-<section class="section-wrap process-section" id="process">
-    <div class="section-heading">
-        <div>
-            <span class="section-kicker">03 / HOW I WORK</span>
-            <h2>Engineering with <em>clarity.</em></h2>
-        </div>
-        <p>A transparent, disciplined approach to developing<br />dependable software from requirements to delivery.</p>
-    </div>
-    <div class="process-grid">
-        @foreach (var step in processSteps)
-        {
-            <div class="process-card">
-                <div class="process-step-num">@step.StepNumber</div>
-                <div class="process-step-body">
-                    <h3>@step.Title</h3>
-                    <p class="process-step-summary">@step.Summary</p>
-                    <p class="process-step-detail">@step.Detail</p>
-                </div>
-            </div>
-        }
-    </div>
-    <div class="approach-banner">
-        <div class="approach-header">
-            <span class="section-kicker">TECHNICAL PRINCIPLES</span>
-            <h3>How I approach software engineering</h3>
-        </div>
-        <div class="approach-principles">
-            <div class="principle-item">
-                <div class="principle-tag">PRACTICAL ARCHITECTURE</div>
-                <strong>Separation of Concerns</strong>
-                <p>Clean division between presentation, business rules, and data access using MVC, repositories, and dependency injection.</p>
-            </div>
-            <div class="principle-item">
-                <div class="principle-tag">DATA INTEGRITY</div>
-                <strong>Structured Persistence</strong>
-                <p>Well-normalized SQL Server relational tables, clear foreign keys, and optimized Entity Framework Core queries.</p>
-            </div>
-            <div class="principle-item">
-                <div class="principle-tag">RESPONSIBLE DELIVERY</div>
-                <strong>Dependable Operation</strong>
-                <p>Error handling, secure authentication boundaries with ASP.NET Identity, responsive layouts, and readable documentation.</p>
-            </div>
-        </div>
-    </div>
-    <CodeOptimizer />
-    <CleanArchitectureExplorer />
-</section>
-
- 
 <ArticlesSection />
 
 <section class="section-wrap about-section" id="about">
     <div class="section-heading">
         <div>
-            <span class="section-kicker">04 / ABOUT IBRAHIM</span>
-            <h2>Problem solver. <em>Software builder.</em></h2>
+            <span class="section-kicker">@(Lang.IsArabic ? "عني" : "ABOUT")</span>
+            <h2>@(Lang.IsArabic ? "مهندس برمجيات." : "Backend engineer.") <em>@(Lang.IsArabic ? "تركيز عملي." : "Practical builder.")</em></h2>
         </div>
-        <span class="section-side-note">Alexandria, Egypt · Open to remote &amp; on-site opportunities</span>
+        <span class="section-side-note">@(Lang.IsArabic ? "الإسكندرية، مصر · متاح للعمل الحضوري والريموت" : "Alexandria, Egypt · Open to remote & on-site opportunities")</span>
     </div>
     <div class="about-grid">
         <div class="about-narrative">
             <p class="about-lead">
-                I am a .NET and ASP.NET Core developer dedicated to building practical, reliable web applications. My foundation unites formal academic study with hands-on systems troubleshooting.
-            </p>
-            <p>
-                I graduated with a Bachelor of Technology in Information Systems from the Faculty of Management Technology and Information Systems (2020–2024). For our graduation project, my team built an AI-powered E-Learning platform with ASP.NET Core MVC, SQL Server, and conversational learning assistance, which earned an <strong>Excellent</strong> evaluation.
-            </p>
-            <p>
-                Before focusing fully on software engineering, I spent nearly three years as a Technical Engineer at Support For Multi-Computer Service diagnosing complex computer hardware and software issues. That experience forged a methodical approach to troubleshooting, system stability, and user support that directly informs how I write code today.
-            </p>
-            <p>
-                I completed an intensive 9-month ASP.NET Development Track internship through the Digital Egypt Pioneers Initiative (DEPI), sharpening my skills in C#, Web APIs, and modern architecture. In the community, I have mentored students in competitive programming problem solving.
+                @if (Lang.IsArabic)
+                {
+                    <span>أنا إبراهيم طارق، مطور باك إند متخصص في ASP.NET Core وC# وSQL Server، خريج مبادرة رواد مصر الرقمية (DEPI) وبكالوريوس نظم المعلومات من جامعة بورسعيد. أعمل حاليًا في مشاريع فريلانس حقيقية — من بينها منصة روافد (CMS مخصص يخدم أكثر من 2,000 مستخدم) وموقع مكتب الوكيل للمحاماة — إلى جانب بناء أنظمة .NET نظيفة وقابلة للصيانة. خلفيتي السابقة في الدعم الفني للأنظمة أكسبتني منهجية هادئة ودقيقة في تشخيص الأعطال وحل المشكلات التقنية.</span>
+                }
+                else
+                {
+                    <span>I'm Ibrahim Tarek, a Junior Backend Developer focused on ASP.NET Core, C#, EF Core, and SQL Server, with a B.Tech in Information Systems (Port Said University) and a 9-month ASP.NET track from DEPI. Alongside backend engineering, I actively deliver live freelance client platforms—including Rawafid Collective (a custom multilingual CMS serving 2,000+ users) and El Wakeel Law Firm. My earlier background in technical IT support gave me a methodical diagnostic habit that carries directly into debugging and writing dependable code.</span>
+                }
             </p>
             <div class="about-actions">
-                <a class="button button-primary" href="#contact">Start a conversation <span>↗</span></a>
+                <a class="button button-primary" href="#contact">@(Lang.IsArabic ? "تواصل معي" : "Get in touch") <span aria-hidden="true">↗</span></a>
                 @if (!string.IsNullOrWhiteSpace(profile.ResumeUrl))
                 {
-                    <a class="button button-quiet" href="@profile.ResumeUrl" target="_blank" rel="noreferrer">View full resume <span>↗</span></a>
+                    <a class="button button-quiet" href="@profile.ResumeUrl" target="_blank" rel="noreferrer">@(Lang.IsArabic ? "السيرة الذاتية" : "Download CV") <span aria-hidden="true">↗</span></a>
                 }
             </div>
         </div>
         <div class="about-pillars">
             <div class="pillar-card">
-                <span class="pillar-icon">✳</span>
-                <h4>Strong CS Foundations</h4>
-                <p>Disciplined in object-oriented programming, SOLID principles, algorithms, and data structures through academic training and competitive programming mentoring.</p>
+                <h4>@(Lang.IsArabic ? "تطبيقات وواجهات ASP.NET Core" : "ASP.NET Core & RESTful APIs")</h4>
+                <p>@(Lang.IsArabic ? "بناء تطبيقات MVC وWeb API مع المصادقة بـ ASP.NET Identity وJWT وبنية نظيفة — كما في Tech Xpress ومنصة التعليم." : "Layered MVC and Web API backends with ASP.NET Identity, JWT, and Clean Architecture—proven in Tech Xpress and the AI E-Learning Platform.")</p>
             </div>
             <div class="pillar-card">
-                <span class="pillar-icon">✦</span>
-                <h4>End-to-End Execution</h4>
-                <p>Demonstrated capability delivering complete features: SQL Server database schemas, business logic, Stripe checkout, ASP.NET Identity, and responsive views.</p>
+                <h4>@(Lang.IsArabic ? "قواعد البيانات وEF Core" : "SQL Server & EF Core")</h4>
+                <p>@(Lang.IsArabic ? "تصميم مخططات علائقية منظمة، استعلامات T-SQL، وتخزين محلي بـ SQLite لأنظمة سطح المكتب مثل DevERP." : "Normalized SQL Server schemas, T-SQL queries, and offline-first SQLite persistence with EF Core as built in DevERP.")</p>
             </div>
             <div class="pillar-card">
-                <span class="pillar-icon">⌁</span>
-                <h4>Diagnostic Mindset</h4>
-                <p>Years of hands-on technical support mean I approach bugs and system failures methodically, writing resilient code that handles real-world edge cases.</p>
+                <h4>@(Lang.IsArabic ? "حلول CMS ومواقع العملاء" : "Custom CMS & Client Websites")</h4>
+                <p>@(Lang.IsArabic ? "تسليم منصات محتوى متعددة اللغات ومواقع شركات سريعة ومتجاوبة مثل روافد والوكيل للمحاماة." : "End-to-end delivery of multilingual custom CMS platforms and fast corporate sites, including Rawafid Collective and El Wakeel Law Firm.")</p>
             </div>
         </div>
     </div>
@@ -394,10 +174,9 @@
 <section class="section-wrap experience-section" id="experience">
     <div class="section-heading">
         <div>
-            <span class="section-kicker">05 / EXPERIENCE &amp; EDUCATION</span>
-            <h2>A path of <em>steady growth.</em></h2>
+            <span class="section-kicker">@(Lang.IsArabic ? "الخبرة والتعليم" : "EXPERIENCE & EDUCATION")</span>
+            <h2>@(Lang.IsArabic ? "مسار" : "Experience &") <em>@(Lang.IsArabic ? "عملي." : "Education.")</em></h2>
         </div>
-        <span class="section-side-note">From hands-on IT support to building ASP.NET projects.</span>
     </div>
     <div class="timeline">
         @foreach (var item in experience)
@@ -412,7 +191,6 @@
                             <h3>@item.Role</h3>
                             <p>@item.Company <span>·</span> @item.Location</p>
                         </div>
-                        <span class="timeline-arrow">↗</span>
                     </div>
                     <ul>
                         @foreach (var point in item.Highlights)
@@ -436,18 +214,17 @@
     <div class="section-wrap stack-inner">
         <div class="stack-intro">
             <div>
-                <span class="section-kicker">06 / THE TOOLKIT</span>
-                <h2>Thoughtful tools.<br /><em>Solid foundations.</em></h2>
+                <span class="section-kicker">@(Lang.IsArabic ? "المهارات" : "SKILLS")</span>
+                <h2>@(Lang.IsArabic ? "أدوات عملية." : "Core stack.")<br /><em>@(Lang.IsArabic ? "أساس متين." : "Practical tools.")</em></h2>
             </div>
-            <p>Picking the right abstraction, and knowing when to leave it out.</p>
-            <span class="stack-index">A PRACTICAL STACK <i>·</i> @skills.Count SKILLS</span>
+            <p>@(Lang.IsArabic ? "التقنيات التي أستخدمها فعليًا في مشاريعي وأستطيع مناقشتها بثقة." : "Technologies I actively use in projects and can defend in technical interviews.")</p>
         </div>
         <div class="skill-categories">
             @foreach (var group in skills.GroupBy(s => s.Category))
             {
                 <div class="skill-group">
                     <div class="skill-group-heading">
-                        <h3><span>✳</span> @group.Key</h3>
+                        <h3>@group.Key</h3>
                         <span class="skill-count">@group.Count().ToString("00")</span>
                     </div>
                     <div class="skill-list">
@@ -460,20 +237,19 @@
             }
         </div>
     </div>
-    <div class="section-wrap">
-        <RecipeVault />
-    </div>
 </section>
+
+<CertificatesSection />
 
 @if (testimonials.Count > 0)
 {
     <section class="section-wrap testimonials-section" id="testimonials">
         <div class="section-heading">
             <div>
-                <span class="section-kicker">06 / VERIFIED TESTIMONIALS &amp; RECOMMENDATIONS</span>
-                <h2>What mentors &amp; clients <em>say.</em></h2>
+                <span class="section-kicker">@(Lang.IsArabic ? "التوصيات" : "TESTIMONIALS")</span>
+                <h2>@(Lang.IsArabic ? "آراء المشرفين" : "What mentors &") <em>@(Lang.IsArabic ? "والعملاء." : "clients say.")</em></h2>
             </div>
-            <p>Direct endorsements from project supervisors, business clients,<br />and technical instructors on architecture, code quality, and delivery speed.</p>
+            <p>@(Lang.IsArabic ? "توصيات مباشرة من مشرفين أكاديميين ومدربين وعملاء مشاريع حقيقية." : "Direct feedback from project supervisors, instructors, and freelance clients.")</p>
         </div>
         <div class="testimonials-grid">
             @foreach (var testimonial in testimonials)
@@ -488,24 +264,12 @@
                     </div>
 
                     <div class="testimonial-project-pill">
-                        <span class="pill-icon">📌</span>
                         <span class="pill-text">@testimonial.Project</span>
                     </div>
 
                     <div class="testimonial-quote-wrap">
-                        <span class="quote-mark">“</span>
                         <blockquote class="testimonial-quote">@testimonial.Quote</blockquote>
                     </div>
-
-                    @if (!string.IsNullOrWhiteSpace(testimonial.SkillHighlight))
-                    {
-                        <div class="testimonial-skills-row">
-                            @foreach (var skill in testimonial.SkillHighlight.Split(new[] { '·', '•', ',' }, StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries))
-                            {
-                                <span class="testimonial-skill-tag">@skill</span>
-                            }
-                        </div>
-                    }
 
                     <div class="testimonial-footer">
                         <div class="testimonial-avatar" aria-hidden="true">
@@ -514,7 +278,6 @@
                         <div class="testimonial-meta">
                             <div class="testimonial-author-row">
                                 <strong class="testimonial-name">@testimonial.Author</strong>
-                                <span class="testimonial-check" title="Verified Professional Endorsement">✓ Verified</span>
                             </div>
                             <span class="testimonial-role">@testimonial.Role</span>
                             <span class="testimonial-company">@testimonial.Company</span>
@@ -526,106 +289,79 @@
     </section>
 }
 
-<CertificatesSection />
-
-<section class="section-wrap faq-section" id="faq">
-    <div class="section-heading">
-        <div>
-            <span class="section-kicker">08 / FREQUENTLY ASKED QUESTIONS</span>
-            <h2>Common questions, <em>clear answers.</em></h2>
+<section class="section-wrap newsletter-section" id="newsletter">
+    <div class="newsletter-card">
+        <div class="newsletter-copy">
+            <span class="section-kicker">@(Lang.IsArabic ? "النشرة البريدية" : "NEWSLETTER")</span>
+            <h2>@(Lang.IsArabic ? "مقالات وتحديثات" : "Notes on .NET &") <em>@(Lang.IsArabic ? "هندسية." : "backend work.")</em></h2>
+            <p>@(Lang.IsArabic ? "اشتراك بسيط ليصلك الجديد عند نشر مقال تقني جديد — بدون رسائل مزعجة. (قريبًا)" : "Occasional notes when a new technical article is published—no spam. (Signup integration coming soon.)")</p>
         </div>
-        <p>Quick answers regarding technology stack, project types,<br />and engagement availability.</p>
-    </div>
-    <div class="faq-grid">
-        @foreach (var faq in faqs)
-        {
-            <details class="faq-accordion-item">
-                <summary>
-                    <span class="faq-category">@faq.Category</span>
-                    <span class="faq-question-text">@faq.Question</span>
-                    <span class="faq-toggle" aria-hidden="true">+</span>
-                </summary>
-                <div class="faq-answer">
-                    <p>@faq.Answer</p>
-                </div>
-            </details>
-        }
     </div>
 </section>
 
 <section class="section-wrap contact-section" id="contact">
     <div class="contact-heading">
-        <span class="section-kicker">09 / START A CONVERSATION</span>
-        <span class="contact-availability"><i></i> OPEN TO GOOD WORK</span>
+        <span class="section-kicker">@(Lang.IsArabic ? "تواصل معي" : "CONTACT")</span>
+        <span class="contact-availability"><i></i> @(Lang.IsArabic ? "متاح لفرص العمل والفريلانس" : "OPEN TO WORK")</span>
     </div>
-    
-    <RoiCalculator />
-    <ProjectScoper />
 
     <div class="contact-layout">
-        <svg class="contact-flow" viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-                <linearGradient id="contactFlowGradient" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0" stop-color="#8ef1e8" />
-                    <stop offset=".55" stop-color="#c7f36b" />
-                    <stop offset="1" stop-color="#ecc998" />
-                </linearGradient>
-                <filter id="contactFlowGlow" x="-20%" y="-100%" width="140%" height="300%">
-                    <feGaussianBlur stdDeviation="2.5" result="blur" />
-                    <feMerge>
-                        <feMergeNode in="blur" />
-                        <feMergeNode in="SourceGraphic" />
-                    </feMerge>
-                </filter>
-            </defs>
-            <path class="contact-flow-track" d="M0 183 C180 183 204 183 330 183 S480 183 550 183 S780 183 1000 183" />
-            <path class="contact-flow-trail" d="M0 183 C180 183 204 183 330 183 S480 183 550 183 S780 183 1000 183" />
-            <circle class="contact-flow-node" cx="4" cy="183" r="3" />
-            <circle class="contact-flow-node contact-flow-node-end" cx="996" cy="183" r="3" />
-        </svg>
         <div class="contact-copy">
-            <h2>Have a good<br />problem? <em>Let's talk.</em></h2>
-            <p>Have a role, a product challenge, or an interesting engineering problem? My inbox is open.</p>
-            
-            <div class="contact-prep-hint">
-                <span class="prep-hint-title">💡 TO HELP ME RESPOND EFFECTIVELY</span>
-                <p>Include your role or project scope, target timeline, and any relevant links or documentation.</p>
-            </div>
+            <h2>@(Lang.IsArabic ? "عندك فرصة أو مشروع؟" : "Have a role or project?") <em>@(Lang.IsArabic ? "خلينا نتكلم." : "Let's talk.")</em></h2>
+            <p>@(Lang.IsArabic ? "متاح لوظائف Junior Backend Developer (.NET / ASP.NET Core) في مصر أو ريموت، ومشاريع فريلانس مختارة." : "Open to full-time Junior Backend Developer (.NET / ASP.NET Core) roles in Egypt or remote, plus selective freelance projects.")</p>
 
             <div class="contact-booking-callout">
-                <span>LOOKING TO SCHEDULE A DISCUSSION?</span>
-                <a class="button button-primary" href="book-a-call">Book a call <span>↗</span></a>
+                <span>@(Lang.IsArabic ? "تفضل مكالمة سريعة؟" : "PREFER A QUICK CALL?")</span>
+                <a class="button button-primary" href="book-a-call">@(Lang.IsArabic ? "احجز مكالمة" : "Book a call") <span aria-hidden="true">↗</span></a>
             </div>
 
             <div class="contact-methods">
-                <a class="contact-method" href="mailto:@profile.Email"><span class="contact-method-icon">↗</span><span><small>EMAIL ME</small><strong>@profile.Email</strong></span><span class="contact-method-arrow">↗</span></a>
-                @if (!string.IsNullOrWhiteSpace(profile.Phone))
-                {
-                    <a class="contact-method" href="tel:@profile.Phone"><span class="contact-method-icon">⌁</span><span><small>GIVE ME A CALL</small><strong>@profile.Phone</strong></span><span class="contact-method-arrow">↗</span></a>
-                }
+                <a class="contact-method" href="mailto:@profile.Email">
+                    <span><small>@(Lang.IsArabic ? "البريد الإلكتروني" : "EMAIL")</small><strong>@profile.Email</strong></span>
+                    <span class="contact-method-arrow" aria-hidden="true">↗</span>
+                </a>
                 @if (!string.IsNullOrWhiteSpace(profile.WhatsAppUrl))
                 {
-                    <a class="contact-method" href="@profile.WhatsAppUrl" target="_blank" rel="noreferrer"><span class="contact-method-icon">◉</span><span><small>WHATSAPP</small><strong>Message me directly</strong></span><span class="contact-method-arrow">↗</span></a>
+                    <a class="contact-method" href="@profile.WhatsAppUrl" target="_blank" rel="noreferrer">
+                        <span><small>WHATSAPP</small><strong>@(Lang.IsArabic ? "راسلني مباشرة" : "Message directly")</strong></span>
+                        <span class="contact-method-arrow" aria-hidden="true">↗</span>
+                    </a>
+                }
+                @if (!string.IsNullOrWhiteSpace(profile.Phone))
+                {
+                    <a class="contact-method" href="tel:@profile.Phone">
+                        <span><small>@(Lang.IsArabic ? "الهاتف" : "PHONE")</small><strong>@profile.Phone</strong></span>
+                        <span class="contact-method-arrow" aria-hidden="true">↗</span>
+                    </a>
                 }
             </div>
         </div>
+
         <div class="contact-card">
-            <div class="contact-card-top"><span><i></i> QUICK MESSAGE</span><span>✳</span></div>
+            <div class="contact-card-top"><span><i></i> @(Lang.IsArabic ? "رسالة سريعة" : "QUICK MESSAGE")</span></div>
             @if (!string.IsNullOrWhiteSpace(profile.FormspreeEndpoint))
             {
                 <form action="@profile.FormspreeEndpoint" method="POST">
-                    <label>Your name<input name="name" required placeholder="Jane Smith" /></label>
-                    <label>Email address<input name="email" type="email" required placeholder="jane@company.com" /></label>
-                    <label>What’s on your mind?<textarea name="message" required rows="3" placeholder="Tell me a little about it..."></textarea></label>
-                    <button class="button button-primary" type="submit">Send message <span>↗</span></button>
+                    <label>
+                        @(Lang.IsArabic ? "الاسم" : "Your name")
+                        <input name="name" required placeholder="@(Lang.IsArabic ? "الاسم الكامل" : "Jane Smith")" />
+                    </label>
+                    <label>
+                        @(Lang.IsArabic ? "البريد الإلكتروني" : "Email address")
+                        <input name="email" type="email" required placeholder="name@company.com" />
+                    </label>
+                    <label>
+                        @(Lang.IsArabic ? "الرسالة" : "Message")
+                        <textarea name="message" required rows="4" placeholder="@(Lang.IsArabic ? "اكتب تفاصيل الفرصة أو المشروع..." : "Share a few details about the role or project...")"></textarea>
+                    </label>
+                    <button class="button button-primary" type="submit">@(Lang.IsArabic ? "إرسال الرسالة" : "Send message") <span aria-hidden="true">↗</span></button>
                 </form>
             }
             else
             {
-                <p class="form-note">A direct email works just as well. Configure a Formspree endpoint in <code>wwwroot/data/profile.json</code> to enable this form.</p>
-                <a class="button button-primary" href="mailto:@profile.Email">Send an email <span>↗</span></a>
+                <a class="button button-primary" href="mailto:@profile.Email">@(Lang.IsArabic ? "أرسل بريدًا إلكترونيًا" : "Send an email") <span aria-hidden="true">↗</span></a>
             }
-            <div class="contact-card-footer"><span>USUALLY REPLIES WITHIN 1–2 DAYS</span><span>01 <i>—</i> 02</span></div>
+            <div class="contact-card-footer"><span>@(Lang.IsArabic ? "الرد عادة خلال ١–٢ يوم" : "USUALLY REPLIES WITHIN 1–2 DAYS")</span></div>
         </div>
     </div>
 </section>
@@ -633,28 +369,19 @@
 @code {
     private Profile profile = new();
     private List<Project> projects = [];
-    private List<ServiceItem> services = [];
-    private List<ProcessStep> processSteps = [];
     private List<Experience> experience = [];
     private List<Skill> skills = [];
-    private List<FaqItem> faqs = [];
     private List<Testimonial> testimonials = [];
-    private string? activeTag;
     private bool contentReady;
     private bool initialHashHandled;
-
-    private IEnumerable<Project> VisibleProjects => activeTag is null ? projects : projects.Where(p => p.Tags.Contains(activeTag));
 
     protected override async Task OnInitializedAsync()
     {
         Lang.OnLanguageChanged += HandleLangChanged;
         profile = await Content.GetProfileAsync();
         projects = await Content.GetProjectsAsync();
-        services = await Content.GetServicesAsync();
-        processSteps = await Content.GetProcessStepsAsync();
         experience = await Content.GetExperienceAsync();
         skills = await Content.GetSkillsAsync();
-        faqs = await Content.GetFaqsAsync();
         testimonials = await Content.GetTestimonialsAsync();
         contentReady = true;
     }
@@ -673,12 +400,11 @@
         await JS.InvokeVoidAsync("portfolioScrollToHash");
     }
 
-    private void Filter(string? tag) => activeTag = activeTag == tag ? null : tag;
     private string ImageSource(string imageUrl)
     {
         if (Uri.TryCreate(imageUrl, UriKind.Absolute, out _)) return imageUrl;
         var resolved = new Uri(new Uri(Nav.BaseUri), imageUrl.TrimStart('/')).ToString();
-        return resolved + (resolved.Contains('?') ? "&" : "?") + "v=20260927-2";
+        return resolved + (resolved.Contains('?') ? "&" : "?") + "v=20261215-1";
     }
 
     private static string GetInitials(string name)

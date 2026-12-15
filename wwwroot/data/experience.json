@@ -1,4 +1,38 @@
 [
-    {"type":"TRAINING","role":"ASP.NET Development Track Intern","company":"Digital Egypt Pioneers Initiative (DEPI)","period":"2023 — 2024 · 9 MONTHS","location":"Alexandria, Egypt","highlights":["Completed a 9-month ASP.NET Development Track, 2023–2024, focused on ASP.NET development.","Developed practical skills in C#, ASP.NET Core, web APIs, and modern web application development."],"technologies":["C#","ASP.NET Core","Web API","SQL Server"]},
-    {"type":"EDUCATION","role":"Bachelor of Technology in Information Systems, Grade: Good","company":"Faculty of Management Technology and Information Systems, Port Said University","period":"2020 — 2024","location":"Port Said, Egypt","highlights":["Grade: Good.","Graduation project: E-Learning Platform Powered With AI Chat Bot · Excellent project grade."],"technologies":["Information Systems","ASP.NET Core","SQL Server"]}
-  ]
+  {
+    "type": "FREELANCE",
+    "role": "Freelance Web Developer",
+    "company": "Independent Clients (Rawafid Collective, El Wakeel Law Firm, Alkian Alsaamy)",
+    "period": "OCT 2024 — PRESENT",
+    "location": "Alexandria, Egypt · Remote",
+    "highlights": [
+      "Built and delivered Rawafid Collective (Oct 3, 2026), a multilingual PHP/MySQL custom CMS serving 2,000+ registered users.",
+      "Delivered live responsive websites for El Wakeel Law Firm (Oct 2024) and Alkian Alsaamy (2025)."
+    ],
+    "technologies": ["PHP", "MySQL", "HTML5", "CSS3", "JavaScript", "Formspree"]
+  },
+  {
+    "type": "TRAINING",
+    "role": "ASP.NET Development Track Intern",
+    "company": "Digital Egypt Pioneers Initiative (DEPI)",
+    "period": "2023 — 2024 · 9 MONTHS",
+    "location": "Alexandria, Egypt",
+    "highlights": [
+      "Completed a 9-month ASP.NET Development Track (2023–2024) focused on backend engineering with .NET.",
+      "Led a team of 9 on the Tech Xpress e-commerce graduation project (graded Excellent) using ASP.NET Core MVC, EF Core, SQL Server, and Stripe."
+    ],
+    "technologies": ["C#", "ASP.NET Core", "Web API", "Entity Framework Core", "SQL Server"]
+  },
+  {
+    "type": "EDUCATION",
+    "role": "Bachelor of Technology in Information Systems, Grade: Good",
+    "company": "Faculty of Management Technology and Information Systems, Port Said University",
+    "period": "2020 — 2024",
+    "location": "Port Said, Egypt",
+    "highlights": [
+      "Grade: Good.",
+      "Led a team of 7 on the graduation project: E-Learning Platform Powered With AI Chat Bot (graded Excellent)."
+    ],
+    "technologies": ["Information Systems", "ASP.NET Core", "SQL Server"]
+  }
+]

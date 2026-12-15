@@ -7,41 +7,27 @@
 <div class="site-shell @(Lang.IsArabic ? "is-rtl" : "")" dir="@(Lang.IsArabic ? "rtl" : "ltr")">
     <header class="topbar">
         <a href="@Nav.BaseUri" class="brand" @onclick="CloseMobileMenu">
-            <span class="brand-mark brand-mark-3d">
-                <img src="images/logo/it-architect-3d.png" alt="Ibrahim Tarek Logo" class="brand-logo-img" />
-            </span>
-            <span class="brand-name-wrap">
-                <span class="brand-name">@(Lang.IsArabic ? "إبراهيم طارق" : "Ibrahim Tarek")<span class="brand-dot">.</span></span>
-                <span class="brand-sub">Junior Backend Developer | ASP.NET Core | C#</span>
-            </span>
+            <span class="brand-name">@(Lang.IsArabic ? "إبراهيم طارق" : "Ibrahim Tarek")<span class="brand-dot">.</span></span>
         </a>
-        <nav class="desktop-nav" aria-label="Main navigation">
-            <a href="@($"{Nav.BaseUri}#work")">@(Lang.IsArabic ? "الأعمال" : "Work")</a>
-            <a href="@($"{Nav.BaseUri}#api-explorer")">@(Lang.IsArabic ? "واجهة الـ API" : "Live API")</a>
-            <a href="@($"{Nav.BaseUri}#architecture-viewer")">@(Lang.IsArabic ? "المعمارية" : "Architecture")</a>
-            <a href="@($"{Nav.BaseUri}#benchmarks")">@(Lang.IsArabic ? "الأداء" : "Benchmarks")</a>
-            <a href="@($"{Nav.BaseUri}#services")">@(Lang.IsArabic ? "الخدمات" : "Services")</a>
-            <a href="@($"{Nav.BaseUri}#problem-solving")">@(Lang.IsArabic ? "الخوارزميات" : "Algorithms")</a>
+        <nav class="desktop-nav" aria-label="@(Lang.IsArabic ? "التنقل الرئيسي" : "Main navigation")">
+            <a href="@($"{Nav.BaseUri}#work")">@(Lang.IsArabic ? "المشاريع" : "Projects")</a>
             <a href="@($"{Nav.BaseUri}#articles")">@(Lang.IsArabic ? "المقالات" : "Articles")</a>
             <a href="@($"{Nav.BaseUri}#about")">@(Lang.IsArabic ? "عني" : "About")</a>
-            <a href="@($"{Nav.BaseUri}#experience")">@(Lang.IsArabic ? "المسيرة" : "Journey")</a>
             <a href="@($"{Nav.BaseUri}#contact")">@(Lang.IsArabic ? "تواصل" : "Contact")</a>
         </nav>
         <div class="topbar-right-actions">
-            <button type="button" class="topbar-lang-btn" @onclick="() => Lang.ToggleLanguage()" title="Toggle Language (English / العربية)">
-                <span class="lang-icon">🌐</span>
-                <span class="lang-text">@(Lang.IsArabic ? "English" : "عربي")</span>
+            @if (!string.IsNullOrWhiteSpace(profile.ResumeUrl))
+            {
+                <a class="topbar-cv-btn" href="@profile.ResumeUrl" target="_blank" rel="noreferrer">@(Lang.IsArabic ? "السيرة الذاتية" : "CV") ↗</a>
+            }
+            <button type="button" class="topbar-lang-btn" @onclick="() => Lang.ToggleLanguage()" title="@(Lang.IsArabic ? "Switch to English" : "التبديل للعربية")">
+                <span class="lang-text">@(Lang.IsArabic ? "EN" : "عربي")</span>
             </button>
-            <button type="button" class="topbar-cmd-btn" @onclick="() => commandPaletteRef?.Open()" title="Command Palette (Ctrl+K)">
-                <span class="cmd-icon">⌘</span>
-                <span class="cmd-label">Search</span>
-                <kbd>⌘K</kbd>
-            </button>
-            <a class="nav-cta nav-cta-booking" href="book-a-call">@(Lang.IsArabic ? "احجز مكالمة" : "Book a call") <span>↗</span></a>
-            <button type="button" 
-                    class="mobile-menu-toggle @(isMobileMenuOpen ? "is-active" : "")" 
-                    @onclick="ToggleMobileMenu" 
-                    aria-label="Toggle navigation menu"
+            <a class="nav-cta nav-cta-booking" href="book-a-call">@(Lang.IsArabic ? "احجز مكالمة" : "Book a call") <span aria-hidden="true">↗</span></a>
+            <button type="button"
+                    class="mobile-menu-toggle @(isMobileMenuOpen ? "is-active" : "")"
+                    @onclick="ToggleMobileMenu"
+                    aria-label="@(Lang.IsArabic ? "فتح القائمة" : "Toggle navigation menu")"
                     aria-expanded="@isMobileMenuOpen">
                 <span class="hamburger-bar"></span>
                 <span class="hamburger-bar"></span>
@@ -50,80 +36,56 @@
         </div>
     </header>
 
-    <!-- Mobile Navigation Drawer -->
-    <div class="mobile-nav-drawer @(isMobileMenuOpen ? "is-open" : "")" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="mobile-nav-drawer @(isMobileMenuOpen ? "is-open" : "")" role="dialog" aria-modal="true" aria-label="@(Lang.IsArabic ? "قائمة الجوال" : "Mobile Navigation")">
         <div class="mobile-nav-backdrop" @onclick="CloseMobileMenu"></div>
         <div class="mobile-nav-sheet">
             <div class="mobile-nav-header">
-                <div class="mobile-nav-brand">
-                    <span class="brand-mark brand-mark-3d">
-                        <img src="images/logo/it-architect-3d.png" alt="Ibrahim Tarek Logo" class="brand-logo-img" />
-                    </span>
-                    <span class="brand-name-wrap">
-                        <span class="brand-name">Ibrahim Tarek<span class="brand-dot">.</span></span>
-                        <span class="brand-sub">Junior Backend Developer | ASP.NET Core | C#</span>
-                    </span>
-                </div>
-                <button type="button" class="mobile-nav-close" @onclick="CloseMobileMenu" aria-label="Close menu">✕</button>
+                <a href="@Nav.BaseUri" class="brand" @onclick="CloseMobileMenu">
+                    <span class="brand-name">@(Lang.IsArabic ? "إبراهيم طارق" : "Ibrahim Tarek")<span class="brand-dot">.</span></span>
+                </a>
+                <button type="button" class="mobile-nav-close" @onclick="CloseMobileMenu" aria-label="@(Lang.IsArabic ? "إغلاق القائمة" : "Close menu")">✕</button>
             </div>
-            
-            <nav class="mobile-nav-links">
+
+            <nav class="mobile-nav-links" aria-label="@(Lang.IsArabic ? "روابط الجوال" : "Mobile links")">
                 <a href="@($"{Nav.BaseUri}#work")" @onclick="CloseMobileMenu">
-                    <span class="nav-num">01</span>
-                    <span class="nav-text">Selected Work</span>
-                    <span class="nav-arrow">↗</span>
+                    <span class="nav-text">@(Lang.IsArabic ? "المشاريع" : "Projects")</span>
+                    <span class="nav-arrow" aria-hidden="true">↗</span>
                 </a>
-                <a href="@($"{Nav.BaseUri}#services")" @onclick="CloseMobileMenu">
-                    <span class="nav-num">02</span>
-                    <span class="nav-text">Services &amp; Capabilities</span>
-                    <span class="nav-arrow">↗</span>
-                </a>
-                <a href="@($"{Nav.BaseUri}#process")" @onclick="CloseMobileMenu">
-                    <span class="nav-num">03</span>
-                    <span class="nav-text">Engineering Process</span>
-                    <span class="nav-arrow">↗</span>
+                <a href="@($"{Nav.BaseUri}#articles")" @onclick="CloseMobileMenu">
+                    <span class="nav-text">@(Lang.IsArabic ? "المقالات" : "Articles")</span>
+                    <span class="nav-arrow" aria-hidden="true">↗</span>
                 </a>
                 <a href="@($"{Nav.BaseUri}#about")" @onclick="CloseMobileMenu">
-                    <span class="nav-num">04</span>
-                    <span class="nav-text">About Ibrahim</span>
-                    <span class="nav-arrow">↗</span>
-                </a>
-                <a href="@($"{Nav.BaseUri}#experience")" @onclick="CloseMobileMenu">
-                    <span class="nav-num">05</span>
-                    <span class="nav-text">Career Journey</span>
-                    <span class="nav-arrow">↗</span>
+                    <span class="nav-text">@(Lang.IsArabic ? "عني والخبرة" : "About & Experience")</span>
+                    <span class="nav-arrow" aria-hidden="true">↗</span>
                 </a>
                 <a href="@($"{Nav.BaseUri}#skills")" @onclick="CloseMobileMenu">
-                    <span class="nav-num">06</span>
-                    <span class="nav-text">Technical Toolkit</span>
-                    <span class="nav-arrow">↗</span>
+                    <span class="nav-text">@(Lang.IsArabic ? "المهارات والشهادات" : "Skills & Certificates")</span>
+                    <span class="nav-arrow" aria-hidden="true">↗</span>
                 </a>
                 <a href="@($"{Nav.BaseUri}#testimonials")" @onclick="CloseMobileMenu">
-                    <span class="nav-num">07</span>
-                    <span class="nav-text">Verified Testimonials</span>
-                    <span class="nav-arrow">↗</span>
-                </a>
-                <a href="@($"{Nav.BaseUri}#certifications")" @onclick="CloseMobileMenu">
-                    <span class="nav-num">08</span>
-                    <span class="nav-text">Licenses &amp; Certifications</span>
-                    <span class="nav-arrow">↗</span>
-                </a>
-                <a href="@($"{Nav.BaseUri}#faq")" @onclick="CloseMobileMenu">
-                    <span class="nav-num">09</span>
-                    <span class="nav-text">Frequently Asked Questions</span>
-                    <span class="nav-arrow">↗</span>
+                    <span class="nav-text">@(Lang.IsArabic ? "التوصيات" : "Testimonials")</span>
+                    <span class="nav-arrow" aria-hidden="true">↗</span>
                 </a>
                 <a href="@($"{Nav.BaseUri}#contact")" @onclick="CloseMobileMenu">
-                    <span class="nav-num">10</span>
-                    <span class="nav-text">Start a Conversation</span>
-                    <span class="nav-arrow">↗</span>
+                    <span class="nav-text">@(Lang.IsArabic ? "تواصل معي" : "Contact")</span>
+                    <span class="nav-arrow" aria-hidden="true">↗</span>
                 </a>
             </nav>
 
             <div class="mobile-nav-cta">
                 <a class="button button-primary mobile-booking-btn" href="book-a-call" @onclick="CloseMobileMenu">
-                    Schedule 1:1 Call <span>↗</span>
+                    @(Lang.IsArabic ? "احجز مكالمة" : "Book a call") <span aria-hidden="true">↗</span>
                 </a>
+                @if (!string.IsNullOrWhiteSpace(profile.ResumeUrl))
+                {
+                    <a class="button button-quiet mobile-booking-btn" href="@profile.ResumeUrl" target="_blank" rel="noreferrer" @onclick="CloseMobileMenu">
+                        @(Lang.IsArabic ? "تحميل السيرة الذاتية" : "Download CV") <span aria-hidden="true">↗</span>
+                    </a>
+                }
+                <button type="button" class="mobile-lang-btn" @onclick="() => { Lang.ToggleLanguage(); CloseMobileMenu(); }">
+                    @(Lang.IsArabic ? "Switch to English" : "التبديل إلى العربية")
+                </button>
                 <div class="mobile-socials-row">
                     @if (!string.IsNullOrWhiteSpace(profile.GithubUrl)) { <a href="@profile.GithubUrl" target="_blank" rel="noreferrer">GitHub</a> }
                     @if (!string.IsNullOrWhiteSpace(profile.LinkedInUrl)) { <a href="@profile.LinkedInUrl" target="_blank" rel="noreferrer">LinkedIn</a> }
@@ -132,144 +94,93 @@
             </div>
         </div>
     </div>
+
     <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
     <main>@Body</main>
+
     <footer class="footer" id="footer">
         <div class="footer-grid">
-            <!-- Col 1: Identity & Bio -->
             <div class="footer-col footer-identity">
                 <a href="@Nav.BaseUri" class="footer-brand">
-                    <span class="brand-mark brand-mark-3d">
-                        <img src="images/logo/it-architect-3d.png" alt="Ibrahim Tarek Logo" class="brand-logo-img" />
-                    </span>
-                    <span class="brand-name-wrap">
-                        <span class="brand-text">Ibrahim Tarek<span class="brand-dot">.</span></span>
-                        <span class="brand-sub">Junior Backend Developer | ASP.NET Core | C#</span>
-                    </span>
+                    <span class="brand-text">@(Lang.IsArabic ? "إبراهيم طارق" : "Ibrahim Tarek")<span class="brand-dot">.</span></span>
                 </a>
                 <p class="footer-bio">
-                    ASP.NET Core &amp; Backend C# Developer specialized in practical architecture, robust Web APIs, and clean relational database design.
+                    @(Lang.IsArabic
+                        ? "مطور باك إند (ASP.NET Core & C#) أركز على بناء تطبيقات ويب موثوقة، واجهات برمجية نظيفة، وقواعد بيانات SQL Server منظمة."
+                        : "Junior Backend Developer working with ASP.NET Core, C#, EF Core, and SQL Server to build clean, reliable web applications.")
                 </p>
-                <div class="footer-availability-chip">
-                    <span class="pulse-beacon"></span>
-                    <span>Available for software roles &amp; contracts</span>
-                </div>
                 <div class="footer-location-tag">
-                    <span>Alexandria, Egypt (UTC+2) · Open to Remote &amp; Relocation</span>
+                    <span>@(Lang.IsArabic ? "الإسكندرية، مصر · متاح للعمل الحضوري وعن بُعد" : "Alexandria, Egypt · Open to remote & on-site roles")</span>
                 </div>
             </div>
 
-            <!-- Col 2: Site Navigation -->
             <div class="footer-col">
-                <span class="footer-col-title">NAVIGATION</span>
-                <nav class="footer-nav-list" aria-label="Footer Navigation">
-                    <a href="@($"{Nav.BaseUri}#work")"><span>01</span> Selected Work</a>
-                    <a href="@($"{Nav.BaseUri}#services")"><span>02</span> Services &amp; Capabilities</a>
-                    <a href="@($"{Nav.BaseUri}#process")"><span>03</span> Engineering Process</a>
-                    <a href="@($"{Nav.BaseUri}#about")"><span>04</span> About Ibrahim</a>
-                    <a href="@($"{Nav.BaseUri}#experience")"><span>05</span> Career &amp; Education</a>
-                    <a href="@($"{Nav.BaseUri}#skills")"><span>06</span> Technology Stack</a>
-                    <a href="@($"{Nav.BaseUri}#faq")"><span>07</span> Frequently Asked Questions</a>
-                    <a href="@($"{Nav.BaseUri}#contact")"><span>08</span> Start a Conversation</a>
+                <span class="footer-col-title">@(Lang.IsArabic ? "التنقل" : "NAVIGATION")</span>
+                <nav class="footer-nav-list" aria-label="@(Lang.IsArabic ? "روابط التذييل" : "Footer Navigation")">
+                    <a href="@($"{Nav.BaseUri}#work")">@(Lang.IsArabic ? "المشاريع" : "Projects")</a>
+                    <a href="@($"{Nav.BaseUri}#articles")">@(Lang.IsArabic ? "المقالات" : "Articles")</a>
+                    <a href="@($"{Nav.BaseUri}#about")">@(Lang.IsArabic ? "عني والخبرة" : "About & Experience")</a>
+                    <a href="@($"{Nav.BaseUri}#skills")">@(Lang.IsArabic ? "المهارات والشهادات" : "Skills & Certificates")</a>
+                    <a href="@($"{Nav.BaseUri}#testimonials")">@(Lang.IsArabic ? "التوصيات" : "Testimonials")</a>
+                    <a href="@($"{Nav.BaseUri}#contact")">@(Lang.IsArabic ? "تواصل معي" : "Contact")</a>
                 </nav>
             </div>
 
-            <!-- Col 3: Direct Connect & Scheduling -->
             <div class="footer-col">
-                <span class="footer-col-title">CONNECT &amp; BOOK</span>
+                <span class="footer-col-title">@(Lang.IsArabic ? "تواصل مباشر" : "CONNECT")</span>
                 <div class="footer-links-group">
                     @if (!string.IsNullOrWhiteSpace(profile.Email))
                     {
                         <a href="mailto:@profile.Email" class="footer-channel-link">
-                            <span class="channel-icon">✉</span>
-                            <span class="channel-label">Email</span>
-                            <span class="channel-arrow">↗</span>
+                            <span class="channel-label">@profile.Email</span>
+                            <span class="channel-arrow" aria-hidden="true">↗</span>
                         </a>
                     }
                     @if (!string.IsNullOrWhiteSpace(profile.LinkedInUrl))
                     {
                         <a href="@profile.LinkedInUrl" target="_blank" rel="noreferrer" class="footer-channel-link">
-                            <span class="channel-icon">in</span>
                             <span class="channel-label">LinkedIn</span>
-                            <span class="channel-arrow">↗</span>
+                            <span class="channel-arrow" aria-hidden="true">↗</span>
                         </a>
                     }
                     @if (!string.IsNullOrWhiteSpace(profile.GithubUrl))
                     {
                         <a href="@profile.GithubUrl" target="_blank" rel="noreferrer" class="footer-channel-link">
-                            <span class="channel-icon">⌘</span>
                             <span class="channel-label">GitHub</span>
-                            <span class="channel-arrow">↗</span>
+                            <span class="channel-arrow" aria-hidden="true">↗</span>
                         </a>
                     }
                     @if (!string.IsNullOrWhiteSpace(profile.WhatsAppUrl))
                     {
                         <a href="@profile.WhatsAppUrl" target="_blank" rel="noreferrer" class="footer-channel-link">
-                            <span class="channel-icon">💬</span>
                             <span class="channel-label">WhatsApp</span>
-                            <span class="channel-arrow">↗</span>
+                            <span class="channel-arrow" aria-hidden="true">↗</span>
                         </a>
                     }
                     <a href="book-a-call" class="footer-channel-link highlight-booking">
-                        <span class="channel-icon">🗓</span>
-                        <span class="channel-label">Schedule 1:1 Call</span>
-                        <span class="channel-badge">Google Meet</span>
-                        <span class="channel-arrow">↗</span>
+                        <span class="channel-label">@(Lang.IsArabic ? "احجز مكالمة" : "Book a call")</span>
+                        <span class="channel-arrow" aria-hidden="true">↗</span>
                     </a>
-                </div>
-            </div>
-
-            <!-- Col 4: System Architecture & Meta -->
-            <div class="footer-col footer-system-spec">
-                <span class="footer-col-title">SYSTEM ARCHITECTURE</span>
-                <div class="spec-list">
-                    <div class="spec-row">
-                        <span class="spec-key">FRAMEWORK</span>
-                        <strong class="spec-val">Blazor WebAssembly .NET 8</strong>
-                    </div>
-                    <div class="spec-row">
-                        <span class="spec-key">HOSTING</span>
-                        <strong class="spec-val">GitHub Pages (Static WASM)</strong>
-                    </div>
-                    <div class="spec-row">
-                        <span class="spec-key">STYLE SYSTEM</span>
-                        <strong class="spec-val">Dark Terminal / Custom CSS</strong>
-                    </div>
-                    <div class="spec-row">
-                        <span class="spec-key">DEPLOYMENT</span>
-                        <strong class="spec-val">GitHub Actions CI/CD Pipeline</strong>
-                    </div>
                 </div>
             </div>
         </div>
 
         <div class="footer-bottom-bar">
             <div class="footer-copy">
-                <span>© @DateTime.Now.Year @(profile.Name.Length > 0 ? profile.Name : "Ibrahim Tarek"). Engineered with C# &amp; Blazor WebAssembly.</span>
+                <span>© @DateTime.Now.Year @(profile.Name.Length > 0 ? profile.Name : "Ibrahim Tarek"). @(Lang.IsArabic ? "مبني بـ Blazor WebAssembly." : "Built with Blazor WebAssembly.")</span>
             </div>
-            <div class="footer-bottom-actions" style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-                <button type="button" class="footer-top-btn" @onclick="() => brandKitModalRef?.Open()" style="cursor: pointer; border-color: rgba(199, 243, 107, 0.45); color: #d5fb83;" title="View & Download Official Brand Logos">
-                    <span>⚡ Brand &amp; Logo Kit</span>
-                </button>
-                <a class="footer-top-btn" href="@($"{Nav.BaseUri}#top")" aria-label="Back to top">
-                    <span>Back to top</span>
-                    <span class="top-arrow">↑</span>
+            <div class="footer-bottom-actions">
+                <a class="footer-top-btn" href="@($"{Nav.BaseUri}#top")" aria-label="@(Lang.IsArabic ? "العودة للأعلى" : "Back to top")">
+                    <span>@(Lang.IsArabic ? "العودة للأعلى" : "Back to top")</span>
+                    <span class="top-arrow" aria-hidden="true">↑</span>
                 </a>
             </div>
         </div>
     </footer>
-    <CommandPalette @ref="commandPaletteRef" OnOpenResume="() => resumeModalRef?.Open()" OnOpenChat="OpenChatWidget" OnOpenBrandKit="() => brandKitModalRef?.Open()" />
-    <ResumeModal @ref="resumeModalRef" ResumeUrl="@profile.ResumeUrl" />
-    <BrandKitModal @ref="brandKitModalRef" />
-    <ChatWidget @ref="chatWidgetRef" />
 </div>
-<script src="js/motion.js?v=20260924-7"></script>
+<script src="js/motion.js?v=20261215-1"></script>
 @code {
     private Profile profile = new();
-    private CommandPalette? commandPaletteRef;
-    private ResumeModal? resumeModalRef;
-    private BrandKitModal? brandKitModalRef;
-    private ChatWidget? chatWidgetRef;
     private bool isMobileMenuOpen;
 
     protected override async Task OnInitializedAsync()
@@ -294,11 +205,4 @@
     {
         isMobileMenuOpen = false;
     }
-
-    private void OpenChatWidget()
-    {
-        chatWidgetRef?.Open();
-    }
 }
-
-
