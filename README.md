@@ -45,7 +45,7 @@ dotnet build PortfolioApi/PortfolioApi.csproj
    - `Components/MessagePopup.razor` — Scroll-triggered bottom-right contact pill opening a contact modal (`POST /api/leads/contact`, WhatsApp/Email reply preference).
    - `Components/NewsletterForm.razor` — Footer & article newsletter signup (`POST /api/leads/newsletter`).
 2. **Honest Fallback Until Backend Is Deployed:**
-   - When `apiBaseUrl` in `wwwroot/data/profile.json` is empty (`""`), **no form ever fakes a submission**. Newsletter shows an honest "Coming soon" state, while MessagePopup and the Courses Waitlist Modal offer direct prefilled WhatsApp (`wa.me/201019804919`) and Outlook email (`ibrahimtarek1965@outlook.com`) links.
+   - When `apiBaseUrl` in `wwwroot/data/profile.json` is empty (`""`), **no form ever fakes a submission**. Newsletter shows an honest "Coming soon" state, while MessagePopup and the Courses Waitlist Modal offer direct prefilled WhatsApp (`wa.me/201019804919`) and email (`contact@ibrahimtarek.dev`) links.
    - Once `PortfolioApi` is deployed (e.g. MonsterASP free tier), set `"apiBaseUrl": "https://your-api-domain"` in `wwwroot/data/profile.json` to activate live lead capture across MessagePopup, Newsletter, Courses Waitlist, and Maintenance inquiries.
 
 ---

@@ -151,7 +151,7 @@ Once the API is live over HTTPS, open `wwwroot/data/profile.json` in the reposit
 ```
 
 Commit and push to `main` so GitHub Actions redeploys `ibrahimtarek.dev`.
-Until `apiBaseUrl` is set, the Blazor frontend stays in an honest fallback state (no fake submissions) and offers direct WhatsApp (`wa.me/201019804919`) and email (`ibrahimtarek1965@outlook.com`) contact.
+Until `apiBaseUrl` is set, the Blazor frontend stays in an honest fallback state (no fake submissions) and offers direct WhatsApp (`wa.me/201019804919`) and email (`contact@ibrahimtarek.dev`) contact.
 
 ---
 
