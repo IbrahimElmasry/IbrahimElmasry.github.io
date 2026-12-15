@@ -9,6 +9,8 @@ public class PortfolioDbContext(DbContextOptions<PortfolioDbContext> options) : 
     public DbSet<CourseWaitlistEntry> CourseWaitlistEntries => Set<CourseWaitlistEntry>();
     public DbSet<NewsletterSubscriber> NewsletterSubscribers => Set<NewsletterSubscriber>();
     public DbSet<MaintenanceInquiry> MaintenanceInquiries => Set<MaintenanceInquiry>();
+    public DbSet<NewsletterCampaignDraft> NewsletterCampaignDrafts => Set<NewsletterCampaignDraft>();
+    public DbSet<NewsletterCampaignSend> NewsletterCampaignSends => Set<NewsletterCampaignSend>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -54,6 +56,28 @@ public class PortfolioDbContext(DbContextOptions<PortfolioDbContext> options) : 
             entity.Property(e => e.IsActive).HasDefaultValue(true);
             entity.HasIndex(e => e.Email).IsUnique();
             entity.HasIndex(e => e.SubscribedAtUtc);
+        });
+
+        modelBuilder.Entity<NewsletterCampaignDraft>(entity =>
+        {
+            entity.ToTable("NewsletterCampaignDrafts");
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Subject).IsRequired().HasMaxLength(180);
+            entity.Property(e => e.Content).IsRequired().HasMaxLength(10000);
+            entity.Property(e => e.CreatedAtUtc).HasDefaultValueSql("GETUTCDATE()");
+            entity.Property(e => e.UpdatedAtUtc).HasDefaultValueSql("GETUTCDATE()");
+            entity.HasIndex(e => e.UpdatedAtUtc);
+        });
+
+        modelBuilder.Entity<NewsletterCampaignSend>(entity =>
+        {
+            entity.ToTable("NewsletterCampaignSends");
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Subject).IsRequired().HasMaxLength(180);
+            entity.Property(e => e.Status).IsRequired().HasMaxLength(20);
+            entity.Property(e => e.SentAtUtc).HasDefaultValueSql("GETUTCDATE()");
+            entity.HasIndex(e => e.CampaignId).IsUnique();
+            entity.HasIndex(e => e.SentAtUtc);
         });
 
         modelBuilder.Entity<MaintenanceInquiry>(entity =>

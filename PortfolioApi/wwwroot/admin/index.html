@@ -355,6 +355,40 @@
       color: var(--muted);
     }
 
+    .campaign-panel { padding: 24px; }
+    .campaign-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr);
+      gap: 24px;
+    }
+    .campaign-fields { display: grid; gap: 16px; align-content: start; }
+    .campaign-fields textarea { min-height: 210px; resize: vertical; font: inherit; }
+    .campaign-draft-toolbar { display: grid; grid-template-columns: minmax(170px, 1fr) auto auto auto; gap: 8px; align-items: center; }
+    .campaign-draft-toolbar .btn { padding: 9px 11px; }
+    .campaign-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .campaign-count { color: var(--teal-dark); font-weight: 700; }
+    .campaign-hint { margin: 6px 0 0; color: var(--muted); font-size: 0.85rem; }
+    .campaign-preview {
+      min-height: 240px;
+      padding: 24px;
+      background: var(--mint);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .campaign-preview-card {
+      margin-top: 18px;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .campaign-preview-title { color: var(--teal-dark); margin: 0 0 14px; }
+    .campaign-preview-body { min-height: 70px; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .campaign-footer { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.78rem; }
+    .campaign-history { margin-top: 28px; }
+    .campaign-history h3 { color: var(--teal-dark); }
+
     .hidden { display: none !important; }
 
     @media (max-width: 900px) {
@@ -364,6 +398,9 @@
     @media (max-width: 560px) {
       .kpi-grid { grid-template-columns: 1fr; }
       .login-wrap { margin: 28px auto; padding: 24px; }
+      .campaign-layout { grid-template-columns: 1fr; }
+      .campaign-panel { padding: 16px; }
+      .campaign-draft-toolbar { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
@@ -432,9 +469,10 @@
           <button type="button" class="tab-btn" role="tab" data-tab="waitlist" aria-selected="false">Course Waitlist</button>
           <button type="button" class="tab-btn" role="tab" data-tab="newsletter" aria-selected="false">Newsletter</button>
           <button type="button" class="tab-btn" role="tab" data-tab="maintenance" aria-selected="false">Maintenance</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="campaign" aria-selected="false">Newsletter Campaigns</button>
         </div>
 
-        <div class="toolbar">
+        <div class="toolbar" id="leadsToolbar">
           <div class="toolbar-left">
             <input type="search" id="searchInput" class="input" placeholder="Search name, email, phone, message..." aria-label="Search leads" />
             <select id="statusFilter" class="select" aria-label="Filter by status">
@@ -447,12 +485,67 @@
           <button type="button" class="btn btn-teal" id="exportCsvBtn">Export CSV</button>
         </div>
 
-        <div class="table-wrap">
+        <div class="table-wrap" id="leadsTableWrap">
           <table>
             <thead id="tableHead"></thead>
             <tbody id="tableBody"></tbody>
           </table>
         </div>
+
+        <section id="campaignPanel" class="campaign-panel hidden" aria-label="Newsletter campaign editor">
+          <div class="campaign-layout">
+            <div class="campaign-fields">
+              <p class="eyebrow" style="margin:0">Newsletter</p>
+              <div class="campaign-draft-toolbar">
+                <select id="campaignDraftSelect" class="select" aria-label="Open a saved draft">
+                  <option value="">New draft</option>
+                </select>
+                <button type="button" class="btn" id="newDraftBtn">New</button>
+                <button type="button" class="btn btn-teal" id="saveDraftBtn">Save draft</button>
+                <button type="button" class="btn btn-danger" id="deleteDraftBtn" disabled>Delete</button>
+              </div>
+              <p id="campaignDraftStatus" class="campaign-hint" role="status">Unsaved draft</p>
+              <div class="field">
+                <label for="campaignSubject">Email subject</label>
+                <input id="campaignSubject" class="input" maxlength="180" required placeholder="A new note from Ibrahim" />
+              </div>
+              <div class="field">
+                <label for="campaignContent">Email content</label>
+                <textarea id="campaignContent" class="input" maxlength="10000" required placeholder="Write your message. Line breaks are preserved."></textarea>
+              </div>
+              <div class="campaign-meta">
+                <div>
+                  <div class="campaign-count">Active recipients: <span id="campaignRecipientCount">—</span></div>
+                  <p id="campaignConfigStatus" class="campaign-hint" role="status">Checking email configuration…</p>
+                </div>
+                <button type="button" class="btn btn-teal" id="refreshCampaignCountBtn">Refresh count</button>
+              </div>
+              <p class="campaign-hint">Only active newsletter subscribers receive this message. The server checks the count again before sending.</p>
+              <div class="campaign-meta">
+                <button type="button" class="btn" id="sendTestEmailBtn" disabled>Send test to contact@ibrahimtarek.dev</button>
+                <button type="button" class="btn btn-primary" id="sendCampaignBtn" disabled>Send to active subscribers</button>
+              </div>
+            </div>
+            <div class="campaign-preview" aria-label="Email preview">
+              <p class="eyebrow" style="margin:0">Fixed site email template</p>
+              <div class="campaign-preview-card">
+                <p style="margin:0 0 14px;color:var(--teal);font-weight:700">Ibrahim Tarek</p>
+                <h2 id="campaignPreviewSubject" class="campaign-preview-title">Your subject</h2>
+                <div id="campaignPreviewBody" class="campaign-preview-body">Your email content will appear here.</div>
+                <p class="campaign-footer">ASP.NET Core · C# · Backend Engineering<br>Includes a working unsubscribe link.</p>
+              </div>
+            </div>
+          </div>
+          <div class="campaign-history">
+            <h3>Sent history</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Subject</th><th>Date</th><th>Recipients</th><th>Success</th><th>Failure</th><th>Status</th></tr></thead>
+                <tbody id="campaignHistoryBody"><tr><td colspan="6" class="empty-state">Loading history…</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
   </main>
@@ -485,6 +578,24 @@
         exportCsvBtn: document.getElementById("exportCsvBtn"),
         tableHead: document.getElementById("tableHead"),
         tableBody: document.getElementById("tableBody"),
+        leadsToolbar: document.getElementById("leadsToolbar"),
+        leadsTableWrap: document.getElementById("leadsTableWrap"),
+        campaignPanel: document.getElementById("campaignPanel"),
+        campaignSubject: document.getElementById("campaignSubject"),
+        campaignContent: document.getElementById("campaignContent"),
+        campaignRecipientCount: document.getElementById("campaignRecipientCount"),
+        campaignConfigStatus: document.getElementById("campaignConfigStatus"),
+        campaignPreviewSubject: document.getElementById("campaignPreviewSubject"),
+        campaignPreviewBody: document.getElementById("campaignPreviewBody"),
+        refreshCampaignCountBtn: document.getElementById("refreshCampaignCountBtn"),
+        sendCampaignBtn: document.getElementById("sendCampaignBtn"),
+        campaignDraftSelect: document.getElementById("campaignDraftSelect"),
+        campaignDraftStatus: document.getElementById("campaignDraftStatus"),
+        newDraftBtn: document.getElementById("newDraftBtn"),
+        saveDraftBtn: document.getElementById("saveDraftBtn"),
+        deleteDraftBtn: document.getElementById("deleteDraftBtn"),
+        sendTestEmailBtn: document.getElementById("sendTestEmailBtn"),
+        campaignHistoryBody: document.getElementById("campaignHistoryBody"),
         tabs: Array.from(document.querySelectorAll(".tab-btn")),
         kpiContactsTotal: document.getElementById("kpiContactsTotal"),
         kpiContactsNew: document.getElementById("kpiContactsNew"),
@@ -536,19 +647,21 @@
           let errMsg = res.status === 503
             ? "Admin API key is not configured on the server."
             : "Unauthorized. Check your Admin API key.";
+          let payload = null;
           try {
-            const payload = await res.json();
+            payload = await res.json();
             if (payload && payload.error) errMsg = payload.error;
           } catch (_) {}
-          throw Object.assign(new Error(errMsg), { status: res.status });
+          throw Object.assign(new Error(errMsg), { status: res.status, payload });
         }
         if (!res.ok) {
           let errMsg = "Request failed (" + res.status + ")";
+          let payload = null;
           try {
-            const payload = await res.json();
+            payload = await res.json();
             if (payload && payload.error) errMsg = payload.error;
           } catch (_) {}
-          throw Object.assign(new Error(errMsg), { status: res.status });
+          throw Object.assign(new Error(errMsg), { status: res.status, payload });
         }
         if (res.status === 204) return null;
         return res.json();
@@ -575,10 +688,240 @@
       }
 
       async function loadTabRows() {
+        const isCampaign = state.activeTab === "campaign";
+        el.leadsToolbar.classList.toggle("hidden", isCampaign);
+        el.leadsTableWrap.classList.toggle("hidden", isCampaign);
+        el.campaignPanel.classList.toggle("hidden", !isCampaign);
+        if (isCampaign) {
+          await loadCampaignWorkspace();
+          return;
+        }
+
         el.tableBody.innerHTML = '<tr><td colspan="8" class="empty-state">Loading...</td></tr>';
         const data = await apiFetch("/api/admin/" + state.activeTab);
         state.rows = Array.isArray(data) ? data : [];
         renderTable();
+      }
+
+      let campaignRecipientCount = null;
+      let emailConfigured = false;
+      let activeDraftId = null;
+      let campaignDirty = false;
+      let campaignTestSent = false;
+      let campaignAlreadySent = false;
+      let testRequestId = null;
+      let campaignId = null;
+
+      function renderCampaignPreview() {
+        const subject = el.campaignSubject.value.trim();
+        el.campaignPreviewSubject.textContent = subject || "Your subject";
+        el.campaignPreviewBody.textContent = el.campaignContent.value || "Your email content will appear here.";
+      }
+
+      function updateCampaignActions() {
+        const savedAndClean = activeDraftId !== null && !campaignDirty;
+        el.deleteDraftBtn.disabled = activeDraftId === null;
+        el.sendTestEmailBtn.disabled = !savedAndClean || !emailConfigured || campaignAlreadySent;
+        el.sendCampaignBtn.disabled = !savedAndClean || !campaignTestSent || campaignAlreadySent ||
+          !emailConfigured || campaignRecipientCount === null || campaignRecipientCount < 1;
+      }
+
+      function setDraftStatus() {
+        if (!activeDraftId) {
+          el.campaignDraftStatus.textContent = "Unsaved draft. Save it before sending a test.";
+        } else if (campaignDirty) {
+          el.campaignDraftStatus.textContent = "Unsaved changes. Save and send a fresh test before broadcasting.";
+        } else if (campaignAlreadySent) {
+          el.campaignDraftStatus.textContent = "This draft has already been broadcast. Save it again to prepare another send.";
+        } else if (campaignTestSent) {
+          el.campaignDraftStatus.textContent = "Test email accepted by Resend. This saved version is ready for review and confirmation.";
+        } else {
+          el.campaignDraftStatus.textContent = "Saved draft. Send a test to contact@ibrahimtarek.dev before broadcasting.";
+        }
+        updateCampaignActions();
+      }
+
+      async function refreshCampaignPreview() {
+        el.campaignConfigStatus.textContent = "Checking email configuration…";
+        el.campaignRecipientCount.textContent = "…";
+        try {
+          const data = await apiFetch("/api/admin/newsletter-campaign/preview");
+          campaignRecipientCount = data.recipientCount;
+          emailConfigured = data.emailConfigured;
+          el.campaignRecipientCount.textContent = String(data.recipientCount);
+          el.campaignConfigStatus.textContent = data.emailConfigured
+            ? "Resend is configured. All messages use contact@ibrahimtarek.dev as From and Reply-To."
+            : "Resend API key is missing on the server.";
+        } catch (err) {
+          campaignRecipientCount = null;
+          emailConfigured = false;
+          el.campaignRecipientCount.textContent = "Unavailable";
+          el.campaignConfigStatus.textContent = err.message || "Could not load recipient count.";
+        }
+        updateCampaignActions();
+      }
+
+      async function loadCampaignDraftList(selectedId = activeDraftId) {
+        const drafts = await apiFetch("/api/admin/newsletter-campaign/drafts");
+        el.campaignDraftSelect.replaceChildren(new Option("New draft", ""));
+        for (const draft of drafts) {
+          const label = `${draft.subject || "Untitled"} · ${formatDate(draft.updatedAtUtc)}`;
+          el.campaignDraftSelect.add(new Option(label, String(draft.id)));
+        }
+        if (selectedId !== null && drafts.some(draft => draft.id === selectedId)) {
+          el.campaignDraftSelect.value = String(selectedId);
+        } else if (selectedId !== null) {
+          el.campaignDraftSelect.value = "";
+        }
+      }
+
+      async function loadCampaignHistory() {
+        const rows = await apiFetch("/api/admin/newsletter-campaign/history");
+        if (!rows.length) {
+          el.campaignHistoryBody.innerHTML = '<tr><td colspan="6" class="empty-state">No newsletters sent yet.</td></tr>';
+          return;
+        }
+        el.campaignHistoryBody.innerHTML = rows.map(row => `
+          <tr>
+            <td>${escapeHtml(row.subject)}</td>
+            <td style="white-space:nowrap">${escapeHtml(formatDate(row.sentAtUtc))}</td>
+            <td>${row.recipientCount}</td>
+            <td>${row.successCount}</td>
+            <td>${row.failureCount}</td>
+            <td><span class="pill">${escapeHtml(row.status)}</span></td>
+          </tr>`).join("");
+      }
+
+      async function loadCampaignWorkspace() {
+        try {
+          await Promise.all([refreshCampaignPreview(), loadCampaignDraftList(), loadCampaignHistory()]);
+          setDraftStatus();
+        } catch (err) {
+          showToast(err.message || "Could not load newsletter drafts or history.", true);
+        }
+      }
+
+      function clearCampaignDraft() {
+        activeDraftId = null;
+        campaignDirty = false;
+        campaignTestSent = false;
+        campaignAlreadySent = false;
+        testRequestId = null;
+        campaignId = null;
+        el.campaignDraftSelect.value = "";
+        el.campaignSubject.value = "";
+        el.campaignContent.value = "";
+        renderCampaignPreview();
+        setDraftStatus();
+      }
+
+      async function openCampaignDraft(id) {
+        if (!id) {
+          clearCampaignDraft();
+          return;
+        }
+        const draft = await apiFetch(`/api/admin/newsletter-campaign/drafts/${id}`);
+        activeDraftId = draft.id;
+        campaignDirty = false;
+        campaignTestSent = Boolean(draft.testSentAtUtc);
+        campaignAlreadySent = Boolean(draft.broadcastSentAtUtc);
+        testRequestId = null;
+        campaignId = null;
+        el.campaignSubject.value = draft.subject;
+        el.campaignContent.value = draft.content;
+        el.campaignDraftSelect.value = String(draft.id);
+        renderCampaignPreview();
+        setDraftStatus();
+      }
+
+      async function saveCampaignDraft() {
+        const subject = el.campaignSubject.value.trim();
+        const content = el.campaignContent.value.trim();
+        if (!subject || !content) {
+          showToast("Enter a subject and email content before saving.", true);
+          return;
+        }
+        const options = { method: activeDraftId ? "PUT" : "POST", body: JSON.stringify({ subject, content }) };
+        const path = activeDraftId
+          ? `/api/admin/newsletter-campaign/drafts/${activeDraftId}`
+          : "/api/admin/newsletter-campaign/drafts";
+        try {
+          const draft = await apiFetch(path, options);
+          activeDraftId = draft.id;
+          campaignDirty = false;
+          campaignTestSent = false;
+          campaignAlreadySent = false;
+          testRequestId = null;
+          campaignId = null;
+          await loadCampaignDraftList(activeDraftId);
+          setDraftStatus();
+          showToast("Draft saved. Send a new test before broadcasting.");
+        } catch (err) {
+          showToast(err.message || "Could not save draft.", true);
+        }
+      }
+
+      async function deleteCampaignDraft() {
+        if (!activeDraftId || !window.confirm("Delete this saved newsletter draft? Sent history will be kept.")) return;
+        try {
+          await apiFetch(`/api/admin/newsletter-campaign/drafts/${activeDraftId}`, { method: "DELETE" });
+          clearCampaignDraft();
+          await loadCampaignDraftList(null);
+          showToast("Draft deleted.");
+        } catch (err) {
+          showToast(err.message || "Could not delete draft.", true);
+        }
+      }
+
+      async function sendCampaignTest() {
+        if (!activeDraftId || campaignDirty || !emailConfigured) return;
+        testRequestId ||= crypto.randomUUID();
+        el.sendTestEmailBtn.disabled = true;
+        el.sendTestEmailBtn.textContent = "Sending test…";
+        try {
+          await apiFetch(`/api/admin/newsletter-campaign/drafts/${activeDraftId}/test`, {
+            method: "POST",
+            body: JSON.stringify({ requestId: testRequestId })
+          });
+          campaignTestSent = true;
+          testRequestId = null;
+          await openCampaignDraft(activeDraftId);
+          showToast("Test email accepted for contact@ibrahimtarek.dev. No subscribers were emailed.");
+        } catch (err) {
+          showToast(err.message || "Test email failed.", true);
+        } finally {
+          el.sendTestEmailBtn.textContent = "Send test to contact@ibrahimtarek.dev";
+          setDraftStatus();
+        }
+      }
+
+      async function sendCampaign() {
+        if (!activeDraftId || campaignDirty || !campaignTestSent || campaignRecipientCount === null || campaignRecipientCount < 1) {
+          showToast("Save the draft, send a test email, and refresh the active-recipient count first.", true);
+          return;
+        }
+        if (!window.confirm(`Broadcast this tested draft to ${campaignRecipientCount} active newsletter subscribers?`)) return;
+
+        campaignId ||= crypto.randomUUID();
+        el.sendCampaignBtn.disabled = true;
+        el.sendCampaignBtn.textContent = "Sending…";
+        try {
+          const result = await apiFetch(`/api/admin/newsletter-campaign/drafts/${activeDraftId}/send`, {
+            method: "POST",
+            body: JSON.stringify({ expectedRecipientCount: campaignRecipientCount, campaignId })
+          });
+          campaignId = null;
+          await Promise.all([openCampaignDraft(activeDraftId), loadCampaignHistory(), refreshCampaignPreview()]);
+          showToast(result.alreadyProcessed
+            ? `This send was already processed: ${result.successCount} succeeded, ${result.failureCount} failed.`
+            : `Broadcast complete: ${result.successCount} succeeded, ${result.failureCount} failed.`);
+        } catch (err) {
+          showToast(err.message || "Campaign sending failed. Check sent history before retrying.", true);
+          await Promise.all([loadCampaignHistory(), refreshCampaignPreview()]);
+        } finally {
+          el.sendCampaignBtn.textContent = "Send to active subscribers";
+          updateCampaignActions();
+        }
       }
 
       function getFilteredRows() {
@@ -788,6 +1131,22 @@
       });
 
       el.exportCsvBtn.addEventListener("click", exportCsv);
+      el.refreshCampaignCountBtn.addEventListener("click", refreshCampaignPreview);
+      el.sendCampaignBtn.addEventListener("click", sendCampaign);
+      el.sendTestEmailBtn.addEventListener("click", sendCampaignTest);
+      el.newDraftBtn.addEventListener("click", clearCampaignDraft);
+      el.saveDraftBtn.addEventListener("click", saveCampaignDraft);
+      el.deleteDraftBtn.addEventListener("click", deleteCampaignDraft);
+      el.campaignDraftSelect.addEventListener("change", () => {
+        openCampaignDraft(el.campaignDraftSelect.value).catch(err => showToast(err.message || "Could not open draft.", true));
+      });
+      for (const input of [el.campaignSubject, el.campaignContent]) {
+        input.addEventListener("input", () => {
+          campaignDirty = Boolean(activeDraftId) || Boolean(input.value.trim());
+          renderCampaignPreview();
+          setDraftStatus();
+        });
+      }
 
       el.refreshBtn.addEventListener("click", async () => {
         try {

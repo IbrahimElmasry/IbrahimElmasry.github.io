@@ -3,11 +3,17 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
 using PortfolioApi.Data;
 using PortfolioApi.Security;
+using PortfolioApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddHttpClient<IEmailDeliveryService, ResendEmailDeliveryService>(client =>
+{
+    client.BaseAddress = new Uri("https://api.resend.com/");
+    client.Timeout = TimeSpan.FromSeconds(30);
+});
 
 builder.Services.AddSwaggerGen(options =>
 {
@@ -92,6 +98,18 @@ builder.Services.AddRateLimiter(options =>
             QueueLimit = 0
         });
     });
+
+    options.AddPolicy("unsubscribe", httpContext =>
+    {
+        var ip = httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+        return RateLimitPartition.GetFixedWindowLimiter(ip, _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 200,
+            Window = TimeSpan.FromMinutes(1),
+            QueueProcessingOrder = QueueProcessingOrder.OldestFirst,
+            QueueLimit = 0
+        });
+    });
 });
 
 var app = builder.Build();
@@ -126,9 +144,10 @@ app.UseRateLimiter();
 app.UseDefaultFiles();
 app.UseStaticFiles();
 
-app.MapGet("/api/health", () => Results.Ok(new
+app.MapGet("/api/health", (IEmailDeliveryService emailDelivery) => Results.Ok(new
 {
     status = "ok",
+    emailConfigured = emailDelivery.IsConfigured,
     timestampUtc = DateTime.UtcNow
 }));
 
