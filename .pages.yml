@@ -1,0 +1,403 @@
+# Pages CMS configuration (https://app.pagescms.org)
+# Connects directly to this GitHub repository — every save creates a Git commit
+# and triggers GitHub Pages deployment with zero backend or paid hosting.
+
+media:
+  input: wwwroot/images
+  output: /images
+
+content:
+  - name: articles
+    label: Articles (Markdown)
+    type: collection
+    path: wwwroot/content/articles
+    filename: "{fields.slug}.md"
+    exclude:
+      - index.json
+    view:
+      fields: [title, category, date, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+        description: "URL-friendly slug matching the filename without .md (e.g. deverp-wal)."
+      - name: date
+        label: Publish Date
+        type: date
+        required: true
+      - name: category
+        label: Category
+        type: string
+        required: true
+        description: "e.g. ARCHITECTURE & DATABASE, PERFORMANCE TUNING, SYSTEM DESIGN"
+      - name: description
+        label: Description
+        type: text
+        required: true
+        description: "Short 1–2 sentence summary displayed on article cards and meta tags."
+      - name: cover
+        label: Cover Image
+        type: image
+        required: false
+        description: "Optional cover image (recommended 1200×630). Leave empty to use the clean branded fallback."
+      - name: readingTime
+        label: Reading Time
+        type: string
+        required: false
+        description: "e.g. 6 min read"
+      - name: draft
+        label: Draft (Hide from site)
+        type: boolean
+        default: true
+      - name: body
+        label: Article Body
+        type: rich-text
+
+  - name: articles-index
+    label: Articles Index (index.json)
+    type: file
+    path: wwwroot/content/articles/index.json
+    format: json
+    list: true
+    description: "Static manifest read by Blazor WebAssembly. Keep each published article entry in sync with its .md file."
+    fields:
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+      - name: file
+        label: Markdown File
+        type: string
+        required: true
+        description: "Filename inside wwwroot/content/articles/ (e.g. deverp-wal.md)."
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Publish Date (YYYY-MM-DD)
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+        required: true
+      - name: cover
+        label: Cover Path
+        type: string
+        required: false
+      - name: readingTime
+        label: Reading Time
+        type: string
+        required: false
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+
+  - name: profile
+    label: Profile & Settings
+    type: file
+    path: wwwroot/data/profile.json
+    format: json
+    fields:
+      - name: name
+        label: Name
+        type: string
+        required: true
+      - name: title
+        label: Professional Title
+        type: string
+        required: true
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+      - name: location
+        label: Location
+        type: string
+      - name: available
+        label: Available for Opportunities
+        type: boolean
+        default: true
+      - name: githubUrl
+        label: GitHub URL
+        type: string
+      - name: linkedInUrl
+        label: LinkedIn URL
+        type: string
+      - name: whatsAppUrl
+        label: WhatsApp URL
+        type: string
+      - name: email
+        label: Email
+        type: string
+      - name: phone
+        label: Phone
+        type: string
+      - name: resumeUrl
+        label: Resume Path / URL
+        type: string
+      - name: formspreeEndpoint
+        label: Contact Formspree Endpoint
+        type: string
+      - name: bookingUrl
+        label: Call Booking URL
+        type: string
+      - name: bookingDuration
+        label: Booking Duration
+        type: string
+      - name: bookingFormat
+        label: Booking Format
+        type: string
+      - name: newsletterProvider
+        label: Newsletter Provider
+        type: select
+        required: false
+        options:
+          values:
+            - value: ""
+              label: "Inactive (Coming soon)"
+            - value: "reach"
+              label: "Hostinger Reach"
+            - value: "endpoint"
+              label: "HTML Form Endpoint (Buttondown / MailerLite / Formspree)"
+      - name: newsletterReachFormId
+        label: Hostinger Reach Form ID
+        type: string
+        required: false
+      - name: newsletterFormEndpoint
+        label: Newsletter Form Action URL
+        type: string
+        required: false
+
+  - name: projects
+    label: Projects
+    type: file
+    path: wwwroot/data/projects.json
+    format: json
+    list: true
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: slug
+        label: Slug
+        type: string
+        required: true
+      - name: description
+        label: Description
+        type: text
+        required: true
+      - name: period
+        label: Period / Label
+        type: string
+      - name: architecture
+        label: Architecture Overview
+        type: text
+      - name: highlights
+        label: Highlights
+        type: string
+        list: true
+      - name: techStack
+        label: Tech Stack
+        type: string
+        list: true
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: liveUrl
+        label: Live URL
+        type: string
+        required: false
+      - name: githubUrl
+        label: GitHub URL
+        type: string
+        required: false
+      - name: imageUrl
+        label: Image Path
+        type: string
+        required: false
+      - name: imageAlt
+        label: Image Alt Text
+        type: string
+        required: false
+      - name: isFeatured
+        label: Featured
+        type: boolean
+        default: true
+      - name: status
+        label: Status
+        type: select
+        options:
+          values:
+            - live
+            - github
+
+  - name: experience
+    label: Experience & Education
+    type: file
+    path: wwwroot/data/experience.json
+    format: json
+    list: true
+    fields:
+      - name: type
+        label: Type
+        type: select
+        options:
+          values:
+            - FREELANCE
+            - TRAINING
+            - EDUCATION
+            - WORK
+      - name: role
+        label: Role / Degree
+        type: string
+        required: true
+      - name: company
+        label: Organization
+        type: string
+        required: true
+      - name: period
+        label: Period
+        type: string
+        required: true
+      - name: location
+        label: Location
+        type: string
+      - name: highlights
+        label: Highlights
+        type: string
+        list: true
+      - name: technologies
+        label: Technologies
+        type: string
+        list: true
+
+  - name: skills
+    label: Skills
+    type: file
+    path: wwwroot/data/skills.json
+    format: json
+    list: true
+    fields:
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values:
+            - Backend
+            - Database
+            - Tools
+      - name: name
+        label: Skill Name
+        type: string
+        required: true
+
+  - name: certificates
+    label: Certificates
+    type: file
+    path: wwwroot/data/certificates.json
+    format: json
+    list: true
+    fields:
+      - name: Id
+        label: ID
+        type: string
+        required: true
+      - name: Title
+        label: Title
+        type: string
+        required: true
+      - name: Issuer
+        label: Issuer
+        type: string
+        required: true
+      - name: IssuerCode
+        label: Issuer Code
+        type: string
+      - name: Category
+        label: Category
+        type: string
+      - name: IssueDate
+        label: Issue Date
+        type: string
+      - name: CredentialId
+        label: Credential ID
+        type: string
+      - name: VerificationUrl
+        label: Verification URL
+        type: string
+        required: false
+      - name: SecondaryVerificationUrl
+        label: Secondary Verification URL
+        type: string
+        required: false
+      - name: PdfUrl
+        label: PDF Path
+        type: string
+        required: false
+      - name: Description
+        label: Description
+        type: text
+      - name: Skills
+        label: Skills
+        type: string
+        list: true
+      - name: Featured
+        label: Featured
+        type: boolean
+        default: true
+
+  - name: testimonials
+    label: Testimonials
+    type: file
+    path: wwwroot/data/testimonials.json
+    format: json
+    list: true
+    fields:
+      - name: Author
+        label: Author
+        type: string
+        required: true
+      - name: Role
+        label: Role
+        type: string
+        required: true
+      - name: Company
+        label: Company
+        type: string
+        required: true
+      - name: Relationship
+        label: Relationship
+        type: string
+      - name: Project
+        label: Project
+        type: string
+      - name: SkillHighlight
+        label: Skill Highlight
+        type: string
+      - name: Quote
+        label: Quote
+        type: text
+        required: true
+      - name: Date
+        label: Date
+        type: string

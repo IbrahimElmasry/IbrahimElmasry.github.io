@@ -18,4 +18,7 @@ public sealed class Profile
     public string BookingUrl { get; set; } = "";
     public string BookingDuration { get; set; } = "";
     public string BookingFormat { get; set; } = "";
+    public string NewsletterProvider { get; set; } = "";
+    public string NewsletterReachFormId { get; set; } = "";
+    public string NewsletterFormEndpoint { get; set; } = "";
 }

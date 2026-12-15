@@ -13,5 +13,8 @@
   "formspreeEndpoint":"https://formspree.io/f/mjykrzpq",
   "bookingUrl":"https://calendar.app.google/Rfi2iSDSt9Fq3xef6",
   "bookingDuration":"60 minutes",
-  "bookingFormat":"Google Meet"
+  "bookingFormat":"Google Meet",
+  "newsletterProvider":"",
+  "newsletterReachFormId":"",
+  "newsletterFormEndpoint":""
 }
