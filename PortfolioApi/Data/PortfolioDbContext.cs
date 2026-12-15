@@ -60,7 +60,7 @@ public class PortfolioDbContext(DbContextOptions<PortfolioDbContext> options) : 
         {
             entity.ToTable("MaintenanceInquiries");
             entity.HasKey(e => e.Id);
-            entity.Property(e => e.Plan).IsRequired().HasMaxLength(20);
+            entity.Property(e => e.Plan).IsRequired().HasMaxLength(60);
             entity.Property(e => e.WebsiteUrl).HasMaxLength(500);
             entity.Property(e => e.Name).HasMaxLength(150);
             entity.Property(e => e.Phone).HasMaxLength(32);

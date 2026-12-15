@@ -49,8 +49,8 @@ public class CreateNewsletterRequest
 
 public class CreateMaintenanceRequest
 {
-    [Required, RegularExpression("^(Quarterly|Annual)$", ErrorMessage = "Plan must be 'Quarterly' or 'Annual'.")]
-    public string Plan { get; set; } = "Quarterly";
+    [Required, StringLength(60), RegularExpression("^(Quarterly|Annual|DevCare Quarterly|DevCare Annual|DevCare Plus Quarterly|DevCare Plus Annual)$", ErrorMessage = "Plan must be Quarterly, Annual, DevCare Quarterly, DevCare Annual, DevCare Plus Quarterly, or DevCare Plus Annual.")]
+    public string Plan { get; set; } = "DevCare Quarterly";
 
     [StringLength(500)]
     public string? WebsiteUrl { get; set; }

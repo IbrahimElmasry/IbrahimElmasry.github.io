@@ -1,6 +1,6 @@
 using System.Threading.RateLimiting;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using PortfolioApi.Data;
 using PortfolioApi.Security;
 
@@ -15,7 +15,7 @@ builder.Services.AddSwaggerGen(options =>
     {
         Title = "Ibrahim Tarek Portfolio API",
         Version = "v1",
-        Description = "Self-hosted ASP.NET Core 8 leads and admin API for ibrahimtarek.dev."
+        Description = "Self-hosted ASP.NET Core 11 leads and admin API for ibrahimtarek.dev."
     });
 
     options.AddSecurityDefinition("AdminApiKey", new OpenApiSecurityScheme
@@ -26,19 +26,9 @@ builder.Services.AddSwaggerGen(options =>
         Description = "Admin API key configured in Admin:ApiKey (environment variable Admin__ApiKey)."
     });
 
-    options.AddSecurityRequirement(new OpenApiSecurityRequirement
+    options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
     {
-        {
-            new OpenApiSecurityScheme
-            {
-                Reference = new OpenApiReference
-                {
-                    Type = ReferenceType.SecurityScheme,
-                    Id = "AdminApiKey"
-                }
-            },
-            Array.Empty<string>()
-        }
+        [new OpenApiSecuritySchemeReference("AdminApiKey", document)] = []
     });
 });
 
