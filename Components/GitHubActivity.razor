@@ -1,5 +1,6 @@
 @inject HttpClient Http
 @inject LanguageService Lang
+@implements IDisposable
 
 <div class="github-activity-row">
     <div class="github-row-info">
@@ -9,7 +10,7 @@
             </svg>
         </span>
         <div class="github-row-text">
-            <strong>github.com/ibrahimelmasry</strong>
+            <strong dir="ltr">github.com/ibrahimelmasry</strong>
             <span class="github-row-meta">
                 @if (publicRepos.HasValue)
                 {
@@ -24,7 +25,7 @@
     </div>
     <a class="github-view-btn" href="https://github.com/ibrahimelmasry" target="_blank" rel="noreferrer">
         <span>@(Lang.IsArabic ? "حساب GitHub" : "View GitHub")</span>
-        <span class="btn-arrow" aria-hidden="true">↗</span>
+        <span aria-hidden="true">↗</span>
     </a>
 </div>
 
@@ -33,6 +34,7 @@
 
     protected override async Task OnInitializedAsync()
     {
+        Lang.OnLanguageChanged += HandleLangChanged;
         try
         {
             var user = await Http.GetFromJsonAsync<GitHubUser>("https://api.github.com/users/ibrahimelmasry");
@@ -45,6 +47,13 @@
         {
             // Graceful fallback without displaying unverified numbers
         }
+    }
+
+    private void HandleLangChanged() => StateHasChanged();
+
+    public void Dispose()
+    {
+        Lang.OnLanguageChanged -= HandleLangChanged;
     }
 
     private sealed class GitHubUser

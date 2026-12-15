@@ -5,62 +5,79 @@
 @inject LanguageService Lang
 @implements IDisposable
 
-<PageTitle>@profile.Name — @profile.Title</PageTitle>
+<PageTitle>@(Lang.IsArabic ? "إبراهيم طارق — مطور باك إند | ASP.NET Core و C#" : $"{profile.Name} — {profile.Title}")</PageTitle>
 
 <section class="hero section-wrap" id="top">
     <div class="hero-copy">
-        <div class="eyebrow">
-            <span class="status-dot"></span>
-            @(Lang.IsArabic ? "متاح لفرص عمل ومشاريع ASP.NET" : "OPEN TO BACKEND ROLES & FREELANCE")
-            <span class="eyebrow-line"></span>
-            @(Lang.IsArabic ? "الإسكندرية، مصر" : "ALEXANDRIA, EGYPT")
+        <div class="hero-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>@(Lang.IsArabic ? "متاح لفرص عمل ومشاريع ASP.NET · الإسكندرية، مصر" : "Open to backend roles & freelance · Alexandria, Egypt")</span>
         </div>
-        <h1>
+
+        <h1 class="hero-title">
             @(Lang.IsArabic ? "إبراهيم طارق" : "Ibrahim Tarek")
-            <span class="hero-role-sub">@(Lang.IsArabic ? "مطور باك إند — ASP.NET Core و C# و SQL Server" : "Junior Backend Developer · ASP.NET Core, C# & SQL Server")</span>
+            <span class="hero-role">
+                @(Lang.IsArabic ? "مطور باك إند — ASP.NET Core و C# و SQL Server" : "Junior Backend Developer · ASP.NET Core, C# & SQL Server")
+            </span>
         </h1>
+
         <p class="hero-lead">
             @if (Lang.IsArabic)
             {
-                <span>أبني تطبيقات ويب وواجهات برمجية موثوقة باستخدام <span class="hero-lead-highlight">ASP.NET Core</span> و<span class="hero-lead-highlight">C#</span> و<span class="hero-lead-highlight">Entity Framework Core</span> و<span class="hero-lead-highlight">SQL Server</span>، مع تركيز على البنية النظيفة والتسليم الفعلي للمشاريع.</span>
+                <span>أبني تطبيقات ويب وواجهات برمجية موثوقة باستخدام <strong>ASP.NET Core</strong> و<strong>C#</strong> و<strong>Entity Framework Core</strong> و<strong>SQL Server</strong>، مع تركيز على البنية النظيفة والتسليم الفعلي للمشاريع.</span>
             }
             else
             {
-                <span>I build reliable web applications and RESTful APIs with <span class="hero-lead-highlight">ASP.NET Core</span>, <span class="hero-lead-highlight">C#</span>, <span class="hero-lead-highlight">EF Core</span>, and <span class="hero-lead-highlight">SQL Server</span>—grounded in Clean Architecture and real delivered projects.</span>
+                <span>I build reliable web applications and RESTful APIs with <strong>ASP.NET Core</strong>, <strong>C#</strong>, <strong>EF Core</strong>, and <strong>SQL Server</strong>—grounded in Clean Architecture and real delivered projects.</span>
             }
         </p>
 
         <div class="hero-actions">
-            <a class="button button-primary" href="#work">@(Lang.IsArabic ? "شوف المشاريع" : "View projects") <span aria-hidden="true">↘</span></a>
+            <a class="button button-primary" href="#work">
+                @(Lang.IsArabic ? "استعرض المشاريع" : "View projects") <span aria-hidden="true">↘</span>
+            </a>
             @if (!string.IsNullOrWhiteSpace(profile.ResumeUrl))
             {
-                <a class="button button-quiet" href="@profile.ResumeUrl" target="_blank" rel="noreferrer">@(Lang.IsArabic ? "حمّل السيرة الذاتية" : "Download CV") <span aria-hidden="true">↗</span></a>
+                <a class="button button-quiet" href="@profile.ResumeUrl" target="_blank" rel="noreferrer">
+                    @(Lang.IsArabic ? "تحميل السيرة الذاتية" : "Download CV") <span aria-hidden="true">↗</span>
+                </a>
             }
-            <a class="button button-quiet" href="book-a-call">@(Lang.IsArabic ? "احجز مكالمة" : "Book a call") <span aria-hidden="true">↗</span></a>
+            <a class="button button-quiet" href="book-a-call">
+                @(Lang.IsArabic ? "احجز مكالمة" : "Book a call") <span aria-hidden="true">↗</span>
+            </a>
         </div>
 
         <div class="social-row">
-            <a href="@profile.GithubUrl" target="_blank" rel="noreferrer">GitHub ↗</a>
-            <a href="@profile.LinkedInUrl" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-            <a href="mailto:@profile.Email">Email ↗</a>
+            @if (!string.IsNullOrWhiteSpace(profile.GithubUrl))
+            {
+                <a href="@profile.GithubUrl" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+            }
+            @if (!string.IsNullOrWhiteSpace(profile.LinkedInUrl))
+            {
+                <a href="@profile.LinkedInUrl" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            }
+            @if (!string.IsNullOrWhiteSpace(profile.Email))
+            {
+                <a href="mailto:@profile.Email">@(Lang.IsArabic ? "البريد الإلكتروني" : "Email") <span aria-hidden="true">↗</span></a>
+            }
             @if (!string.IsNullOrWhiteSpace(profile.WhatsAppUrl))
             {
-                <a href="@profile.WhatsAppUrl" target="_blank" rel="noreferrer">WhatsApp ↗</a>
+                <a href="@profile.WhatsAppUrl" target="_blank" rel="noreferrer">@(Lang.IsArabic ? "واتساب" : "WhatsApp") <span aria-hidden="true">↗</span></a>
             }
         </div>
 
         <div class="proof-strip">
             <div class="proof-item">
                 <span class="proof-metric">ASP.NET</span>
-                <span class="proof-label">@(Lang.IsArabic ? "Core و C#" : "Core & C# Focus")</span>
+                <span class="proof-label">@(Lang.IsArabic ? "Core و C#" : "Core & C# focus")</span>
             </div>
             <div class="proof-item">
                 <span class="proof-metric">@projects.Count.ToString("00")</span>
-                <span class="proof-label">@(Lang.IsArabic ? "مشاريع موثّقة" : "Documented Projects")</span>
+                <span class="proof-label">@(Lang.IsArabic ? "مشاريع موثّقة" : "Documented projects")</span>
             </div>
             <div class="proof-item">
                 <span class="proof-metric">DEPI</span>
-                <span class="proof-label">@(Lang.IsArabic ? "خريج تراك ASP.NET" : "ASP.NET Track Graduate")</span>
+                <span class="proof-label">@(Lang.IsArabic ? "خريج تراك ASP.NET" : "ASP.NET track graduate")</span>
             </div>
             <div class="proof-item">
                 <span class="proof-metric">B.Tech</span>
@@ -72,50 +89,60 @@
 
 <section class="section-wrap work-section" id="work">
     <div class="section-heading">
-        <div>
-            <span class="section-kicker">@(Lang.IsArabic ? "أعمال مختارة" : "SELECTED WORK")</span>
-            <h2>@(Lang.IsArabic ? "مشاريع" : "Proof in") <em>@(Lang.IsArabic ? "حقيقية." : "practice.")</em></h2>
+        <div class="section-heading-copy">
+            <span class="section-eyebrow">@(Lang.IsArabic ? "أعمال مختارة" : "Selected work")</span>
+            <h2>@(Lang.IsArabic ? "مشاريع حقيقية" : "Proof in practice")</h2>
         </div>
-        <p>@(Lang.IsArabic ? "مجموعة من المشاريع الفعلية — شغل فريلانس حي، مشاريع تخرج، وأنظمة سطح مكتب." : "Delivered client platforms, graduation systems, and offline-first .NET applications.")</p>
+        <p>@(Lang.IsArabic ? "مجموعة من المشاريع الفعلية — منصات عملاء حية، مشاريع تخرج، وأنظمة سطح مكتب." : "Delivered client platforms, graduation systems, and offline-first .NET applications.")</p>
     </div>
 
     <div class="project-grid">
         @foreach (var project in projects)
         {
             <article class="project-card">
-                <div class="project-art">
-                    @if (!string.IsNullOrWhiteSpace(project.ImageUrl))
-                    {
-                        <img class="project-cover" src="@ImageSource(project.ImageUrl)" alt="@(string.IsNullOrWhiteSpace(project.ImageAlt) ? $"Preview of {project.Title}" : project.ImageAlt)" loading="lazy" />
-                    }
-                </div>
-                <div class="project-info">
-                    <div>
-                        <span class="project-label">@(project.Period.Length > 0 ? project.Period : "PROJECT")</span>
-                        <h3>@project.Title</h3>
-                    </div>
-                    <a class="round-link" href="projects/@project.Slug" aria-label="View @project.Title">↗</a>
-                </div>
-                <p class="project-description">@project.Description</p>
-                @if (project.TechStack.Length > 0)
+                @if (!string.IsNullOrWhiteSpace(project.ImageUrl))
                 {
-                    <div class="tag-row">
-                        @foreach (var tech in project.TechStack)
-                        {
-                            <span class="tech-tag">@tech</span>
-                        }
+                    <div class="project-art">
+                        <img class="project-cover"
+                             src="@ImageSource(project.ImageUrl)"
+                             alt="@(string.IsNullOrWhiteSpace(project.ImageAlt) ? $"Preview of {project.Title}" : project.ImageAlt)"
+                             loading="lazy" />
                     </div>
                 }
-                <div class="project-links">
-                    <a href="projects/@project.Slug">@(Lang.IsArabic ? "التفاصيل" : "Details") <span aria-hidden="true">↗</span></a>
-                    @if (!string.IsNullOrWhiteSpace(project.GithubUrl))
+                <div class="project-body">
+                    <div class="project-info">
+                        <div>
+                            <span class="project-label">@(project.Period.Length > 0 ? project.Period : (Lang.IsArabic ? "مشروع" : "Project"))</span>
+                            <h3>@project.Title</h3>
+                        </div>
+                        <a class="round-link" href="projects/@project.Slug" aria-label="@(Lang.IsArabic ? $"عرض تفاصيل {project.Title}" : $"View {project.Title} details")">
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    </div>
+
+                    <p class="project-description">@project.Description</p>
+
+                    @if (project.TechStack.Length > 0)
                     {
-                        <a href="@project.GithubUrl" target="_blank" rel="noreferrer">@(Lang.IsArabic ? "الكود" : "Source") <span aria-hidden="true">↗</span></a>
+                        <div class="tag-row">
+                            @foreach (var tech in project.TechStack)
+                            {
+                                <span class="tech-tag">@tech</span>
+                            }
+                        </div>
                     }
-                    @if (!string.IsNullOrWhiteSpace(project.DemoUrl))
-                    {
-                        <a href="@project.DemoUrl" target="_blank" rel="noreferrer">@(Lang.IsArabic ? "الموقع الحي" : "Live site") <span aria-hidden="true">↗</span></a>
-                    }
+
+                    <div class="project-links">
+                        <a href="projects/@project.Slug">@(Lang.IsArabic ? "التفاصيل" : "Details") <span aria-hidden="true">↗</span></a>
+                        @if (!string.IsNullOrWhiteSpace(project.GithubUrl))
+                        {
+                            <a href="@project.GithubUrl" target="_blank" rel="noreferrer">@(Lang.IsArabic ? "الكود" : "Source") <span aria-hidden="true">↗</span></a>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(project.DemoUrl))
+                        {
+                            <a href="@project.DemoUrl" target="_blank" rel="noreferrer">@(Lang.IsArabic ? "الموقع الحي" : "Live site") <span aria-hidden="true">↗</span></a>
+                        }
+                    </div>
                 </div>
             </article>
         }
@@ -128,12 +155,13 @@
 
 <section class="section-wrap about-section" id="about">
     <div class="section-heading">
-        <div>
-            <span class="section-kicker">@(Lang.IsArabic ? "عني" : "ABOUT")</span>
-            <h2>@(Lang.IsArabic ? "مهندس برمجيات." : "Backend engineer.") <em>@(Lang.IsArabic ? "تركيز عملي." : "Practical builder.")</em></h2>
+        <div class="section-heading-copy">
+            <span class="section-eyebrow">@(Lang.IsArabic ? "عني" : "About")</span>
+            <h2>@(Lang.IsArabic ? "مهندس باك إند بتركيز عملي" : "Backend engineer, practical builder")</h2>
         </div>
-        <span class="section-side-note">@(Lang.IsArabic ? "الإسكندرية، مصر · متاح للعمل الحضوري والريموت" : "Alexandria, Egypt · Open to remote & on-site opportunities")</span>
+        <span class="section-side-note">@(Lang.IsArabic ? "الإسكندرية، مصر · متاح للعمل الحضوري والريموت" : "Alexandria, Egypt · Open to remote & on-site roles")</span>
     </div>
+
     <div class="about-grid">
         <div class="about-narrative">
             <p class="about-lead">
@@ -150,21 +178,22 @@
                 <a class="button button-primary" href="#contact">@(Lang.IsArabic ? "تواصل معي" : "Get in touch") <span aria-hidden="true">↗</span></a>
                 @if (!string.IsNullOrWhiteSpace(profile.ResumeUrl))
                 {
-                    <a class="button button-quiet" href="@profile.ResumeUrl" target="_blank" rel="noreferrer">@(Lang.IsArabic ? "السيرة الذاتية" : "Download CV") <span aria-hidden="true">↗</span></a>
+                    <a class="button button-quiet" href="@profile.ResumeUrl" target="_blank" rel="noreferrer">@(Lang.IsArabic ? "تحميل السيرة الذاتية" : "Download CV") <span aria-hidden="true">↗</span></a>
                 }
             </div>
         </div>
+
         <div class="about-pillars">
             <div class="pillar-card">
-                <h4>@(Lang.IsArabic ? "تطبيقات وواجهات ASP.NET Core" : "ASP.NET Core & RESTful APIs")</h4>
+                <h3>@(Lang.IsArabic ? "تطبيقات وواجهات ASP.NET Core" : "ASP.NET Core & RESTful APIs")</h3>
                 <p>@(Lang.IsArabic ? "بناء تطبيقات MVC وWeb API مع المصادقة بـ ASP.NET Identity وJWT وبنية نظيفة — كما في Tech Xpress ومنصة التعليم." : "Layered MVC and Web API backends with ASP.NET Identity, JWT, and Clean Architecture—proven in Tech Xpress and the AI E-Learning Platform.")</p>
             </div>
             <div class="pillar-card">
-                <h4>@(Lang.IsArabic ? "قواعد البيانات وEF Core" : "SQL Server & EF Core")</h4>
+                <h3>@(Lang.IsArabic ? "قواعد البيانات وEF Core" : "SQL Server & EF Core")</h3>
                 <p>@(Lang.IsArabic ? "تصميم مخططات علائقية منظمة، استعلامات T-SQL، وتخزين محلي بـ SQLite لأنظمة سطح المكتب مثل DevERP." : "Normalized SQL Server schemas, T-SQL queries, and offline-first SQLite persistence with EF Core as built in DevERP.")</p>
             </div>
             <div class="pillar-card">
-                <h4>@(Lang.IsArabic ? "حلول CMS ومواقع العملاء" : "Custom CMS & Client Websites")</h4>
+                <h3>@(Lang.IsArabic ? "حلول CMS ومواقع العملاء" : "Custom CMS & Client Websites")</h3>
                 <p>@(Lang.IsArabic ? "تسليم منصات محتوى متعددة اللغات ومواقع شركات سريعة ومتجاوبة مثل روافد والوكيل للمحاماة." : "End-to-end delivery of multilingual custom CMS platforms and fast corporate sites, including Rawafid Collective and El Wakeel Law Firm.")</p>
             </div>
         </div>
@@ -173,24 +202,22 @@
 
 <section class="section-wrap experience-section" id="experience">
     <div class="section-heading">
-        <div>
-            <span class="section-kicker">@(Lang.IsArabic ? "الخبرة والتعليم" : "EXPERIENCE & EDUCATION")</span>
-            <h2>@(Lang.IsArabic ? "مسار" : "Experience &") <em>@(Lang.IsArabic ? "عملي." : "Education.")</em></h2>
+        <div class="section-heading-copy">
+            <span class="section-eyebrow">@(Lang.IsArabic ? "الخبرة والتعليم" : "Experience & Education")</span>
+            <h2>@(Lang.IsArabic ? "المسار المهني والأكاديمي" : "Experience & Education")</h2>
         </div>
     </div>
+
     <div class="timeline">
         @foreach (var item in experience)
         {
             <article class="timeline-item">
                 <div class="timeline-date">@item.Period</div>
-                <div class="timeline-marker"><i></i></div>
                 <div class="timeline-content">
-                    <div class="timeline-title">
-                        <div>
-                            <span class="timeline-type">@item.Type</span>
-                            <h3>@item.Role</h3>
-                            <p>@item.Company <span>·</span> @item.Location</p>
-                        </div>
+                    <div>
+                        <span class="timeline-type">@item.Type</span>
+                        <h3>@item.Role</h3>
+                        <p class="timeline-org">@item.Company · @item.Location</p>
                     </div>
                     <ul>
                         @foreach (var point in item.Highlights)
@@ -198,12 +225,15 @@
                             <li>@point</li>
                         }
                     </ul>
-                    <div class="tag-row">
-                        @foreach (var tech in item.Technologies)
-                        {
-                            <span class="tech-tag">@tech</span>
-                        }
-                    </div>
+                    @if (item.Technologies.Length > 0)
+                    {
+                        <div class="tag-row">
+                            @foreach (var tech in item.Technologies)
+                            {
+                                <span class="tech-tag">@tech</span>
+                            }
+                        </div>
+                    }
                 </div>
             </article>
         }
@@ -211,20 +241,21 @@
 </section>
 
 <section class="stack-band" id="skills">
-    <div class="section-wrap stack-inner">
-        <div class="stack-intro">
-            <div>
-                <span class="section-kicker">@(Lang.IsArabic ? "المهارات" : "SKILLS")</span>
-                <h2>@(Lang.IsArabic ? "أدوات عملية." : "Core stack.")<br /><em>@(Lang.IsArabic ? "أساس متين." : "Practical tools.")</em></h2>
+    <div class="section-wrap">
+        <div class="section-heading">
+            <div class="section-heading-copy">
+                <span class="section-eyebrow">@(Lang.IsArabic ? "المهارات" : "Skills")</span>
+                <h2>@(Lang.IsArabic ? "الأدوات والتقنيات الأساسية" : "Core stack & practical tools")</h2>
             </div>
-            <p>@(Lang.IsArabic ? "التقنيات التي أستخدمها فعليًا في مشاريعي وأستطيع مناقشتها بثقة." : "Technologies I actively use in projects and can defend in technical interviews.")</p>
+            <p>@(Lang.IsArabic ? "التقنيات التي أستخدمها فعليًا في مشاريعي وأستطيع مناقشتها بثقة في المقابلات التقنية." : "Technologies I actively use in projects and can defend in technical interviews.")</p>
         </div>
+
         <div class="skill-categories">
             @foreach (var group in skills.GroupBy(s => s.Category))
             {
                 <div class="skill-group">
                     <div class="skill-group-heading">
-                        <h3>@group.Key</h3>
+                        <h3>@TranslateCategory(group.Key)</h3>
                         <span class="skill-count">@group.Count().ToString("00")</span>
                     </div>
                     <div class="skill-list">
@@ -245,40 +276,30 @@
 {
     <section class="section-wrap testimonials-section" id="testimonials">
         <div class="section-heading">
-            <div>
-                <span class="section-kicker">@(Lang.IsArabic ? "التوصيات" : "TESTIMONIALS")</span>
-                <h2>@(Lang.IsArabic ? "آراء المشرفين" : "What mentors &") <em>@(Lang.IsArabic ? "والعملاء." : "clients say.")</em></h2>
+            <div class="section-heading-copy">
+                <span class="section-eyebrow">@(Lang.IsArabic ? "التوصيات" : "Testimonials")</span>
+                <h2>@(Lang.IsArabic ? "آراء المشرفين والعملاء" : "What mentors & clients say")</h2>
             </div>
             <p>@(Lang.IsArabic ? "توصيات مباشرة من مشرفين أكاديميين ومدربين وعملاء مشاريع حقيقية." : "Direct feedback from project supervisors, instructors, and freelance clients.")</p>
         </div>
+
         <div class="testimonials-grid">
             @foreach (var testimonial in testimonials)
             {
                 <article class="testimonial-card">
                     <div class="testimonial-card-header">
-                        <div class="testimonial-badge">
-                            <span class="badge-dot"></span>
-                            <span>@testimonial.Relationship</span>
-                        </div>
+                        <span class="testimonial-badge">@testimonial.Relationship · @testimonial.Project</span>
                         <span class="testimonial-date">@testimonial.Date</span>
                     </div>
 
-                    <div class="testimonial-project-pill">
-                        <span class="pill-text">@testimonial.Project</span>
-                    </div>
-
-                    <div class="testimonial-quote-wrap">
-                        <blockquote class="testimonial-quote">@testimonial.Quote</blockquote>
-                    </div>
+                    <blockquote class="testimonial-quote">@testimonial.Quote</blockquote>
 
                     <div class="testimonial-footer">
                         <div class="testimonial-avatar" aria-hidden="true">
                             @GetInitials(testimonial.Author)
                         </div>
                         <div class="testimonial-meta">
-                            <div class="testimonial-author-row">
-                                <strong class="testimonial-name">@testimonial.Author</strong>
-                            </div>
+                            <strong class="testimonial-name">@testimonial.Author</strong>
                             <span class="testimonial-role">@testimonial.Role</span>
                             <span class="testimonial-company">@testimonial.Company</span>
                         </div>
@@ -292,76 +313,96 @@
 <section class="section-wrap newsletter-section" id="newsletter">
     <div class="newsletter-card">
         <div class="newsletter-copy">
-            <span class="section-kicker">@(Lang.IsArabic ? "النشرة البريدية" : "NEWSLETTER")</span>
-            <h2>@(Lang.IsArabic ? "مقالات وتحديثات" : "Notes on .NET &") <em>@(Lang.IsArabic ? "هندسية." : "backend work.")</em></h2>
-            <p>@(Lang.IsArabic ? "اشتراك بسيط ليصلك الجديد عند نشر مقال تقني جديد — بدون رسائل مزعجة. (قريبًا)" : "Occasional notes when a new technical article is published—no spam. (Signup integration coming soon.)")</p>
+            <span class="section-eyebrow">@(Lang.IsArabic ? "النشرة البريدية" : "Newsletter")</span>
+            <h2>@(Lang.IsArabic ? "مقالات وملاحظات هندسية في .NET" : "Notes on .NET & backend work")</h2>
+            <p>@(Lang.IsArabic ? "اشتراك بسيط ليصلك إشعار عند نشر مقال تقني جديد — بدون رسائل مزعجة. (قريبًا)" : "Occasional notes when a new technical article is published—no spam. (Signup integration coming soon.)")</p>
         </div>
     </div>
 </section>
 
 <section class="section-wrap contact-section" id="contact">
-    <div class="contact-heading">
-        <span class="section-kicker">@(Lang.IsArabic ? "تواصل معي" : "CONTACT")</span>
-        <span class="contact-availability"><i></i> @(Lang.IsArabic ? "متاح لفرص العمل والفريلانس" : "OPEN TO WORK")</span>
+    <div class="section-heading">
+        <div class="section-heading-copy">
+            <span class="section-eyebrow">@(Lang.IsArabic ? "تواصل معي" : "Contact")</span>
+            <h2>@(Lang.IsArabic ? "عندك فرصة أو مشروع؟ تواصل معي" : "Have a role or project? Let's talk")</h2>
+        </div>
+        <span class="section-side-note">@(Lang.IsArabic ? "متاح لوظائف الباك إند ومشاريع الفريلانس" : "Open to backend roles & selective freelance")</span>
     </div>
 
     <div class="contact-layout">
         <div class="contact-copy">
-            <h2>@(Lang.IsArabic ? "عندك فرصة أو مشروع؟" : "Have a role or project?") <em>@(Lang.IsArabic ? "خلينا نتكلم." : "Let's talk.")</em></h2>
             <p>@(Lang.IsArabic ? "متاح لوظائف Junior Backend Developer (.NET / ASP.NET Core) في مصر أو ريموت، ومشاريع فريلانس مختارة." : "Open to full-time Junior Backend Developer (.NET / ASP.NET Core) roles in Egypt or remote, plus selective freelance projects.")</p>
 
             <div class="contact-booking-callout">
-                <span>@(Lang.IsArabic ? "تفضل مكالمة سريعة؟" : "PREFER A QUICK CALL?")</span>
-                <a class="button button-primary" href="book-a-call">@(Lang.IsArabic ? "احجز مكالمة" : "Book a call") <span aria-hidden="true">↗</span></a>
+                <span>@(Lang.IsArabic ? "تفضل مكالمة سريعة؟" : "Prefer a quick call?")</span>
+                <a class="button button-primary" href="book-a-call">
+                    @(Lang.IsArabic ? "احجز مكالمة" : "Book a call") <span aria-hidden="true">↗</span>
+                </a>
             </div>
 
             <div class="contact-methods">
-                <a class="contact-method" href="mailto:@profile.Email">
-                    <span><small>@(Lang.IsArabic ? "البريد الإلكتروني" : "EMAIL")</small><strong>@profile.Email</strong></span>
-                    <span class="contact-method-arrow" aria-hidden="true">↗</span>
-                </a>
+                @if (!string.IsNullOrWhiteSpace(profile.Email))
+                {
+                    <a class="contact-method" href="mailto:@profile.Email">
+                        <span class="contact-method-info">
+                            <small>@(Lang.IsArabic ? "البريد الإلكتروني" : "Email")</small>
+                            <strong>@profile.Email</strong>
+                        </span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                }
                 @if (!string.IsNullOrWhiteSpace(profile.WhatsAppUrl))
                 {
                     <a class="contact-method" href="@profile.WhatsAppUrl" target="_blank" rel="noreferrer">
-                        <span><small>WHATSAPP</small><strong>@(Lang.IsArabic ? "راسلني مباشرة" : "Message directly")</strong></span>
-                        <span class="contact-method-arrow" aria-hidden="true">↗</span>
+                        <span class="contact-method-info">
+                            <small>@(Lang.IsArabic ? "واتساب" : "WhatsApp")</small>
+                            <strong>@(Lang.IsArabic ? "راسلني مباشرة" : "Message directly")</strong>
+                        </span>
+                        <span aria-hidden="true">↗</span>
                     </a>
                 }
                 @if (!string.IsNullOrWhiteSpace(profile.Phone))
                 {
                     <a class="contact-method" href="tel:@profile.Phone">
-                        <span><small>@(Lang.IsArabic ? "الهاتف" : "PHONE")</small><strong>@profile.Phone</strong></span>
-                        <span class="contact-method-arrow" aria-hidden="true">↗</span>
+                        <span class="contact-method-info">
+                            <small>@(Lang.IsArabic ? "الهاتف" : "Phone")</small>
+                            <strong dir="ltr">@profile.Phone</strong>
+                        </span>
+                        <span aria-hidden="true">↗</span>
                     </a>
                 }
             </div>
         </div>
 
         <div class="contact-card">
-            <div class="contact-card-top"><span><i></i> @(Lang.IsArabic ? "رسالة سريعة" : "QUICK MESSAGE")</span></div>
+            <h3 class="contact-card-title">@(Lang.IsArabic ? "أرسل رسالة سريعة" : "Send a quick message")</h3>
             @if (!string.IsNullOrWhiteSpace(profile.FormspreeEndpoint))
             {
-                <form action="@profile.FormspreeEndpoint" method="POST">
-                    <label>
-                        @(Lang.IsArabic ? "الاسم" : "Your name")
-                        <input name="name" required placeholder="@(Lang.IsArabic ? "الاسم الكامل" : "Jane Smith")" />
+                <form class="contact-form" action="@profile.FormspreeEndpoint" method="POST">
+                    <label class="form-field">
+                        <span>@(Lang.IsArabic ? "الاسم" : "Your name")</span>
+                        <input name="name" autocomplete="name" required placeholder="@(Lang.IsArabic ? "الاسم الكامل" : "Jane Smith")" />
                     </label>
-                    <label>
-                        @(Lang.IsArabic ? "البريد الإلكتروني" : "Email address")
-                        <input name="email" type="email" required placeholder="name@company.com" />
+                    <label class="form-field">
+                        <span>@(Lang.IsArabic ? "البريد الإلكتروني" : "Email address")</span>
+                        <input name="email" type="email" autocomplete="email" required placeholder="name@company.com" />
                     </label>
-                    <label>
-                        @(Lang.IsArabic ? "الرسالة" : "Message")
+                    <label class="form-field">
+                        <span>@(Lang.IsArabic ? "الرسالة" : "Message")</span>
                         <textarea name="message" required rows="4" placeholder="@(Lang.IsArabic ? "اكتب تفاصيل الفرصة أو المشروع..." : "Share a few details about the role or project...")"></textarea>
                     </label>
-                    <button class="button button-primary" type="submit">@(Lang.IsArabic ? "إرسال الرسالة" : "Send message") <span aria-hidden="true">↗</span></button>
+                    <button class="button button-primary" type="submit">
+                        @(Lang.IsArabic ? "إرسال الرسالة" : "Send message") <span aria-hidden="true">↗</span>
+                    </button>
                 </form>
             }
             else
             {
-                <a class="button button-primary" href="mailto:@profile.Email">@(Lang.IsArabic ? "أرسل بريدًا إلكترونيًا" : "Send an email") <span aria-hidden="true">↗</span></a>
+                <a class="button button-primary" href="mailto:@profile.Email">
+                    @(Lang.IsArabic ? "أرسل بريدًا إلكترونيًا" : "Send an email") <span aria-hidden="true">↗</span>
+                </a>
             }
-            <div class="contact-card-footer"><span>@(Lang.IsArabic ? "الرد عادة خلال ١–٢ يوم" : "USUALLY REPLIES WITHIN 1–2 DAYS")</span></div>
+            <p class="contact-card-footer">@(Lang.IsArabic ? "الرد عادة خلال ١–٢ يوم عمل." : "Usually replies within 1–2 business days.")</p>
         </div>
     </div>
 </section>
@@ -400,11 +441,23 @@
         await JS.InvokeVoidAsync("portfolioScrollToHash");
     }
 
+    private string TranslateCategory(string category)
+    {
+        if (!Lang.IsArabic) return category;
+        return category switch
+        {
+            "Backend" => "الباك إند",
+            "Database" => "قواعد البيانات",
+            "Tools" => "الأدوات والأساسيات",
+            _ => category
+        };
+    }
+
     private string ImageSource(string imageUrl)
     {
         if (Uri.TryCreate(imageUrl, UriKind.Absolute, out _)) return imageUrl;
         var resolved = new Uri(new Uri(Nav.BaseUri), imageUrl.TrimStart('/')).ToString();
-        return resolved + (resolved.Contains('?') ? "&" : "?") + "v=20261215-1";
+        return resolved + (resolved.Contains('?') ? "&" : "?") + "v=20261215-2";
     }
 
     private static string GetInitials(string name)

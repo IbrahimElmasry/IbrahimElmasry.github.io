@@ -1,11 +1,12 @@
 @inject ContentService Content
 @inject LanguageService Lang
+@implements IDisposable
 
 <section class="section-wrap certificates-section" id="certifications">
     <div class="section-heading">
-        <div>
-            <span class="section-kicker">@(Lang.IsArabic ? "الشهادات" : "CERTIFICATIONS")</span>
-            <h2>@(Lang.IsArabic ? "شهادات" : "Verified") <em>@(Lang.IsArabic ? "التخصص." : "credentials.")</em></h2>
+        <div class="section-heading-copy">
+            <span class="section-eyebrow">@(Lang.IsArabic ? "الشهادات" : "Certifications")</span>
+            <h2>@(Lang.IsArabic ? "شهادات التخصص" : "Verified credentials")</h2>
         </div>
         <p>@(Lang.IsArabic ? "تدريب وشهادات متخصصة في ASP.NET Core و.NET وتطوير الويب." : "Focused training and credentials in ASP.NET Core, .NET, and backend engineering.")</p>
     </div>
@@ -15,11 +16,9 @@
         {
             <article class="cert-card @(cert.Featured ? "is-featured" : "")" @key="cert.Id">
                 <div class="cert-card-top">
-                    <div class="cert-issuer-badge cert-issuer-@cert.IssuerCode">
-                        <span class="cert-issuer-name">@cert.Issuer</span>
-                    </div>
+                    <span class="cert-issuer-name">@cert.Issuer</span>
                     <div class="cert-status-pill">
-                        <span class="cert-status-dot"></span>
+                        <span class="cert-status-dot" aria-hidden="true"></span>
                         <span>@(Lang.IsArabic ? "موثّق" : "Verified")</span>
                     </div>
                 </div>
@@ -30,7 +29,7 @@
                     <span class="cert-date">@cert.IssueDate</span>
                     @if (!string.IsNullOrWhiteSpace(cert.CredentialId))
                     {
-                        <span class="cert-cred-id">ID: <code>@cert.CredentialId</code></span>
+                        <span class="cert-cred-id">@(Lang.IsArabic ? "رقم الشهادة:" : "ID:") <code>@cert.CredentialId</code></span>
                     }
                 </div>
 
@@ -54,9 +53,9 @@
                             <a href="@cert.PdfUrl"
                                target="_blank"
                                rel="noreferrer"
-                               class="cert-action-btn cert-action-primary">
+                               class="cert-action-btn">
                                 <span>@(Lang.IsArabic ? "عرض PDF" : "View PDF")</span>
-                                <span class="action-arrow" aria-hidden="true">↗</span>
+                                <span aria-hidden="true">↗</span>
                             </a>
                         }
                         @if (!string.IsNullOrWhiteSpace(cert.VerificationUrl))
@@ -64,9 +63,9 @@
                             <a href="@cert.VerificationUrl"
                                target="_blank"
                                rel="noreferrer"
-                               class="cert-action-btn cert-action-secondary">
+                               class="cert-action-btn">
                                 <span>@(Lang.IsArabic ? "التحقق" : "Verify")</span>
-                                <span class="action-arrow" aria-hidden="true">↗</span>
+                                <span aria-hidden="true">↗</span>
                             </a>
                         }
                     </div>
@@ -81,6 +80,14 @@
 
     protected override async Task OnInitializedAsync()
     {
+        Lang.OnLanguageChanged += HandleLangChanged;
         certificates = await Content.GetCertificatesAsync();
+    }
+
+    private void HandleLangChanged() => StateHasChanged();
+
+    public void Dispose()
+    {
+        Lang.OnLanguageChanged -= HandleLangChanged;
     }
 }
