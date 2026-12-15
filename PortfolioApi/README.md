@@ -115,9 +115,7 @@ dotnet publish PortfolioApi/PortfolioApi.csproj -c Release -o publish-api
 > Keep `publish-api/` and `schema.sql` local (do not commit `publish-api/`).
 
 ### Step 5: Apply the Database Schema
-You have two clean options:
-- **Option A (Recommended — SQL Script):** Open MonsterASP's **SQL Manager** (or connect with SSMS/Azure Data Studio using your DB credentials) and execute `PortfolioApi/schema.sql`.
-- **Option B (Auto-Migrate on First Boot):** Set `Database__AutoMigrate=true` in Step 7 below, start the site once so EF Core applies `InitialCreate`, then change `Database__AutoMigrate` back to `false`.
+The API is configured to run EF Core migrations at startup (`Database__AutoMigrate=true`). On deployment, it applies pending migrations, including the newsletter draft and send-history tables. Keep the production database connection string in MonsterASP environment settings only; never put it in this repository.
 
 ### Step 6: Upload `publish-api/` to MonsterASP
 1. In MonsterASP Control Panel, open **Websites → [Your Site] → Web Deploy / FTP**.
@@ -131,8 +129,16 @@ Configure these environment variables in MonsterASP's **Environment Variables** 
 | `ASPNETCORE_ENVIRONMENT` | `Production` |
 | `ConnectionStrings__DefaultConnection` | `<your MonsterASP SQL Server connection string from Step 2>` |
 | `Admin__ApiKey` | `<your 32+ char secret from Step 3>` |
+| `Resend__ApiKey` | `<Resend API key, stored only in MonsterASP environment settings>` |
 | `Cors__AllowedOrigins__0` | `https://ibrahimtarek.dev` |
-| `Database__AutoMigrate` | `false` *(or `true` once if using Option B in Step 5)* |
+| `Cors__AllowedOrigins__1` | `https://www.ibrahimtarek.dev` |
+| `Cors__AllowedOrigins__2` | `http://localhost:5247` |
+| `Cors__AllowedOrigins__3` | `http://127.0.0.1:5247` |
+| `Cors__AllowedOrigins__4` | `https://localhost:7078` |
+| `Cors__AllowedOrigins__5` | `https://localhost:7247` |
+| `Database__AutoMigrate` | `true` |
+
+All notification, test, and newsletter messages use `contact@ibrahimtarek.dev` as both From and Reply-To. The Resend key must be supplied only through the `Resend__ApiKey` environment variable and must never be committed or logged. New contact, waitlist, DevCare, and newsletter leads trigger an owner notification. The admin Newsletter Campaigns tab supports saved drafts, a fixed site-styled preview, active subscriber management, a test message to the owner, and a separately confirmed broadcast to active subscribers. Newsletter sends are individualized; each includes a visible unsubscribe link and one-click unsubscribe headers. Sent history records recipient, success, and failure counts. Check SPF/DKIM verification in Resend's Domains dashboard; the application does not change DNS.
 
 Restart the site's Application Pool in MonsterASP after saving.
 
