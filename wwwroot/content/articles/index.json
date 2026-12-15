@@ -1,0 +1,35 @@
+[
+  {
+    "slug": "deverp-wal",
+    "file": "deverp-wal.md",
+    "title": "Building DevERP: Designing an Offline-First Desktop ERP with SQLite WAL Mode",
+    "date": "2026-08-01",
+    "category": "ARCHITECTURE & DATABASE",
+    "description": "Why we chose SQLite over cloud databases for software consultant cash flow tracking, and how PRAGMA journal_mode = WAL eliminates lock contention.",
+    "cover": "",
+    "readingTime": "6 min read",
+    "draft": false
+  },
+  {
+    "slug": "efcore-tuning",
+    "file": "efcore-tuning.md",
+    "title": "EF Core Query Optimization: Taming N+1 Queries and Split Queries in Production",
+    "date": "2026-07-01",
+    "category": "PERFORMANCE TUNING",
+    "description": "How Cartesian explosions occur with multi-level includes, and how AsSplitQuery() combined with lean projection DTOs drops latency by 70%.",
+    "cover": "",
+    "readingTime": "8 min read",
+    "draft": false
+  },
+  {
+    "slug": "clean-architecture",
+    "file": "clean-architecture.md",
+    "title": "Clean Architecture in .NET 8: Practical Separation vs Over-Engineering",
+    "date": "2026-05-01",
+    "category": "SYSTEM DESIGN",
+    "description": "How to apply Uncle Bob's Clean Architecture and CQRS without drowning in boilerplate interfaces and redundant mapping layers.",
+    "cover": "",
+    "readingTime": "7 min read",
+    "draft": false
+  }
+]

@@ -4,6 +4,18 @@
     <loc>https://ibrahimtarek.dev/</loc>
   </url>
   <url>
+    <loc>https://ibrahimtarek.dev/articles</loc>
+  </url>
+  <url>
+    <loc>https://ibrahimtarek.dev/articles/deverp-wal</loc>
+  </url>
+  <url>
+    <loc>https://ibrahimtarek.dev/articles/efcore-tuning</loc>
+  </url>
+  <url>
+    <loc>https://ibrahimtarek.dev/articles/clean-architecture</loc>
+  </url>
+  <url>
     <loc>https://ibrahimtarek.dev/book-a-call</loc>
   </url>
 </urlset>

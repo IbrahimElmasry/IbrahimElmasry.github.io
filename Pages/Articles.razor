@@ -1,0 +1,145 @@
+@page "/articles"
+@inject ArticleService ArticleStore
+@inject LanguageService Lang
+@implements IDisposable
+
+<PageTitle>@(Lang.IsArabic ? "المقالات — إبراهيم طارق" : "Articles — Ibrahim Tarek")</PageTitle>
+
+<HeadContent>
+    <meta name="description" content="Technical articles and engineering notes on ASP.NET Core, Entity Framework Core, SQLite, and Clean Architecture by Ibrahim Tarek." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Articles — Ibrahim Tarek" />
+    <meta property="og:description" content="Technical articles and engineering notes on ASP.NET Core, Entity Framework Core, SQLite, and Clean Architecture by Ibrahim Tarek." />
+    <meta property="og:url" content="https://ibrahimtarek.dev/articles" />
+    <meta property="og:image" content="https://ibrahimtarek.dev/images/social/social-share-og.png" />
+    <meta name="twitter:title" content="Articles — Ibrahim Tarek" />
+    <meta name="twitter:description" content="Technical articles and engineering notes on ASP.NET Core, Entity Framework Core, SQLite, and Clean Architecture by Ibrahim Tarek." />
+    <link rel="canonical" href="https://ibrahimtarek.dev/articles" />
+</HeadContent>
+
+<section class="articles-page">
+    <header class="articles-hero">
+        <span class="articles-eyebrow">@(Lang.IsArabic ? "المقالات والملاحظات التقنية" : "Articles & Engineering Notes")</span>
+        <h1>@(Lang.IsArabic ? "الكتابة التقنية" : "Writing")</h1>
+        <p class="articles-hero-lead">
+            @(Lang.IsArabic
+                ? "ملاحظات عملية من بناء تطبيقات .NET، تحسين استعلامات قواعد البيانات، وتطبيق المعمارية النظيفة في مشاريع حقيقية."
+                : "Practical notes from building .NET applications, optimizing database queries, and applying Clean Architecture in real projects.")
+        </p>
+    </header>
+
+    @if (categories.Count > 1)
+    {
+        <div class="articles-filter-bar" role="group" aria-label="@(Lang.IsArabic ? "تصفية حسب التصنيف" : "Filter by category")">
+            <button type="button"
+                    class="articles-filter-btn @(string.IsNullOrEmpty(selectedCategory) ? "is-active" : "")"
+                    aria-pressed="@string.IsNullOrEmpty(selectedCategory)"
+                    @onclick="() => SelectCategory(string.Empty)">
+                @(Lang.IsArabic ? "الكل" : "All") (@allArticles.Count)
+            </button>
+            @foreach (var category in categories)
+            {
+                var isSelected = selectedCategory.Equals(category, StringComparison.OrdinalIgnoreCase);
+                <button type="button"
+                        class="articles-filter-btn @(isSelected ? "is-active" : "")"
+                        aria-pressed="@isSelected"
+                        @onclick="() => SelectCategory(category)">
+                    @category
+                </button>
+            }
+        </div>
+    }
+
+    @if (isLoading)
+    {
+        <div class="articles-empty-state" role="status">
+            <p>@(Lang.IsArabic ? "جاري تحميل المقالات..." : "Loading articles...")</p>
+        </div>
+    }
+    else if (FilteredArticles.Count == 0)
+    {
+        <div class="articles-empty-state">
+            <p>@(Lang.IsArabic ? "لا توجد مقالات منشورة في هذا التصنيف حاليًا." : "No published articles in this category yet.")</p>
+        </div>
+    }
+    else
+    {
+        <div class="articles-index-grid">
+            @foreach (var article in FilteredArticles)
+            {
+                <a class="article-card-link" href="articles/@article.Slug">
+                    <div class="article-card-cover">
+                        @if (!string.IsNullOrWhiteSpace(article.Cover))
+                        {
+                            <img src="@article.Cover" alt="@article.Title" loading="lazy" />
+                        }
+                        else
+                        {
+                            <div class="article-cover-fallback" aria-hidden="true">
+                                <span class="article-cover-kicker">@article.Category</span>
+                                <div class="article-cover-mark">
+                                    <span class="article-cover-monogram">IT.</span>
+                                    <span>@ArticleService.FormatReadingTime(article.ReadingTime, Lang.IsArabic)</span>
+                                </div>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="article-card-body">
+                        <div class="article-card-meta">
+                            <span class="article-card-category">@article.Category</span>
+                            <span>@ArticleService.FormatReadingTime(article.ReadingTime, Lang.IsArabic)</span>
+                        </div>
+
+                        <h2 class="article-card-title">@article.Title</h2>
+                        <p class="article-card-desc">@article.Description</p>
+
+                        <div class="article-card-footer">
+                            <time datetime="@article.Date">@ArticleService.FormatDisplayDate(article.Date, Lang.IsArabic)</time>
+                            <span class="article-card-readmore">
+                                <span>@(Lang.IsArabic ? "اقرأ المقال" : "Read article")</span>
+                                <span aria-hidden="true">@(Lang.IsArabic ? "←" : "→")</span>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            }
+        </div>
+    }
+</section>
+
+@code {
+    private List<ArticleItem> allArticles = [];
+    private List<string> categories = [];
+    private string selectedCategory = "";
+    private bool isLoading = true;
+
+    private List<ArticleItem> FilteredArticles =>
+        string.IsNullOrEmpty(selectedCategory)
+            ? allArticles
+            : allArticles.Where(a => a.Category.Equals(selectedCategory, StringComparison.OrdinalIgnoreCase)).ToList();
+
+    protected override async Task OnInitializedAsync()
+    {
+        Lang.OnLanguageChanged += HandleLanguageChanged;
+        allArticles = await ArticleStore.GetPublishedArticlesAsync();
+        categories = allArticles
+            .Select(a => a.Category)
+            .Where(c => !string.IsNullOrWhiteSpace(c))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+        isLoading = false;
+    }
+
+    private void SelectCategory(string category)
+    {
+        selectedCategory = category;
+    }
+
+    private void HandleLanguageChanged() => StateHasChanged();
+
+    public void Dispose()
+    {
+        Lang.OnLanguageChanged -= HandleLanguageChanged;
+    }
+}
