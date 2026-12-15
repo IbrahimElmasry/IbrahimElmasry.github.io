@@ -143,6 +143,13 @@ content:
       - name: whatsAppUrl
         label: WhatsApp URL
         type: string
+      - name: whatsAppNumber
+        label: WhatsApp Number (digits only, e.g. 201019804919)
+        type: string
+      - name: apiBaseUrl
+        label: PortfolioApi Base URL (empty until deployed)
+        type: string
+        required: false
       - name: email
         label: Email
         type: string
@@ -164,26 +171,6 @@ content:
       - name: bookingFormat
         label: Booking Format
         type: string
-      - name: newsletterProvider
-        label: Newsletter Provider
-        type: select
-        required: false
-        options:
-          values:
-            - value: ""
-              label: "Inactive (Coming soon)"
-            - value: "reach"
-              label: "Hostinger Reach"
-            - value: "endpoint"
-              label: "HTML Form Endpoint (Buttondown / MailerLite / Formspree)"
-      - name: newsletterReachFormId
-        label: Hostinger Reach Form ID
-        type: string
-        required: false
-      - name: newsletterFormEndpoint
-        label: Newsletter Form Action URL
-        type: string
-        required: false
 
   - name: projects
     label: Projects

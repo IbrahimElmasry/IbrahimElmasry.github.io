@@ -1,63 +1,69 @@
+@using System.Net.Http.Json
 @inject ContentService Content
 @inject LanguageService Lang
-@inject IJSRuntime JS
+@inject HttpClient Http
 @implements IDisposable
 
-<div class="newsletter-card @ThemeClass">
-    <div class="newsletter-header">
-        <div class="newsletter-copy">
-            <div class="newsletter-eyebrow-row">
-                <span class="section-eyebrow">@(Lang.IsArabic ? "النشرة البريدية" : "Newsletter")</span>
-                @if (!IsActivated)
-                {
-                    <span class="newsletter-status-badge">
-                        @(Lang.IsArabic ? "قريبًا" : "Coming soon")
-                    </span>
-                }
-            </div>
-            <h2 class="newsletter-heading">
-                @(Lang.IsArabic ? "مقالات وملاحظات هندسية في .NET" : "Notes on .NET & backend engineering")
-            </h2>
-            <p class="newsletter-desc">
-                @(Lang.IsArabic
-                    ? "إشعار بسيط عبر البريد الإلكتروني عند نشر مقال تقني جديد فقط — بدون رسائل مزعجة، ويمكنك إلغاء الاشتراك في أي وقت."
-                    : "An occasional email when a new technical article is published—no spam, unsubscribe anytime.")
-            </p>
+<div class="newsletter-card">
+    <div class="newsletter-copy">
+        <div class="newsletter-eyebrow-row">
+            <span class="section-eyebrow">@(Lang.IsArabic ? "النشرة البريدية" : "Newsletter")</span>
+            @if (!IsApiLive)
+            {
+                <span class="newsletter-status-badge">
+                    @(Lang.IsArabic ? "قريبًا" : "Coming soon")
+                </span>
+            }
         </div>
+        <h2 class="newsletter-heading">
+            @(Lang.IsArabic ? "مقالات وملاحظات هندسية في .NET" : "Notes on .NET & backend engineering")
+        </h2>
+        <p class="newsletter-desc">
+            @(Lang.IsArabic
+                ? "إشعار بسيط بالبريد عند نشر مقال تقني جديد فقط — بدون رسائل مزعجة، ويمكنك إلغاء الاشتراك في أي وقت."
+                : "An occasional email when a new technical article is published—no spam, unsubscribe anytime.")
+        </p>
     </div>
 
-    @if (IsReachActive)
+    @if (IsApiLive)
     {
-        <div class="newsletter-reach-host"
-             id="@reachContainerId"
-             data-reach-form-id="@profile.NewsletterReachFormId">
-        </div>
-    }
-    else if (IsEndpointActive)
-    {
-        <form class="newsletter-form" action="@profile.NewsletterFormEndpoint" method="POST">
+        <form class="newsletter-form" @onsubmit="HandleSubscribeAsync">
             <div class="newsletter-input-row">
                 <label class="newsletter-sr-only" for="@inputId">
                     @(Lang.IsArabic ? "البريد الإلكتروني" : "Email address")
                 </label>
                 <input id="@inputId"
                        class="newsletter-input"
-                       name="email"
+                       @bind="subscriberEmail"
                        type="email"
                        inputmode="email"
                        autocomplete="email"
                        required
                        dir="ltr"
                        placeholder="@(Lang.IsArabic ? "name@example.com" : "you@example.com")" />
-                <button class="button button-primary newsletter-submit" type="submit">
-                    @(Lang.IsArabic ? "اشترك" : "Subscribe")
+                <button class="button button-primary newsletter-submit" type="submit" disabled="@isSubmitting">
+                    @if (isSubmitting)
+                    {
+                        <span>@(Lang.IsArabic ? "جارٍ الاشتراك..." : "Subscribing...")</span>
+                    }
+                    else
+                    {
+                        <span>@(Lang.IsArabic ? "اشترك" : "Subscribe")</span>
+                    }
                 </button>
             </div>
-            <p class="newsletter-note">
-                @(Lang.IsArabic
-                    ? "بإدخال بريدك الإلكتروني فإنك توافق على استلام إشعارات المقالات الجديدة فقط."
-                    : "By subscribing, you agree to receive occasional notifications when new articles are published.")
-            </p>
+            @if (!string.IsNullOrEmpty(feedbackMessage))
+            {
+                <p class="newsletter-note" role="status" aria-live="polite">@feedbackMessage</p>
+            }
+            else
+            {
+                <p class="newsletter-note">
+                    @(Lang.IsArabic
+                        ? "بإدخال بريدك الإلكتروني فإنك توافق على استلام إشعارات المقالات الجديدة فقط."
+                        : "By subscribing, you agree to receive occasional notifications when new articles are published.")
+                </p>
+            }
         </form>
     }
     else
@@ -84,12 +90,12 @@
             <p id="@noteId" class="newsletter-note" role="note">
                 @if (Lang.IsArabic)
                 {
-                    <span>النشرة البريدية جاهزة وتنتظر التفعيل قريبًا. في الوقت الحالي يمكنك التواصل مباشرة عبر </span>
+                    <span>النشرة البريدية جاهزة وتنتظر تفعيل الـ API قريبًا. يمكنك التواصل معي مباشرة عبر </span>
                     <a class="newsletter-inline-link" href="mailto:@ContactEmail">@ContactEmail</a><span>.</span>
                 }
                 else
                 {
-                    <span>Newsletter signup is not yet activated. In the meantime, you can reach me directly at </span>
+                    <span>Newsletter signup is prepared and awaiting backend API activation. In the meantime, reach me at </span>
                     <a class="newsletter-inline-link" href="mailto:@ContactEmail">@ContactEmail</a><span>.</span>
                 }
             </p>
@@ -99,7 +105,8 @@
 
 @code {
     /// <summary>
-    /// Visual theme override: "auto" (inherits page theme), "dark" (Linear), or "light" (Apple editorial).
+    /// Optional compatibility parameter kept for callers passing Theme="light" or "auto".
+    /// All v2 surfaces share the unified light consultancy token system.
     /// </summary>
     [Parameter] public string Theme { get; set; } = "auto";
 
@@ -107,24 +114,11 @@
     private readonly string instanceSuffix = Guid.NewGuid().ToString("N")[..8];
     private string inputId => $"newsletter-email-{instanceSuffix}";
     private string noteId => $"newsletter-note-{instanceSuffix}";
-    private string reachContainerId => $"reach-form-{instanceSuffix}";
-    private bool reachInitialized;
+    private string subscriberEmail = "";
+    private string feedbackMessage = "";
+    private bool isSubmitting;
 
-    private string ThemeClass => Theme.ToLowerInvariant() switch
-    {
-        "light" => "theme-articles newsletter-card-light",
-        "dark" => "newsletter-card-dark",
-        _ => ""
-    };
-
-    private bool IsReachActive =>
-        profile.NewsletterProvider.Equals("reach", StringComparison.OrdinalIgnoreCase) &&
-        !string.IsNullOrWhiteSpace(profile.NewsletterReachFormId);
-
-    private bool IsEndpointActive =>
-        !IsReachActive && !string.IsNullOrWhiteSpace(profile.NewsletterFormEndpoint);
-
-    private bool IsActivated => IsReachActive || IsEndpointActive;
+    private bool IsApiLive => !string.IsNullOrWhiteSpace(profile.ApiBaseUrl);
 
     private string ContactEmail =>
         string.IsNullOrWhiteSpace(profile.Email) ? "ibrahimtarek1965@outlook.com" : profile.Email;
@@ -135,19 +129,42 @@
         profile = await Content.GetProfileAsync();
     }
 
-    protected override async Task OnAfterRenderAsync(bool firstRender)
+    private async Task HandleSubscribeAsync()
     {
-        if (IsReachActive && !reachInitialized)
+        if (string.IsNullOrWhiteSpace(subscriberEmail) || !IsApiLive)
+            return;
+
+        isSubmitting = true;
+        feedbackMessage = "";
+
+        try
         {
-            reachInitialized = true;
-            try
+            var endpoint = $"{profile.ApiBaseUrl.TrimEnd('/')}/api/leads/newsletter";
+            var response = await Http.PostAsJsonAsync(endpoint, new { email = subscriberEmail.Trim() });
+
+            if (response.IsSuccessStatusCode)
             {
-                await JS.InvokeVoidAsync("portfolioInitReachEmbed", reachContainerId, profile.NewsletterReachFormId);
+                feedbackMessage = Lang.IsArabic
+                    ? "تم الاشتراك بنجاح. شكرًا لانضمامك!"
+                    : "Subscribed successfully. Thanks for joining!";
+                subscriberEmail = "";
             }
-            catch
+            else
             {
-                // Hostinger Reach embed script not yet loaded or unavailable
+                feedbackMessage = Lang.IsArabic
+                    ? "تعذر إتمام الاشتراك حاليًا. يرجى التحقق من البريد والمحاولة لاحقًا."
+                    : "Could not complete signup right now. Please check your email and try again.";
             }
+        }
+        catch
+        {
+            feedbackMessage = Lang.IsArabic
+                ? "تعذر الاتصال بخادم النشرة البريدية حاليًا."
+                : "Could not reach the newsletter server right now.";
+        }
+        finally
+        {
+            isSubmitting = false;
         }
     }
 

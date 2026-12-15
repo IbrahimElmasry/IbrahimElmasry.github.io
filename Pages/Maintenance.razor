@@ -1,0 +1,375 @@
+@page "/maintenance"
+@using System.Net.Http.Json
+@inject ContentService Content
+@inject LanguageService Lang
+@inject HttpClient Http
+@inject Microsoft.JSInterop.IJSRuntime JS
+@implements IDisposable
+
+<PageTitle>@(Lang.IsArabic ? "خطة الرعاية والصيانة — إبراهيم طارق" : "Care & Maintenance Plan — Ibrahim Tarek")</PageTitle>
+
+<HeadContent>
+    <meta name="description" content="Ongoing technical care, runtime and dependency updates, security patching, database backups, and priority support for .NET and web applications by Ibrahim Tarek." />
+</HeadContent>
+
+<section class="band band-mint subpage-hero">
+    <div class="section-wrap">
+        <div class="subpage-hero-inner">
+            <span class="eyebrow eyebrow-bar">
+                @(Lang.IsArabic ? "خطة الرعاية التقنية · الاسم قيد التحديد" : "TECHNICAL CARE · CARE PLAN [NAME TBD]")
+            </span>
+            <h1 class="subpage-title">
+                @(Lang.IsArabic
+                    ? "حافظ على نظامك وموقعك آمنًا وسريعًا ومحدّثًا — بدون عناء المتابعة اليومية."
+                    : "Keep your backend and website fast, secure, and dependable—without babysitting updates.")
+            </h1>
+            <p class="subpage-lead">
+                @(Lang.IsArabic
+                    ? "دعم تقني مستمر، تحديثات الحزم والأمان، نسخ احتياطية منتظمة لقواعد البيانات، وفحص دوري للأداء ووقت التشغيل. بدون عقود طويلة — يمكنك الإلغاء في أي وقت."
+                    : "Ongoing technical care, dependency and security updates, verified database backups, uptime monitoring, and direct priority support. No long-term contracts—cancel anytime.")
+            </p>
+            <div class="subpage-hero-actions">
+                <a class="button button-primary" href="#pricing">
+                    @(Lang.IsArabic ? "عرض الباقات" : "View plans") <span aria-hidden="true">↘</span>
+                </a>
+                <a class="button button-outline" href="book-a-call">
+                    @(Lang.IsArabic ? "احجز استشارة مجانية" : "Free Consultation") <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+            <p class="subpage-price-note">
+                @(Lang.IsArabic
+                    ? "يبدأ من [السعر قيد التحديد] / ربع سنوي · بدون بوابة دفع إلكتروني — يتم التأكيد مباشرة عبر واتساب."
+                    : "Starting from [Price TBD] / quarter · No online checkout required—confirmed directly via WhatsApp.")
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="band band-white">
+    <div class="section-wrap">
+        <div class="section-header-split">
+            <div>
+                <span class="eyebrow">@(Lang.IsArabic ? "ماذا تشمل الخطة" : "WHAT'S INCLUDED")</span>
+                <h2>@(Lang.IsArabic ? "٦ ركائز لحماية واستقرار موقعك" : "Six essentials to keep your system running smoothly")</h2>
+            </div>
+            <p>
+                @(Lang.IsArabic
+                    ? "ليست مجرد صيانة طارئة عند حدوث عطل، بل رعاية وقائية منتظمة تمنع توقف الخدمة وتحمي بيانات عملائك."
+                    : "Not just emergency fixes when something breaks—proactive routine care that prevents downtime and protects your data.")
+            </p>
+        </div>
+
+        <div class="care-grid">
+            <article class="care-card">
+                <span class="care-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                </span>
+                <h3>@(Lang.IsArabic ? "تحديثات البيئة والاعتماديات" : "Runtime & dependency updates")</h3>
+                <p>@(Lang.IsArabic ? "تحديثات منتظمة وآمنة لحزم .NET وNuGet أو PHP/CMS مع اختبار التوافق قبل النشر." : "Scheduled updates for .NET/NuGet packages, runtime patches, or CMS dependencies—verified before going live.")</p>
+            </article>
+
+            <article class="care-card">
+                <span class="care-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </span>
+                <h3>@(Lang.IsArabic ? "تحديثات ومراقبة الأمان" : "Security patching & monitoring")</h3>
+                <p>@(Lang.IsArabic ? "متابعة الثغرات الأمنية، صلاحيات الوصول، شهادات SSL، وسد نقاط الضعف بشكل استباقي." : "Proactive patching of known advisories, SSL/HTTPS hygiene, access checks, and basic security hardening.")</p>
+            </article>
+
+            <article class="care-card">
+                <span class="care-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                </span>
+                <h3>@(Lang.IsArabic ? "نسخ احتياطية واختبار الاستعادة" : "Database backups & restore checks")</h3>
+                <p>@(Lang.IsArabic ? "جدولة نسخ احتياطية منتظمة لقواعد البيانات والملفات مع التأكد الفعلي من صلاحيتها للاستعادة." : "Routine off-site database and file backups paired with periodic restore verification so recovery is never guesswork.")</p>
+            </article>
+
+            <article class="care-card">
+                <span class="care-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                </span>
+                <h3>@(Lang.IsArabic ? "فحوصات الأداء والاستعلامات" : "Performance checks")</h3>
+                <p>@(Lang.IsArabic ? "مراجعة سرعة الاستجابة، استعلامات قواعد البيانات، وتنظيف الاختناقات قبل أن يشعر بها المستخدم." : "Periodic checks on response times, slow queries, and asset weight to keep pages and APIs responsive.")</p>
+            </article>
+
+            <article class="care-card">
+                <span class="care-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </span>
+                <h3>@(Lang.IsArabic ? "مراقبة وقت التشغيل" : "Uptime monitoring")</h3>
+                <p>@(Lang.IsArabic ? "تنبيهات فورية عند أي توقف غير متوقع للتدخل السريع وإعادة تشغيل الخدمة." : "Automated availability alerts so unexpected downtime is detected quickly and investigated immediately.")</p>
+            </article>
+
+            <article class="care-card">
+                <span class="care-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </span>
+                <h3>@(Lang.IsArabic ? "دعم بأولوية مباشرة" : "Priority support")</h3>
+                <p>@(Lang.IsArabic ? "تواصل مباشر معي عبر واتساب أو البريد الإلكتروني لإصلاح المشكلات الطارئة والتعديلات الصغيرة." : "Direct access to me via WhatsApp or email for bug fixes, minor updates, and technical guidance.")</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="band band-mint band-border-y" id="pricing">
+    <div class="section-wrap">
+        <div class="section-header-stack pricing-header-center">
+            <span class="eyebrow">@(Lang.IsArabic ? "الباقات والأسعار" : "SIMPLE PRICING")</span>
+            <h2>@(Lang.IsArabic ? "خطة واحدة واضحة — اختر دورة الفوترة" : "One straightforward plan—choose your billing cycle")</h2>
+            <p>
+                @(Lang.IsArabic
+                    ? "نفس مستوى الرعاية الكامل في الباقتين. بدون عقود ملزمة، ويمكنك الإلغاء في أي وقت قبل دورة التجديد."
+                    : "The exact same full care scope on both cycles. No long-term contracts—cancel anytime before renewal.")
+            </p>
+        </div>
+
+        <div class="pricing-site-input-wrap">
+            <label class="form-field">
+                <span>@(Lang.IsArabic ? "رابط موقعك (اختياري — يُضاف تلقائيًا لرسالة واتساب)" : "Your website URL (optional — prefilled in your WhatsApp message)")</span>
+                <input type="text"
+                       @bind="websiteUrl"
+                       dir="ltr"
+                       placeholder="https://your-website.com" />
+            </label>
+        </div>
+
+        <div class="pricing-grid">
+            <article class="pricing-card">
+                <div class="pricing-card-head">
+                    <span class="eyebrow">@(Lang.IsArabic ? "ربع سنوي" : "QUARTERLY")</span>
+                    <h3>@(Lang.IsArabic ? "Care Plan [الاسم قيد التحديد]" : "Care Plan [Name TBD]")</h3>
+                    <p class="pricing-card-sub">
+                        @(Lang.IsArabic ? "مرونة الدفع كل ٣ أشهر." : "Flexible billing every 3 months.")
+                    </p>
+                </div>
+
+                <div class="pricing-amount-block">
+                    <div class="pricing-monthly">
+                        <strong>[Price TBD]</strong>
+                        <span>@(Lang.IsArabic ? "/ شهريًا" : "/ month")</span>
+                    </div>
+                    <p class="pricing-due">
+                        @(Lang.IsArabic ? "المستحق اليوم: [السعر قيد التحديد] (كل ٣ أشهر)" : "Due today: [Price TBD] (billed quarterly)")
+                    </p>
+                </div>
+
+                <ul class="check-list">
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "تحديثات البيئة والاعتماديات والأمان" : "Runtime, dependency & security updates")</span></li>
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "نسخ احتياطية منتظمة وفحص الاستعادة" : "Scheduled backups & restore checks")</span></li>
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "مراقبة وقت التشغيل وفحص الأداء" : "Uptime monitoring & performance checks")</span></li>
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "دعم تقني مباشر بأولوية" : "Direct priority support via WhatsApp & email")</span></li>
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "بدون عقود — إلغاء في أي وقت" : "No contracts — cancel anytime")</span></li>
+                </ul>
+
+                <div class="pricing-card-cta">
+                    <button type="button"
+                            class="button button-outline pricing-btn-full"
+                            disabled="@isProcessing"
+                            @onclick='() => StartPlanWhatsAppAsync("Quarterly")'>
+                        @(Lang.IsArabic ? "اشترك ربع سنوي عبر واتساب" : "Subscribe Quarterly via WhatsApp") <span aria-hidden="true">↗</span>
+                    </button>
+                </div>
+            </article>
+
+            <article class="pricing-card is-featured">
+                <span class="pricing-badge">@(Lang.IsArabic ? "أفضل قيمة" : "Best Value")</span>
+                <div class="pricing-card-head">
+                    <span class="eyebrow">@(Lang.IsArabic ? "سنوي" : "ANNUAL")</span>
+                    <h3>@(Lang.IsArabic ? "Care Plan [الاسم قيد التحديد]" : "Care Plan [Name TBD]")</h3>
+                    <p class="pricing-card-sub">
+                        @(Lang.IsArabic ? "أفضل قيمة مع فوترة سنوية مبسطة." : "Best value with simplified annual billing.")
+                    </p>
+                </div>
+
+                <div class="pricing-amount-block">
+                    <div class="pricing-monthly">
+                        <strong>[Price TBD]</strong>
+                        <span>@(Lang.IsArabic ? "/ شهريًا" : "/ month")</span>
+                    </div>
+                    <p class="pricing-due">
+                        @(Lang.IsArabic ? "المستحق اليوم: [السعر قيد التحديد] (يُدفع سنويًا)" : "Due today: [Price TBD] (billed annually)")
+                    </p>
+                </div>
+
+                <ul class="check-list">
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "كل مزايا الباقة الربع سنوية بالكامل" : "Everything in the Quarterly plan")</span></li>
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "سعر شهري أقل عند الاشتراك السنوي" : "Lower effective monthly rate [TBD]")</span></li>
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "مراجعة سنوية شاملة للبنية والأداء" : "Annual architecture & performance review")</span></li>
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "دعم تقني مباشر بأولوية" : "Direct priority support via WhatsApp & email")</span></li>
+                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "بدون عقود — إلغاء في أي وقت" : "No contracts — cancel anytime")</span></li>
+                </ul>
+
+                <div class="pricing-card-cta">
+                    <button type="button"
+                            class="button button-primary pricing-btn-full"
+                            disabled="@isProcessing"
+                            @onclick='() => StartPlanWhatsAppAsync("Annual")'>
+                        @(Lang.IsArabic ? "اشترك سنوي عبر واتساب" : "Subscribe Annual via WhatsApp") <span aria-hidden="true">↗</span>
+                    </button>
+                </div>
+            </article>
+        </div>
+
+        <p class="pricing-footnote">
+            @(Lang.IsArabic
+                ? "ملاحظة: لا توجد بوابة دفع تلقائية حاليًا. النقر على الزر يفتح محادثة واتساب برسالة جاهزة لتأكيد تفاصيل موقعك والاتفاق المباشر."
+                : "Note: There is no automated payment gateway. Clicking a button opens WhatsApp with a prefilled message so we can confirm your site details and get started personally.")
+        </p>
+    </div>
+</section>
+
+<section class="band band-dark">
+    <div class="section-wrap">
+        <div class="final-cta-inner">
+            <span class="eyebrow">@(Lang.IsArabic ? "غير متأكد إن كانت الخطة تناسب نظامك؟" : "NOT SURE IF THIS FITS YOUR STACK?")</span>
+            <h2>@(Lang.IsArabic ? "دعنا نراجع موقعك أو نظامك في مكالمة سريعة" : "Let's review your site or backend in a quick call")</h2>
+            <p>
+                @(Lang.IsArabic
+                    ? "سواء كان مشروعك مبنيًا بـ ASP.NET Core أو PHP/MySQL أو موقع شركة ثابت، يمكننا مناقشة احتياجات الصيانة الحقيقية بدون أي التزام."
+                    : "Whether you run an ASP.NET Core API, a PHP/MySQL platform, or a corporate website, we can review what ongoing care actually makes sense.")
+            </p>
+            <div class="final-cta-actions">
+                <a class="button button-primary" href="book-a-call">
+                    @(Lang.IsArabic ? "احجز استشارة مجانية" : "Book a Free Consultation") <span aria-hidden="true">↗</span>
+                </a>
+                <a class="button button-outline" href="@BuildWhatsAppUrl("Quarterly")" target="_blank" rel="noreferrer">
+                    @(Lang.IsArabic ? "تواصل عبر واتساب" : "Message on WhatsApp") <span aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="band band-white">
+    <div class="section-wrap">
+        <div class="section-header-stack">
+            <span class="eyebrow">@(Lang.IsArabic ? "الأسئلة الشائعة" : "FAQ")</span>
+            <h2>@(Lang.IsArabic ? "أسئلة شائعة حول خطة الرعاية" : "Common questions about ongoing care")</h2>
+        </div>
+
+        <div class="faq-list">
+            <details class="faq-item" open>
+                <summary>
+                    <span>@(Lang.IsArabic ? "هل يجب أن تكون أنت من بنى الموقع للاشتراك؟" : "Do you need to have built the site originally?")</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-answer">
+                    @(Lang.IsArabic
+                        ? "لا، يمكنني استلام رعاية مشاريع ASP.NET Core أو تطبيقات الويب المبنية مسبقًا بعد فحص سريع للشيفرة وبيئة الاستضافة للتأكد من قدرتي على دعمها بشكل موثوق."
+                        : "No. I can take over care for existing ASP.NET Core backends, PHP/MySQL platforms, or static sites after a quick initial audit of the codebase and hosting setup.")
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>@(Lang.IsArabic ? "كيف يتم الاشتراك والدفع؟" : "How do signup and billing work?")</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-answer">
+                    @(Lang.IsArabic
+                        ? "اضغط على زر الباقة المناسبة لفتح محادثة واتساب مباشرة برسالة جاهزة. نراجع تفاصيل موقعك ونؤكد نطاق العمل وطريقة الدفع المناسبة شخصيًا بدون بوابات دفع معقدة."
+                        : "Click either plan button to start a prefilled WhatsApp conversation. We confirm your site details, agree on scope, and arrange billing directly—no automated checkout required.")
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>@(Lang.IsArabic ? "هل تشمل الخطة بناء ميزات كبيرة جديدة؟" : "Does the care plan include building major new features?")</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-answer">
+                    @(Lang.IsArabic
+                        ? "الخطة تغطي التحديثات، الأمان، النسخ الاحتياطي، إصلاح الأعطال، والتعديلات الصغيرة. الميزات الجديدة الكبيرة يتم تسعيرها بشكل منفصل وواضح مسبقًا."
+                        : "The plan covers updates, security, backups, bug fixes, and minor adjustments. Larger new features or major redesigns are scoped and quoted separately upfront.")
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>@(Lang.IsArabic ? "هل هناك عقد التزام طويل؟" : "Is there a long-term contract?")</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-answer">
+                    @(Lang.IsArabic
+                        ? "لا توجد عقود مقيدة. يمكنك إيقاف التجديد في أي وقت قبل بداية الدورة القادمة، وتظل جميع ملفاتك وقواعد بياناتك ملكًا كاملًا لك."
+                        : "No lock-in contracts. You can cancel anytime before the next billing cycle, and you always retain full ownership of your repository, hosting, and backups.")
+                </div>
+            </details>
+
+            <details class="faq-item">
+                <summary>
+                    <span>@(Lang.IsArabic ? "متى يتم تأكيد السعر النهائي للخطة؟" : "When will the final pricing be published?")</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                </summary>
+                <div class="faq-answer">
+                    @(Lang.IsArabic
+                        ? "الأسعار المعروضة قيد التحديد حاليًا وتُحدد بناءً على حجم المشروع وبيئة الاستضافة. راسلني برابط موقعك للحصول على عرض واضح ومباشر."
+                        : "Public rates are currently marked TBD and confirmed based on your application size and hosting environment. Message me with your site URL for a clear, direct quote.")
+                </div>
+            </details>
+        </div>
+    </div>
+</section>
+
+@code {
+    private Profile profile = new();
+    private string websiteUrl = "";
+    private bool isProcessing;
+
+    private string WhatsAppNumber =>
+        string.IsNullOrWhiteSpace(profile.WhatsAppNumber) ? "201019804919" : profile.WhatsAppNumber;
+
+    protected override async Task OnInitializedAsync()
+    {
+        Lang.OnLanguageChanged += HandleLanguageChanged;
+        profile = await Content.GetProfileAsync();
+    }
+
+    private string BuildWhatsAppUrl(string plan)
+    {
+        var site = string.IsNullOrWhiteSpace(websiteUrl) ? "[site]" : websiteUrl.Trim();
+        var text = plan.Equals("Annual", StringComparison.OrdinalIgnoreCase)
+            ? $"Hi Ibrahim, I want to subscribe to the annual maintenance plan for my website: {site}"
+            : $"Hi Ibrahim, I want to subscribe to the quarterly maintenance plan for my website: {site}";
+        return $"https://wa.me/{WhatsAppNumber}?text={Uri.EscapeDataString(text)}";
+    }
+
+    private async Task StartPlanWhatsAppAsync(string plan)
+    {
+        if (isProcessing) return;
+        isProcessing = true;
+
+        try
+        {
+            if (!string.IsNullOrWhiteSpace(profile.ApiBaseUrl))
+            {
+                try
+                {
+                    var endpoint = $"{profile.ApiBaseUrl.TrimEnd('/')}/api/leads/maintenance";
+                    await Http.PostAsJsonAsync(endpoint, new
+                    {
+                        plan,
+                        websiteUrl = string.IsNullOrWhiteSpace(websiteUrl) ? null : websiteUrl.Trim()
+                    });
+                }
+                catch
+                {
+                    // Non-blocking: always proceed to WhatsApp deep link
+                }
+            }
+
+            await JS.InvokeVoidAsync("open", BuildWhatsAppUrl(plan), "_blank", "noopener,noreferrer");
+        }
+        finally
+        {
+            isProcessing = false;
+        }
+    }
+
+    private void HandleLanguageChanged() => StateHasChanged();
+
+    public void Dispose()
+    {
+        Lang.OnLanguageChanged -= HandleLanguageChanged;
+    }
+}

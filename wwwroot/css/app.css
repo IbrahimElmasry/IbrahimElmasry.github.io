@@ -3164,6 +3164,314 @@ section[id] {
   transform: translateX(50%);
 }
 
+/* Sub-Page Hero, Care Grid, Pricing Details, Courses & Waitlist Modal */
+.subpage-hero-inner {
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.subpage-title {
+  font-size: clamp(2rem, 4.2vw, 3.125rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.subpage-lead {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 62ch;
+}
+
+.subpage-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+}
+
+.subpage-price-note {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.care-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+@media (min-width: 640px) {
+  .care-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .care-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.care-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-mint);
+  transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out), border-color var(--duration-fast) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .care-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--border-strong);
+  }
+}
+
+.care-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background-color: var(--orange-soft);
+  color: var(--orange-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.care-card h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.care-card p {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.pricing-header-center {
+  text-align: center;
+  max-width: 660px;
+  margin-inline: auto;
+  margin-bottom: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pricing-header-center p {
+  margin-inline: auto;
+  margin-top: var(--space-3);
+}
+
+.pricing-site-input-wrap {
+  max-width: 520px;
+  margin: 0 auto var(--space-8);
+}
+
+.pricing-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pricing-card-head h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.pricing-card-sub {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+.pricing-amount-block {
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--border-divider);
+  border-bottom: 1px solid var(--border-divider);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.pricing-monthly {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.pricing-monthly strong {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.pricing-monthly span {
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}
+
+.pricing-due {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--teal);
+}
+
+.pricing-card-cta {
+  margin-top: auto;
+  padding-top: var(--space-3);
+}
+
+.pricing-btn-full {
+  width: 100%;
+  white-space: normal;
+  text-align: center;
+  padding-block: 12px;
+}
+
+.pricing-footnote {
+  max-width: 680px;
+  margin: var(--space-6) auto 0;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.courses-strip-wrap {
+  padding-block: clamp(28px, 4vw, 44px);
+}
+
+.courses-info-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .courses-info-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.courses-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.courses-info-item strong {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.courses-info-item p {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+.curriculum-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+@media (min-width: 960px) {
+  .curriculum-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.curriculum-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-7);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-white);
+  height: 100%;
+  transition: transform var(--duration-base) var(--ease-out), box-shadow var(--duration-base) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .curriculum-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
+.curriculum-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.curriculum-card p {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.topic-pills {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border-divider);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.topic-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-mint);
+  border: 1px solid var(--border-subtle);
+  color: var(--teal);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.waitlist-modal-backdrop {
+  align-items: center;
+  justify-content: center;
+}
+
+.waitlist-modal-panel {
+  width: min(460px, 100%);
+}
+
+.waitlist-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-white);
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+}
+
+.newsletter-input:disabled,
+.newsletter-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
 /* ==========================================================================
    Reduced Motion
    ========================================================================== */
