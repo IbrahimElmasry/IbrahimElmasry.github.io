@@ -11,7 +11,7 @@
 <section class="hero-section" id="top">
     <div class="container">
         <div class="hero-grid">
-            <div class="hero-copy">
+            <div class="hero-copy hero-stagger">
                 <span class="eyebrow eyebrow-bar">
                     @(Lang.IsArabic ? "مطور باك إند · ASP.NET CORE" : "JUNIOR BACKEND DEVELOPER · ASP.NET CORE")
                 </span>
@@ -38,6 +38,14 @@
                         <span>@(Lang.IsArabic ? "احجز استشارة مجانية" : "Free Consultation")</span>
                         <span class="arrow-icon" aria-hidden="true">@(Lang.IsArabic ? "←" : "→")</span>
                     </a>
+                    <a class="button button-outline"
+                       href="resume.pdf"
+                       target="_blank"
+                       rel="noopener"
+                       download="Ibrahim_Tarek_Junior_Backend_Developer.pdf">
+                        <span>@(Lang.IsArabic ? "تحميل السيرة الذاتية (CV)" : "Download CV")</span>
+                        <span aria-hidden="true">↓</span>
+                    </a>
                     <a class="button button-outline" href="#services">
                         <span>@(Lang.IsArabic ? "استكشف خدماتي" : "Explore my services")</span>
                     </a>
@@ -52,7 +60,7 @@
 
             <div class="hero-portrait-col">
                 <div class="hero-portrait-frame">
-                    <img src="images/ibrahim.jpg"
+                    <img src="@PortraitSource"
                          alt="@(Lang.IsArabic ? "صورة شخصية لإبراهيم طارق، مطور باك إند ASP.NET Core" : "Portrait of Ibrahim Tarek, Junior Backend Developer")"
                          class="hero-portrait-img"
                          width="520"
@@ -74,11 +82,11 @@
         <div class="hero-stats-band reveal">
             <div class="hero-stats-grid">
                 <div class="hero-stat">
-                    <span class="hero-stat-num">2,000<span>+</span></span>
+                    <span class="hero-stat-num" data-countup="2000" data-countup-suffix="+">2,000+</span>
                     <span class="hero-stat-label">@(Lang.IsArabic ? "مستخدم على منصة عميل حية (روافد)" : "Users on live client CMS (RAWAFID)")</span>
                 </div>
                 <div class="hero-stat">
-                    <span class="hero-stat-num">@projects.Count.ToString("00")</span>
+                    <span class="hero-stat-num" data-countup="@projects.Count" data-countup-format="pad2">@projects.Count.ToString("00")</span>
                     <span class="hero-stat-label">@(Lang.IsArabic ? "مشاريع موثّقة ومسلّمة" : "Documented projects shipped")</span>
                 </div>
                 <div class="hero-stat">
@@ -150,7 +158,7 @@
             <a href="courses" class="service-card reveal">
                 <div class="service-card-media">
                     <div class="service-card-visual">
-                        <span class="service-visual-tag">@(Lang.IsArabic ? "5 مسارات · قيد التطوير" : "5 TRACKS · IN DEVELOPMENT")</span>
+                        <span class="service-visual-tag">@(Lang.IsArabic ? $"{coursesCount} مسارات · قيد التطوير" : $"{coursesCount} TRACKS · IN DEVELOPMENT")</span>
                         <div class="service-visual-lines">
                             <span class="service-visual-title">@(Lang.IsArabic ? "مشاريع .NET وهيكلة الأنظمة مع AI" : "Practical .NET, DSA & System Design")</span>
                             <span class="service-visual-sub">C# · ASP.NET Core · AI · DSA · System Design</span>
@@ -160,7 +168,7 @@
                 <div class="service-card-body">
                     <span class="service-card-eyebrow">@(Lang.IsArabic ? "تعلّم البناء" : "LEARN TO BUILD")</span>
                     <h3>@(Lang.IsArabic ? "دورات تطوير الباك إند" : "Backend Dev Courses")</h3>
-                    <p>@(Lang.IsArabic ? "5 مسارات عملية تغطي أساسيات C# و.NET، وASP.NET Core وEF Core، والتطوير بمساعدة AI، وهياكل البيانات والخوارزميات، وتصميم الأنظمة." : "Five practical tracks covering C# & .NET, ASP.NET Core & EF Core, AI-Assisted Dev, Data Structures & Algorithms, and System Design.")</p>
+                    <p>@(Lang.IsArabic ? $"{coursesCount} مسارات عملية تغطي أساسيات C# و.NET، وASP.NET Core وEF Core، والتطوير بمساعدة AI، وهياكل البيانات والخوارزميات، وتصميم الأنظمة." : $"{coursesCount} practical tracks covering C# & .NET, ASP.NET Core & EF Core, AI-Assisted Dev, Data Structures & Algorithms, and System Design.")</p>
                     <span class="service-card-meta">@(Lang.IsArabic ? "قريبًا · قائمة الانتظار مفتوحة" : "Coming soon · Waitlist open")</span>
                     <div class="service-card-footer">
                         <span>@(Lang.IsArabic ? "انضم لقائمة الانتظار" : "Join the waiting list")</span>
@@ -169,10 +177,41 @@
                 </div>
             </a>
         </div>
+
+        @if (services.Count > 0)
+        {
+            <div class="credentials-block reveal" style="margin-top: 40px; padding-top: 32px;">
+                <h3 class="sub-block-title">@(Lang.IsArabic ? "مجالات التنفيذ الأساسية" : "Core Backend Capabilities")</h3>
+                <div class="cert-grid">
+                    @foreach (var svc in services)
+                    {
+                        <article class="cert-card">
+                            <div class="cert-card-top">
+                                <span class="cert-issuer-name">@svc.Title</span>
+                                @if (!string.IsNullOrWhiteSpace(svc.ProjectSlug) && !string.IsNullOrWhiteSpace(svc.ProjectTitle))
+                                {
+                                    <a class="cert-status-pill" href="projects/@svc.ProjectSlug">@svc.ProjectTitle ↗</a>
+                                }
+                            </div>
+                            <p class="cert-description">@svc.Description</p>
+                            @if (svc.Capabilities is { Length: > 0 })
+                            {
+                                <div class="tech-badge-list">
+                                    @foreach (var cap in svc.Capabilities)
+                                    {
+                                        <span class="tech-badge">@cap</span>
+                                    }
+                                </div>
+                            }
+                        </article>
+                    }
+                </div>
+            </div>
+        }
     </div>
 </section>
 
-@* ==================== 3. SELECTED WORK ==================== *@
+@* ==================== 3. SELECTED WORK (Search + Tech Filter Chips) ==================== *@
 <section class="band band-offwhite band-border-top" id="work">
     <div class="section-wrap">
         <div class="section-header-split reveal">
@@ -187,57 +226,128 @@
             </p>
         </div>
 
-        <div class="work-grid">
-            @foreach (var project in projects)
-            {
-                <article class="work-card reveal">
-                    @if (!string.IsNullOrWhiteSpace(project.ImageUrl))
+        @if (projects.Count > 0)
+        {
+            <div class="filter-toolbar reveal" role="search" aria-label="@(Lang.IsArabic ? "بحث وتصفية المشاريع" : "Search and filter projects")">
+                <div class="filter-search-row">
+                    <label class="visually-hidden" for="projects-search-input">
+                        @(Lang.IsArabic ? "ابحث في المشاريع" : "Search projects")
+                    </label>
+                    <input id="projects-search-input"
+                           class="filter-search-input"
+                           type="search"
+                           @bind="projectSearch"
+                           @bind:event="oninput"
+                           placeholder="@(Lang.IsArabic ? "ابحث باسم المشروع أو الوصف أو التقنية..." : "Search projects by title, description, or tech stack...")" />
+                    @if (HasProjectFilters)
                     {
-                        <a class="work-card-media" href="projects/@project.Slug" aria-label="@(Lang.IsArabic ? $"تفاصيل {project.Title}" : $"{project.Title} details")">
-                            <img src="@ImageSource(project.ImageUrl)"
-                                 alt="@(string.IsNullOrWhiteSpace(project.ImageAlt) ? $"Preview of {project.Title}" : project.ImageAlt)"
-                                 loading="lazy" />
-                        </a>
+                        <button type="button" class="button button-outline button-sm" @onclick="ClearProjectFilters">
+                            @(Lang.IsArabic ? "مسح التصفية" : "Clear filters")
+                        </button>
                     }
-                    <div class="work-card-body">
-                        <span class="work-card-period">@(project.Period.Length > 0 ? project.Period : (Lang.IsArabic ? "مشروع" : "PROJECT"))</span>
-                        <h3>@project.Title</h3>
-                        <p>@project.Description</p>
+                </div>
 
-                        @if (project.TechStack.Length > 0)
-                        {
-                            <div class="tag-row">
-                                @foreach (var tech in project.TechStack)
-                                {
-                                    <span class="tech-tag">@tech</span>
-                                }
-                            </div>
-                        }
-
-                        <div class="work-card-links">
-                            <a href="projects/@project.Slug">
-                                <span>@(Lang.IsArabic ? "التفاصيل" : "Details")</span>
-                                <span class="arrow-icon" aria-hidden="true">@(Lang.IsArabic ? "←" : "→")</span>
-                            </a>
-                            @if (!string.IsNullOrWhiteSpace(project.GithubUrl))
+                <div class="filter-meta-row">
+                    @if (projectTechChips.Count > 0)
+                    {
+                        <div class="filter-chips" role="group" aria-label="@(Lang.IsArabic ? "تصفية حسب التقنية" : "Filter by technology")">
+                            <button type="button"
+                                    class="filter-chip @(string.IsNullOrEmpty(selectedTech) ? "is-active" : "")"
+                                    aria-pressed="@string.IsNullOrEmpty(selectedTech)"
+                                    @onclick="() => SelectTech(string.Empty)">
+                                @(Lang.IsArabic ? "الكل" : "All") (@projects.Count)
+                            </button>
+                            @foreach (var tech in projectTechChips)
                             {
-                                <a href="@project.GithubUrl" target="_blank" rel="noreferrer">
-                                    <span>@(Lang.IsArabic ? "الكود" : "Source")</span>
-                                    <span aria-hidden="true">↗</span>
-                                </a>
-                            }
-                            @if (!string.IsNullOrWhiteSpace(project.DemoUrl))
-                            {
-                                <a href="@project.DemoUrl" target="_blank" rel="noreferrer">
-                                    <span>@(Lang.IsArabic ? "الموقع الحي" : "Live site")</span>
-                                    <span aria-hidden="true">↗</span>
-                                </a>
+                                var active = selectedTech.Equals(tech, StringComparison.OrdinalIgnoreCase);
+                                <button type="button"
+                                        class="filter-chip @(active ? "is-active" : "")"
+                                        aria-pressed="@active"
+                                        @onclick="() => SelectTech(tech)">
+                                    @tech
+                                </button>
                             }
                         </div>
-                    </div>
-                </article>
-            }
-        </div>
+                    }
+
+                    <span class="filter-count" role="status" aria-live="polite">
+                        @(Lang.IsArabic
+                            ? $"عرض {FilteredProjects.Count} من أصل {projects.Count} مشاريع"
+                            : $"Showing {FilteredProjects.Count} of {projects.Count} projects")
+                    </span>
+                </div>
+            </div>
+        }
+
+        @if (FilteredProjects.Count == 0 && projects.Count > 0)
+        {
+            <div class="filter-empty-state" role="status">
+                <p>
+                    @(Lang.IsArabic
+                        ? "لا توجد مشاريع تطابق البحث أو التقنية المحددة حاليًا."
+                        : "No projects match your current search or technology filter.")
+                </p>
+                <button type="button" class="button button-primary button-sm" @onclick="ClearProjectFilters">
+                    @(Lang.IsArabic ? "مسح التصفية" : "Clear filters")
+                </button>
+            </div>
+        }
+        else
+        {
+            <div class="work-grid">
+                @foreach (var project in FilteredProjects)
+                {
+                    var imgSrc = ImageSource(project.ImageUrl);
+                    var liveUrl = project.EffectiveDemoUrl;
+                    <article class="work-card reveal">
+                        @if (!string.IsNullOrWhiteSpace(imgSrc))
+                        {
+                            <a class="work-card-media" href="projects/@project.Slug" aria-label="@(Lang.IsArabic ? $"تفاصيل {project.Title}" : $"{project.Title} case study")">
+                                <img src="@imgSrc"
+                                     alt="@(string.IsNullOrWhiteSpace(project.ImageAlt) ? $"Preview of {project.Title}" : project.ImageAlt)"
+                                     loading="lazy" />
+                            </a>
+                        }
+                        <div class="work-card-body">
+                            <span class="work-card-period">@(project.Period.Length > 0 ? project.Period : (Lang.IsArabic ? "مشروع" : "PROJECT"))</span>
+                            <h3><a href="projects/@project.Slug">@project.Title</a></h3>
+                            <p>@project.Description</p>
+
+                            @if (project.TechStack.Length > 0)
+                            {
+                                <div class="tech-badge-list">
+                                    @foreach (var tech in project.TechStack)
+                                    {
+                                        <span class="tech-badge">@tech</span>
+                                    }
+                                </div>
+                            }
+
+                            <div class="work-card-links">
+                                <a href="projects/@project.Slug">
+                                    <span>@(Lang.IsArabic ? "دراسة الحالة" : "Case study")</span>
+                                    <span class="arrow-icon" aria-hidden="true">@(Lang.IsArabic ? "←" : "→")</span>
+                                </a>
+                                @if (!string.IsNullOrWhiteSpace(project.GithubUrl))
+                                {
+                                    <a href="@project.GithubUrl" target="_blank" rel="noreferrer">
+                                        <span>@(Lang.IsArabic ? "الكود" : "Source")</span>
+                                        <span aria-hidden="true">↗</span>
+                                    </a>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(liveUrl))
+                                {
+                                    <a href="@liveUrl" target="_blank" rel="noreferrer">
+                                        <span>@(Lang.IsArabic ? "الموقع الحي" : "Live site")</span>
+                                        <span aria-hidden="true">↗</span>
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
 
         <GitHubActivity />
     </div>
@@ -253,7 +363,7 @@
                     <strong>RAWAFID</strong>
                     <span>@(Lang.IsArabic ? "منصة CMS مخصصة · +2,000 مستخدم" : "Custom CMS Platform · 2,000+ Users")</span>
                 </a>
-                <a href="projects/el-wakeel" class="client-wordmark">
+                <a href="projects/el-wakeel-law-firm" class="client-wordmark">
                     <strong>El Wakeel</strong>
                     <span>@(Lang.IsArabic ? "موقع مكتب الوكيل للمحاماة" : "Law Firm Corporate Website")</span>
                 </a>
@@ -475,6 +585,7 @@
                     var isExpanded = expandedTestimonials.Contains(item.Author);
                     var isLong = item.Quote.Length > 210;
                     var shownQuote = isLong && !isExpanded ? item.Quote[..210].TrimEnd() + "…" : item.Quote;
+                    var avatarSrc = Content.ResolveMediaUrl(item.AvatarUrl);
 
                     <article class="testimonial-card">
                         <div class="testimonial-stars" aria-label="5 out of 5 stars">
@@ -495,7 +606,19 @@
                         }
 
                         <div class="testimonial-footer">
-                            <div class="testimonial-avatar" aria-hidden="true">@GetInitials(item.Author)</div>
+                            @if (!string.IsNullOrWhiteSpace(avatarSrc))
+                            {
+                                <img class="testimonial-avatar-img"
+                                     src="@avatarSrc"
+                                     alt="@item.Author"
+                                     width="42"
+                                     height="42"
+                                     loading="lazy" />
+                            }
+                            else
+                            {
+                                <div class="testimonial-avatar" aria-hidden="true">@GetInitials(item.Author)</div>
+                            }
                             <div class="testimonial-meta">
                                 <strong class="testimonial-name">@item.Author</strong>
                                 <span class="testimonial-role">@item.Role · @item.Company</span>
@@ -531,14 +654,14 @@
     <ArticlesSection />
 </div>
 
-@* ==================== 10. ABOUT + EXPERIENCE + SKILLS + CERTIFICATES ==================== *@
+@* ==================== 10. ABOUT + EXPERIENCE + SKILLS MARQUEE & CARDS + CERTIFICATES ==================== *@
 <section class="band band-offwhite band-border-top" id="about">
     <div class="section-wrap">
         <div class="about-layout">
             <div class="about-photo-wrap reveal">
                 <span class="about-photo-accent" aria-hidden="true"></span>
                 <div class="about-photo-frame">
-                    <img src="images/ibrahim.jpg"
+                    <img src="@PortraitSource"
                          alt="@(Lang.IsArabic ? "إبراهيم طارق — مطور باك إند" : "Ibrahim Tarek — Backend Developer")"
                          loading="lazy"
                          width="480"
@@ -593,13 +716,14 @@
                         <span>@(Lang.IsArabic ? "احجز استشارة مجانية" : "Book a Free Consultation")</span>
                         <span class="arrow-icon" aria-hidden="true">@(Lang.IsArabic ? "←" : "→")</span>
                     </a>
-                    @if (!string.IsNullOrWhiteSpace(profile.ResumeUrl))
-                    {
-                        <a class="button button-outline" href="@profile.ResumeUrl" target="_blank" rel="noreferrer">
-                            <span>@(Lang.IsArabic ? "تحميل السيرة الذاتية (PDF)" : "Download CV (PDF)")</span>
-                            <span aria-hidden="true">↗</span>
-                        </a>
-                    }
+                    <a class="button button-outline"
+                       href="resume.pdf"
+                       target="_blank"
+                       rel="noopener"
+                       download="Ibrahim_Tarek_Junior_Backend_Developer.pdf">
+                        <span>@(Lang.IsArabic ? "تحميل السيرة الذاتية (PDF)" : "Download CV (PDF)")</span>
+                        <span aria-hidden="true">↓</span>
+                    </a>
                 </div>
             </div>
         </div>
@@ -625,9 +749,10 @@
             </div>
         </div>
 
-        @* Equal-Height Skills Cards (Zero Empty Space) *@
+        @* Animated Skills Marquee + Equal-Height Skills Cards *@
         <div class="credentials-block reveal" id="skills">
             <h3 class="sub-block-title">@(Lang.IsArabic ? "المهارات الأساسية" : "Core Technical Stack")</h3>
+            <SkillsMarquee />
             <div class="skill-categories">
                 @foreach (var group in skills.GroupBy(s => s.Category))
                 {
@@ -732,7 +857,7 @@
     </div>
 </section>
 
-@* ==================== 12. FAQ ACCORDION (9 Honest Q&As, First Open) ==================== *@
+@* ==================== 12. FAQ ACCORDION (8 Honest Q&As, First Open) ==================== *@
 <section class="band band-white" id="faq">
     <div class="section-wrap">
         <div class="section-header-split reveal">
@@ -827,8 +952,8 @@
                 </summary>
                 <p class="faq-answer">
                     @(Lang.IsArabic
-                        ? "يمكنك استخدام زر «راسلني» أسفل الشاشة، أو حجز استشارة مجانية، أو مراسلتي مباشرة على البريد contact@ibrahimtarek.dev أو عبر واتساب."
-                        : "Use the floating Message button, book a Free Consultation call, or reach me directly at contact@ibrahimtarek.dev or WhatsApp.")
+                        ? $"يمكنك استخدام زر «راسلني» أسفل الشاشة، أو حجز استشارة مجانية، أو مراسلتي مباشرة على البريد {ContactEmail} أو عبر واتساب."
+                        : $"Use the floating Message button, book a Free Consultation call, or reach me directly at {ContactEmail} or WhatsApp.")
                 </p>
             </details>
 
@@ -855,13 +980,21 @@
             <h2>@(Lang.IsArabic ? "عندك فرصة باك إند أو مشروع يحتاج تنفيذًا موثوقًا؟" : "Have a backend role or project that needs reliable execution?")</h2>
             <p>
                 @(Lang.IsArabic
-                    ? "احجز استشارة مجانية، أو راسلني مباشرة عبر البريد الإلكتروني أو واتساب — عادة أرد خلال ١–٢ يوم عمل."
-                    : "Book a free consultation call, or reach out directly via email or WhatsApp—I typically reply within 1–2 business days.")
+                    ? "احجز استشارة مجانية، أو حمّل السيرة الذاتية، أو راسلني مباشرة عبر البريد الإلكتروني أو واتساب — عادة أرد خلال ١–٢ يوم عمل."
+                    : "Book a free consultation call, download my CV, or reach out directly via email or WhatsApp—I typically reply within 1–2 business days.")
             </p>
             <div class="final-cta-actions">
                 <a class="button button-primary" href="book-a-call">
                     <span>@(Lang.IsArabic ? "احجز استشارة مجانية" : "Book a Free Consultation")</span>
                     <span class="arrow-icon" aria-hidden="true">@(Lang.IsArabic ? "←" : "→")</span>
+                </a>
+                <a class="button button-outline"
+                   href="resume.pdf"
+                   target="_blank"
+                   rel="noopener"
+                   download="Ibrahim_Tarek_Junior_Backend_Developer.pdf">
+                    <span>@(Lang.IsArabic ? "تحميل السيرة الذاتية (CV)" : "Download CV")</span>
+                    <span aria-hidden="true">↓</span>
                 </a>
                 @if (!string.IsNullOrWhiteSpace(profile.Email))
                 {
@@ -886,23 +1019,113 @@
     private Profile profile = new();
     private DevCarePricing pricing = new();
     private List<Project> projects = [];
+    private List<ServiceItem> services = [];
+    private List<string> projectTechChips = [];
     private List<Experience> experience = [];
     private List<Skill> skills = [];
     private List<Testimonial> testimonials = [];
+    private int coursesCount = 5;
+    private string projectSearch = "";
+    private string selectedTech = "";
     private readonly HashSet<string> expandedTestimonials = new(StringComparer.OrdinalIgnoreCase);
     private bool contentReady;
     private bool initialHashHandled;
+
+    private string ContactEmail =>
+        string.IsNullOrWhiteSpace(profile.Email) ? "contact@ibrahimtarek.dev" : profile.Email;
+
+    private string PortraitSource
+    {
+        get
+        {
+            var resolved = Content.ResolveMediaUrl(profile.PortraitUrl);
+            return string.IsNullOrWhiteSpace(resolved) ? "images/ibrahim.jpg" : resolved;
+        }
+    }
+
+    private bool HasProjectFilters =>
+        !string.IsNullOrWhiteSpace(projectSearch) || !string.IsNullOrWhiteSpace(selectedTech);
+
+    private List<Project> FilteredProjects
+    {
+        get
+        {
+            IEnumerable<Project> query = projects;
+
+            if (!string.IsNullOrWhiteSpace(selectedTech))
+            {
+                query = query.Where(p => p.TechStack.Any(t => t.Equals(selectedTech, StringComparison.OrdinalIgnoreCase)));
+            }
+
+            if (!string.IsNullOrWhiteSpace(projectSearch))
+            {
+                var term = projectSearch.Trim();
+                query = query.Where(p =>
+                    p.Title.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+                    p.Description.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+                    p.Role.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+                    p.TechStack.Any(t => t.Contains(term, StringComparison.OrdinalIgnoreCase)) ||
+                    p.Tags.Any(t => t.Contains(term, StringComparison.OrdinalIgnoreCase)));
+            }
+
+            return query.ToList();
+        }
+    }
 
     protected override async Task OnInitializedAsync()
     {
         Lang.OnLanguageChanged += HandleLangChanged;
         profile = await Content.GetProfileAsync();
         pricing = await Content.GetDevCarePricingAsync();
-        projects = await Content.GetProjectsAsync();
+        projects = (await Content.GetProjectsAsync())
+            .Where(p => p.Published)
+            .OrderBy(p => p.SortOrder)
+            .ToList();
+        services = (await Content.GetServicesAsync())
+            .Where(s => s.Published)
+            .OrderBy(s => s.SortOrder)
+            .ToList();
+
+        projectTechChips = projects
+            .SelectMany(p => p.TechStack)
+            .Where(t => !string.IsNullOrWhiteSpace(t))
+            .GroupBy(t => t, StringComparer.OrdinalIgnoreCase)
+            .OrderByDescending(g => g.Count())
+            .ThenBy(g => g.Key, StringComparer.OrdinalIgnoreCase)
+            .Select(g => g.Key)
+            .Take(10)
+            .ToList();
+
         experience = await Content.GetExperienceAsync();
-        skills = await Content.GetSkillsAsync();
-        testimonials = await Content.GetTestimonialsAsync();
+        skills = (await Content.GetSkillsAsync())
+            .Where(s => s.Published)
+            .OrderBy(s => s.SortOrder)
+            .ToList();
+        testimonials = (await Content.GetTestimonialsAsync())
+            .Where(t => t.Published)
+            .OrderBy(t => t.SortOrder)
+            .ToList();
+
+        var publishedCourses = (await Content.GetCoursesAsync())
+            .Where(c => c.Published)
+            .ToList();
+        if (publishedCourses.Count > 0)
+            coursesCount = publishedCourses.Count;
+
         contentReady = true;
+    }
+
+    private void SelectTech(string tech)
+    {
+        selectedTech = selectedTech.Equals(tech, StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(tech)
+            ? ""
+            : tech;
+    }
+
+    private void ClearProjectFilters()
+    {
+        projectSearch = "";
+        selectedTech = "";
     }
 
     private void HandleLangChanged() => StateHasChanged();
@@ -946,11 +1169,12 @@
         };
     }
 
-    private string ImageSource(string imageUrl)
+    private string ImageSource(string? imageUrl)
     {
-        if (Uri.TryCreate(imageUrl, UriKind.Absolute, out _)) return imageUrl;
-        var resolved = new Uri(new Uri(Nav.BaseUri), imageUrl.TrimStart('/')).ToString();
-        return resolved + (resolved.Contains('?') ? "&" : "?") + "v=20261215-v2";
+        var resolved = Content.ResolveMediaUrl(imageUrl);
+        if (string.IsNullOrWhiteSpace(resolved)) return "";
+        if (Uri.TryCreate(resolved, UriKind.Absolute, out _)) return resolved;
+        return new Uri(new Uri(Nav.BaseUri), resolved.TrimStart('/')).ToString();
     }
 
     private static string GetInitials(string name)

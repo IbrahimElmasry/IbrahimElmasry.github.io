@@ -1,5 +1,6 @@
 @page "/articles"
 @inject ArticleService ArticleStore
+@inject ContentService Content
 @inject LanguageService Lang
 @implements IDisposable
 
@@ -19,7 +20,7 @@
 
 <section class="articles-archive-hero">
     <div class="articles-archive-hero-inner">
-        <div class="articles-archive-split">
+        <div class="articles-archive-split hero-stagger">
             <div>
                 <span class="eyebrow eyebrow-bar">@(Lang.IsArabic ? "المقالات والملاحظات التقنية" : "ARTICLES & ENGINEERING NOTES")</span>
                 <h1>@(Lang.IsArabic ? "الكتابة التقنية" : "Technical Writing")</h1>
@@ -34,25 +35,56 @@
 </section>
 
 <section class="articles-archive-body">
-    @if (categories.Count > 1)
+    @if (!isLoading && allArticles.Count > 0)
     {
-        <div class="articles-filter-bar" role="group" aria-label="@(Lang.IsArabic ? "تصفية حسب التصنيف" : "Filter by category")">
-            <button type="button"
-                    class="articles-filter-btn @(string.IsNullOrEmpty(selectedCategory) ? "is-active" : "")"
-                    aria-pressed="@string.IsNullOrEmpty(selectedCategory)"
-                    @onclick="() => SelectCategory(string.Empty)">
-                @(Lang.IsArabic ? "الكل" : "All") (@allArticles.Count)
-            </button>
-            @foreach (var category in categories)
-            {
-                var isSelected = selectedCategory.Equals(category, StringComparison.OrdinalIgnoreCase);
-                <button type="button"
-                        class="articles-filter-btn @(isSelected ? "is-active" : "")"
-                        aria-pressed="@isSelected"
-                        @onclick="() => SelectCategory(category)">
-                    @category
-                </button>
-            }
+        <div class="filter-toolbar" role="search" aria-label="@(Lang.IsArabic ? "بحث وتصفية المقالات" : "Search and filter articles")">
+            <div class="filter-search-row">
+                <label class="visually-hidden" for="articles-search-input">
+                    @(Lang.IsArabic ? "ابحث في المقالات" : "Search articles")
+                </label>
+                <input id="articles-search-input"
+                       class="filter-search-input"
+                       type="search"
+                       @bind="searchQuery"
+                       @bind:event="oninput"
+                       placeholder="@(Lang.IsArabic ? "ابحث بالعنوان أو الملخص أو التصنيف..." : "Search articles by title, excerpt, or category...")" />
+                @if (HasActiveFilters)
+                {
+                    <button type="button" class="button button-outline button-sm" @onclick="ClearFilters">
+                        @(Lang.IsArabic ? "مسح التصفية" : "Clear filters")
+                    </button>
+                }
+            </div>
+
+            <div class="filter-meta-row">
+                @if (categories.Count > 0)
+                {
+                    <div class="filter-chips" role="group" aria-label="@(Lang.IsArabic ? "تصفية حسب التصنيف" : "Filter by category")">
+                        <button type="button"
+                                class="filter-chip @(string.IsNullOrEmpty(selectedCategory) ? "is-active" : "")"
+                                aria-pressed="@string.IsNullOrEmpty(selectedCategory)"
+                                @onclick="() => SelectCategory(string.Empty)">
+                            @(Lang.IsArabic ? "الكل" : "All") (@allArticles.Count)
+                        </button>
+                        @foreach (var category in categories)
+                        {
+                            var isSelected = selectedCategory.Equals(category, StringComparison.OrdinalIgnoreCase);
+                            <button type="button"
+                                    class="filter-chip @(isSelected ? "is-active" : "")"
+                                    aria-pressed="@isSelected"
+                                    @onclick="() => SelectCategory(category)">
+                                @category
+                            </button>
+                        }
+                    </div>
+                }
+
+                <span class="filter-count" role="status" aria-live="polite">
+                    @(Lang.IsArabic
+                        ? $"عرض {FilteredArticles.Count} من أصل {allArticles.Count} مقالات"
+                        : $"Showing {FilteredArticles.Count} of {allArticles.Count} articles")
+                </span>
+            </div>
         </div>
     }
 
@@ -64,8 +96,18 @@
     }
     else if (FilteredArticles.Count == 0)
     {
-        <div class="articles-empty-state">
-            <p>@(Lang.IsArabic ? "لا توجد مقالات منشورة في هذا التصنيف حاليًا." : "No published articles in this category yet.")</p>
+        <div class="filter-empty-state" role="status">
+            <p>
+                @(Lang.IsArabic
+                    ? "لا توجد مقالات تطابق بحثك أو التصنيف المحدد حاليًا."
+                    : "No published articles match your current search or filter.")
+            </p>
+            @if (HasActiveFilters)
+            {
+                <button type="button" class="button button-primary button-sm" @onclick="ClearFilters">
+                    @(Lang.IsArabic ? "مسح التصفية" : "Clear filters")
+                </button>
+            }
         </div>
     }
     else
@@ -73,11 +115,12 @@
         <div class="articles-index-grid">
             @foreach (var article in FilteredArticles)
             {
+                var coverSrc = Content.ResolveMediaUrl(article.Cover);
                 <a class="article-card-link" href="articles/@article.Slug">
                     <div class="article-card-cover">
-                        @if (!string.IsNullOrWhiteSpace(article.Cover))
+                        @if (!string.IsNullOrWhiteSpace(coverSrc))
                         {
-                            <img src="@article.Cover" alt="@article.Title" loading="lazy" />
+                            <img src="@coverSrc" alt="@article.Title" loading="lazy" />
                         }
                         else
                         {
@@ -127,16 +170,40 @@
     private List<ArticleItem> allArticles = [];
     private List<string> categories = [];
     private string selectedCategory = "";
+    private string searchQuery = "";
     private bool isLoading = true;
 
-    private List<ArticleItem> FilteredArticles =>
-        string.IsNullOrEmpty(selectedCategory)
-            ? allArticles
-            : allArticles.Where(a => a.Category.Equals(selectedCategory, StringComparison.OrdinalIgnoreCase)).ToList();
+    private bool HasActiveFilters =>
+        !string.IsNullOrWhiteSpace(searchQuery) || !string.IsNullOrWhiteSpace(selectedCategory);
+
+    private List<ArticleItem> FilteredArticles
+    {
+        get
+        {
+            IEnumerable<ArticleItem> query = allArticles;
+
+            if (!string.IsNullOrWhiteSpace(selectedCategory))
+            {
+                query = query.Where(a => a.Category.Equals(selectedCategory, StringComparison.OrdinalIgnoreCase));
+            }
+
+            if (!string.IsNullOrWhiteSpace(searchQuery))
+            {
+                var term = searchQuery.Trim();
+                query = query.Where(a =>
+                    a.Title.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+                    a.Description.Contains(term, StringComparison.OrdinalIgnoreCase) ||
+                    a.Category.Contains(term, StringComparison.OrdinalIgnoreCase));
+            }
+
+            return query.ToList();
+        }
+    }
 
     protected override async Task OnInitializedAsync()
     {
         Lang.OnLanguageChanged += HandleLanguageChanged;
+        _ = await Content.GetProfileAsync();
         allArticles = await ArticleStore.GetPublishedArticlesAsync();
         categories = allArticles
             .Select(a => a.Category)
@@ -148,7 +215,15 @@
 
     private void SelectCategory(string category)
     {
-        selectedCategory = category;
+        selectedCategory = selectedCategory.Equals(category, StringComparison.OrdinalIgnoreCase) && !string.IsNullOrEmpty(category)
+            ? ""
+            : category;
+    }
+
+    private void ClearFilters()
+    {
+        searchQuery = "";
+        selectedCategory = "";
     }
 
     private static string GetCoverTopic(ArticleItem article)

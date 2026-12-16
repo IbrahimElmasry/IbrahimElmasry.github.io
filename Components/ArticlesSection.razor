@@ -1,4 +1,5 @@
 @inject ArticleService ArticleStore
+@inject ContentService Content
 @inject LanguageService Lang
 @implements IDisposable
 
@@ -18,11 +19,12 @@
     <div class="articles-grid">
         @foreach (var article in latestArticles)
         {
+            var coverSrc = Content.ResolveMediaUrl(article.Cover);
             <a class="article-card-link reveal" href="articles/@article.Slug">
                 <div class="article-card-cover">
-                    @if (!string.IsNullOrWhiteSpace(article.Cover))
+                    @if (!string.IsNullOrWhiteSpace(coverSrc))
                     {
-                        <img src="@article.Cover" alt="@article.Title" loading="lazy" />
+                        <img src="@coverSrc" alt="@article.Title" loading="lazy" />
                     }
                     else
                     {
@@ -78,6 +80,7 @@
     protected override async Task OnInitializedAsync()
     {
         Lang.OnLanguageChanged += HandleLangChanged;
+        _ = await Content.GetProfileAsync();
         var all = await ArticleStore.GetPublishedArticlesAsync();
         latestArticles = all.Take(3).ToList();
     }
