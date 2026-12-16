@@ -1,5 +1,6 @@
 @page "/articles/{Slug}"
 @inject ArticleService ArticleStore
+@inject ContentService Content
 @inject LanguageService Lang
 @inject IJSRuntime JS
 @implements IDisposable
@@ -60,6 +61,9 @@ else if (article is null)
 }
 else
 {
+    var resolvedCover = Content.ResolveMediaUrl(article.Cover);
+    var authorAvatar = ResolvePortrait();
+
     <article>
         <section class="article-detail-hero">
             <div class="article-detail-hero-inner">
@@ -70,7 +74,7 @@ else
                     </a>
                 </nav>
 
-                <header class="article-header">
+                <header class="article-header hero-stagger">
                     <div class="article-header-meta">
                         <span class="article-category-pill">@article.Category</span>
                         <time datetime="@article.Date">@ArticleService.FormatDisplayDate(article.Date, Lang.IsArabic)</time>
@@ -90,7 +94,7 @@ else
 
                     <div class="article-author-line">
                         <img class="article-author-avatar"
-                             src="images/ibrahim.jpg"
+                             src="@authorAvatar"
                              alt="@(Lang.IsArabic ? "إبراهيم طارق" : "Ibrahim Tarek")"
                              width="40"
                              height="40" />
@@ -105,9 +109,9 @@ else
 
         <div class="article-detail-body">
             <div class="article-hero-cover">
-                @if (!string.IsNullOrWhiteSpace(article.Cover))
+                @if (!string.IsNullOrWhiteSpace(resolvedCover))
                 {
-                    <img src="@article.Cover" alt="@article.Title" />
+                    <img src="@resolvedCover" alt="@article.Title" />
                 }
                 else
                 {
@@ -212,6 +216,7 @@ else
 @code {
     [Parameter] public string Slug { get; set; } = "";
 
+    private Profile profile = new();
     private ArticleItem? article;
     private List<ArticleItem> relatedArticles = [];
     private bool isLoading = true;
@@ -219,12 +224,18 @@ else
     private string loadedSlug = "";
 
     private string CanonicalUrl => $"https://ibrahimtarek.dev/articles/{article?.Slug ?? Slug}";
-    private string OgImageUrl =>
-        !string.IsNullOrWhiteSpace(article?.Cover)
-            ? (article.Cover.StartsWith("http", StringComparison.OrdinalIgnoreCase)
-                ? article.Cover
-                : $"https://ibrahimtarek.dev/{article.Cover.TrimStart('/')}")
-            : "https://ibrahimtarek.dev/images/social/social-share-og.png";
+    private string OgImageUrl
+    {
+        get
+        {
+            var resolved = Content.ResolveMediaUrl(article?.Cover);
+            if (string.IsNullOrWhiteSpace(resolved))
+                return "https://ibrahimtarek.dev/images/social/social-share-og.png";
+            return resolved.StartsWith("http", StringComparison.OrdinalIgnoreCase)
+                ? resolved
+                : $"https://ibrahimtarek.dev/{resolved.TrimStart('/')}";
+        }
+    }
 
     private string LinkedInShareUrl =>
         $"https://www.linkedin.com/sharing/share-offsite/?url={Uri.EscapeDataString(CanonicalUrl)}";
@@ -232,9 +243,10 @@ else
     private string XShareUrl =>
         $"https://twitter.com/intent/tweet?url={Uri.EscapeDataString(CanonicalUrl)}&text={Uri.EscapeDataString(article?.Title ?? "")}";
 
-    protected override void OnInitialized()
+    protected override async Task OnInitializedAsync()
     {
         Lang.OnLanguageChanged += HandleLanguageChanged;
+        profile = await Content.GetProfileAsync();
     }
 
     protected override async Task OnParametersSetAsync()
@@ -250,6 +262,12 @@ else
             ? await ArticleStore.GetRelatedArticlesAsync(article, 2)
             : [];
         isLoading = false;
+    }
+
+    private string ResolvePortrait()
+    {
+        var resolved = Content.ResolveMediaUrl(profile.PortraitUrl);
+        return string.IsNullOrWhiteSpace(resolved) ? "images/ibrahim.jpg" : resolved;
     }
 
     private async Task CopyArticleLinkAsync()

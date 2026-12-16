@@ -33,26 +33,34 @@ PortfolioApi/
 
 ## API Endpoints
 
-### Public Lead Endpoints (Rate-limited: 20 req/min per IP)
+### Public Endpoints (Rate-limited)
 - `GET /api/health` — Health check (`200 OK`)
 - `POST /api/leads/contact` — Contact popup message (`FirstName`, `LastName`, `Email`, `Phone`, `PreferredContactMethod`: `Email`|`WhatsApp`, `Message`)
 - `POST /api/leads/waitlist` — Course waitlist signup (`FirstName`, `LastName`, `Email`, `Phone`, optional `CourseTopic`)
 - `POST /api/leads/newsletter` — Newsletter subscription (`Email`, unique index, idempotent)
 - `POST /api/leads/maintenance` — DevCare inquiry (`Plan`: `DevCare Quarterly` | `DevCare Annual` | `DevCare Plus Quarterly` | `DevCare Plus Annual` | `Quarterly` | `Annual`, optional `WebsiteUrl`, `Name`, `Phone`, `Email`)
+- `GET /api/content/{key}` — Read published site content (JSON documents including `courses`, `projects`, `devcare-pricing`, `profile`, `services`, `testimonials`, `skills`, `articles-index`, and dynamic Markdown articles `article-{slug}`)
+- `POST /api/analytics/pageview` — Privacy-first daily route counter (respects `DNT: 1`, stores only `(Route, DateUtc, Views)` — zero IPs, cookies, or PII)
 
 ### Admin Endpoints (Protected by `X-Admin-Key` header)
-- `GET /admin` — Built-in responsive Admin Dashboard (prompts for `X-Admin-Key`, stored in `sessionStorage` only)
+- `GET /admin` — Built-in responsive Admin Dashboard (Leads, Newsletter Campaigns, Structured CMS Manager, Media Uploads, Backup Export/Import, Analytics, and Advanced Raw Document Editor)
 - `GET /api/admin/summary` — Counts across all 4 lead tables
 - `GET /api/admin/contacts` — List contact messages (optional `?status=New|Contacted|Archived`)
 - `GET /api/admin/waitlist` — List waitlist entries (optional `?status=New|Contacted|Archived`)
 - `GET /api/admin/newsletter` — List newsletter subscribers (optional `?active=true|false`)
 - `GET /api/admin/maintenance` — List DevCare inquiries (optional `?status=New|Contacted|Archived`)
-- `GET /api/content/{key}` — Read published site content (public JSON or Markdown document)
-- `GET /api/admin/content` — List editable site content documents
-- `GET /api/admin/content/{key}` — Read a document for editing
-- `PUT /api/admin/content/{key}` — Save valid JSON or Markdown content
 - `PATCH /api/admin/leads/{type}/{id}/status` — Update status (`type`: `contacts`, `waitlist`, `newsletter`, `maintenance`)
 - `DELETE /api/admin/leads/{type}/{id}` — Permanently delete a lead
+- `GET /api/admin/content` — List all editable site content documents
+- `GET /api/admin/content/{key}` — Read a document (including dynamic `article-{slug}`)
+- `PUT /api/admin/content/{key}` — Create or update a valid JSON or Markdown document
+- `DELETE /api/admin/content/{key}` — Delete a dynamic `article-{slug}` Markdown document
+- `GET /api/admin/content/export` — Export a `schemaVersion: 1` JSON backup of all CMS documents (zero secrets, zero leads/subscribers/campaigns)
+- `POST /api/admin/content/import` — Validate (`dryRun: true`) or atomically restore (`mode: "merge" | "replace"`, `dryRun: false`) a CMS backup JSON
+- `POST /api/admin/media/upload` — Upload JPEG/PNG/WebP image (magic-byte + extension verified, max 2 MB) to `/uploads/{fileName}`
+- `GET /api/admin/media` — List uploaded images in `/uploads/`
+- `DELETE /api/admin/media/{fileName}` — Delete an uploaded image safely (no path traversal)
+- `GET /api/admin/analytics/summary` — First-party visit counts (`todayViews`, `last7DaysViews`, `last30DaysViews`, `topPages`, `dailyTrend`)
 
 > **Security Note:** `Admin:ApiKey` and `ConnectionStrings:DefaultConnection` are intentionally empty in `appsettings.json`. If `Admin:ApiKey` is unset on the server, all `/api/admin/*` endpoints **fail closed** with `503 Service Unavailable`. Never commit real secrets or connection strings to git.
 
@@ -113,9 +121,13 @@ dotnet publish PortfolioApi/PortfolioApi.csproj -c Release -o publish-api
 ### Step 5: Apply the Database Schema
 The API is configured to run EF Core migrations at startup (`Database__AutoMigrate=true`). On deployment, it applies pending migrations, including the newsletter draft and send-history tables. Keep the production database connection string in MonsterASP environment settings only; never put it in this repository.
 
-### Step 6: Upload `publish-api/` to MonsterASP
+### Step 6: Upload `publish-api/` to MonsterASP (Preserving `/uploads`)
 1. In MonsterASP Control Panel, open **Websites → [Your Site] → Web Deploy / FTP**.
 2. Upload **all files inside `publish-api/`** into your MonsterASP site's `wwwroot` directory (using Visual Studio Publish, FileZilla FTPS, or MonsterASP's Web File Manager).
+3. **Preserving Uploaded Images (`/uploads`):**
+   - `PortfolioApi.csproj` already sets `<ExcludeFoldersFromDeployment>wwwroot\uploads</ExcludeFoldersFromDeployment>` and removes `wwwroot\uploads\**` from publish output so local dev files are never pushed.
+   - In Visual Studio's Publish Profile (**Settings → File Publish Options**), keep **"Remove additional files at destination"** **UNCHECKED** (or keep `SkipExtraFilesOnServer=True`) so existing images in `wwwroot/uploads/` on MonsterASP are never wiped on redeploy.
+   - When migrating hosts, download `wwwroot/uploads/` via FTPS alongside the JSON backup from **Admin → Backup → Export**.
 
 ### Step 7: Set Production Environment Variables on MonsterASP
 Configure these environment variables in MonsterASP's **Environment Variables** settings (or inside the server-side `web.config` `<aspNetCore><environmentVariables>` block on the host — never commit production `web.config` to git):

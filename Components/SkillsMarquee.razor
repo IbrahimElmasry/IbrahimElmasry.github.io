@@ -1,0 +1,52 @@
+@inject ContentService Content
+@inject LanguageService Lang
+@implements IDisposable
+
+@if (publishedSkills.Count > 0)
+{
+    <div class="skills-marquee-wrap"
+         role="region"
+         aria-label="@(Lang.IsArabic ? "شريط التقنيات والمهارات" : "Technical skills strip")">
+        <div class="skills-marquee-viewport">
+            <div class="skills-marquee-track">
+                @foreach (var skill in publishedSkills)
+                {
+                    <span class="skills-marquee-pill" tabindex="0">
+                        <span class="skills-marquee-dot" aria-hidden="true"></span>
+                        <span>@skill.Name</span>
+                    </span>
+                }
+            </div>
+            <div class="skills-marquee-track" aria-hidden="true">
+                @foreach (var skill in publishedSkills)
+                {
+                    <span class="skills-marquee-pill">
+                        <span class="skills-marquee-dot" aria-hidden="true"></span>
+                        <span>@skill.Name</span>
+                    </span>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private List<Skill> publishedSkills = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        Lang.OnLanguageChanged += HandleLanguageChanged;
+        var all = await Content.GetSkillsAsync();
+        publishedSkills = all
+            .Where(s => s.Published && !string.IsNullOrWhiteSpace(s.Name))
+            .OrderBy(s => s.SortOrder)
+            .ToList();
+    }
+
+    private void HandleLanguageChanged() => StateHasChanged();
+
+    public void Dispose()
+    {
+        Lang.OnLanguageChanged -= HandleLanguageChanged;
+    }
+}

@@ -904,6 +904,67 @@
 }
 
 /* --------------------------------------------------------------------------
+   Dark Mode Overrides (WCAG AA contrast via CSS variables from app.css)
+   -------------------------------------------------------------------------- */
+
+html[data-theme="dark"] .article-card-link {
+  background-color: var(--bg-white);
+  border-color: var(--border-subtle);
+}
+
+html[data-theme="dark"] .article-related-band .article-card-link {
+  background-color: var(--bg-white);
+}
+
+html[data-theme="dark"] .article-code-block {
+  background-color: var(--bg-dark);
+  border-color: var(--border-default);
+}
+
+html[data-theme="dark"] .article-code-header {
+  background-color: var(--bg-dark-card);
+  border-bottom-color: var(--border-default);
+}
+
+html[data-theme="dark"] .article-code-lang {
+  color: var(--teal-light);
+}
+
+html[data-theme="dark"] .article-code-copy {
+  background-color: var(--bg-mint);
+  border-color: var(--border-default);
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .article-code-copy.is-copied {
+  background-color: var(--orange);
+  border-color: var(--orange);
+  color: var(--orange-ink);
+}
+
+html[data-theme="dark"] .article-prose :not(pre) > code {
+  background-color: var(--bg-mint-soft);
+  border-color: var(--border-default);
+  color: var(--teal);
+}
+
+html[data-theme="dark"] .article-category-pill {
+  background-color: var(--bg-mint-soft);
+  border-color: var(--border-strong);
+  color: var(--teal);
+}
+
+html[data-theme="dark"] .article-share-btn {
+  background-color: var(--bg-mint);
+  border-color: var(--border-default);
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .article-author-avatar {
+  border-color: var(--border-strong);
+}
+
+/* --------------------------------------------------------------------------
    RTL & Reduced Motion Overrides
    -------------------------------------------------------------------------- */
 

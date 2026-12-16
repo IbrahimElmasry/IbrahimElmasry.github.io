@@ -12,6 +12,7 @@ public class PortfolioDbContext(DbContextOptions<PortfolioDbContext> options) : 
     public DbSet<NewsletterCampaignDraft> NewsletterCampaignDrafts => Set<NewsletterCampaignDraft>();
     public DbSet<NewsletterCampaignSend> NewsletterCampaignSends => Set<NewsletterCampaignSend>();
     public DbSet<SiteContentDocument> SiteContentDocuments => Set<SiteContentDocument>();
+    public DbSet<PageViewDaily> PageViewDailies => Set<PageViewDaily>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -85,10 +86,21 @@ public class PortfolioDbContext(DbContextOptions<PortfolioDbContext> options) : 
         {
             entity.ToTable("SiteContentDocuments");
             entity.HasKey(e => e.Key);
-            entity.Property(e => e.Key).HasMaxLength(100);
+            entity.Property(e => e.Key).HasMaxLength(120);
             entity.Property(e => e.ContentType).IsRequired().HasMaxLength(100);
             entity.Property(e => e.Content).IsRequired();
             entity.Property(e => e.UpdatedAtUtc).HasDefaultValueSql("GETUTCDATE()");
+        });
+
+        modelBuilder.Entity<PageViewDaily>(entity =>
+        {
+            entity.ToTable("PageViewDailies");
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Route).IsRequired().HasMaxLength(200);
+            entity.Property(e => e.DateUtc).IsRequired();
+            entity.Property(e => e.Views).IsRequired().HasDefaultValue(0);
+            entity.HasIndex(e => new { e.Route, e.DateUtc }).IsUnique();
+            entity.HasIndex(e => e.DateUtc);
         });
 
         modelBuilder.Entity<MaintenanceInquiry>(entity =>

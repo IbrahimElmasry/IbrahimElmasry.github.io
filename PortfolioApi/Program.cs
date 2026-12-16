@@ -110,9 +110,28 @@ builder.Services.AddRateLimiter(options =>
             QueueLimit = 0
         });
     });
+
+    options.AddPolicy("analytics", httpContext =>
+    {
+        var ip = httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+        return RateLimitPartition.GetFixedWindowLimiter(ip, _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 60,
+            Window = TimeSpan.FromMinutes(1),
+            QueueProcessingOrder = QueueProcessingOrder.OldestFirst,
+            QueueLimit = 0
+        });
+    });
 });
 
 var app = builder.Build();
+
+var uploadsPath = Path.Combine(
+    string.IsNullOrWhiteSpace(app.Environment.WebRootPath)
+        ? Path.Combine(app.Environment.ContentRootPath, "wwwroot")
+        : app.Environment.WebRootPath,
+    "uploads");
+Directory.CreateDirectory(uploadsPath);
 
 if (app.Configuration.GetValue<bool>("Database:AutoMigrate"))
 {

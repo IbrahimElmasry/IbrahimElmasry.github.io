@@ -13,10 +13,11 @@ public sealed class SiteContentController(PortfolioDbContext db) : ControllerBas
     [HttpGet("{key}")]
     public async Task<IActionResult> Get(string key, CancellationToken ct)
     {
-        if (!SiteContentCatalog.TryGetContentType(key, out _)) return NotFound();
+        var normalized = SiteContentCatalog.NormalizeKey(key);
+        if (!SiteContentCatalog.TryGetContentType(normalized, out _)) return NotFound();
 
         var document = await db.SiteContentDocuments.AsNoTracking()
-            .FirstOrDefaultAsync(x => x.Key == key, ct);
+            .FirstOrDefaultAsync(x => x.Key == normalized, ct);
         if (document is null) return NotFound();
 
         Response.Headers.CacheControl = "no-store, max-age=0";

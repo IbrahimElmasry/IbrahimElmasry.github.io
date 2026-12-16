@@ -1,0 +1,952 @@
+{
+    "schemaVersion":  1,
+    "exportedAtUtc":  "2026-12-16T00:00:00Z",
+    "uploadsNote":  "Image files stored under /uploads/ on the API host are not embedded in this JSON backup. Back up PortfolioApi/wwwroot/uploads/ separately when migrating hosts.",
+    "documents":  {
+                      "profile":  {
+                                      "name":  "Ibrahim Tarek",
+                                      "title":  "Junior Backend Developer | ASP.NET Core | C#",
+                                      "summary":  "I build practical web applications with ASP.NET Core, C#, and SQL Server, with a focus on clean architecture, useful features, and dependable delivery.",
+                                      "location":  "Alexandria, Egypt",
+                                      "available":  true,
+                                      "portraitUrl":  "images/ibrahim.jpg",
+                                      "githubUrl":  "https://github.com/ibrahimelmasry",
+                                      "linkedInUrl":  "https://linkedin.com/in/ibrahim-tarek-dev",
+                                      "whatsAppUrl":  "https://wa.me/201019804919",
+                                      "whatsAppNumber":  "201019804919",
+                                      "apiBaseUrl":  "https://ibrahimtarek-api.runasp.net",
+                                      "email":  "contact@ibrahimtarek.dev",
+                                      "phone":  "+201019804919",
+                                      "resumeUrl":  "resume.pdf",
+                                      "formspreeEndpoint":  "https://formspree.io/f/mjykrzpq",
+                                      "bookingUrl":  "https://calendar.app.google/Rfi2iSDSt9Fq3xef6",
+                                      "bookingDuration":  "60 minutes",
+                                      "bookingFormat":  "Google Meet",
+                                      "newsletterProvider":  "",
+                                      "newsletterReachFormId":  "",
+                                      "newsletterFormEndpoint":  "",
+                                      "analyticsProvider":  "",
+                                      "analyticsSiteId":  ""
+                                  },
+                      "projects":  {
+                                       "value":  [
+                                                     {
+                                                         "title":  "Rawafid",
+                                                         "slug":  "rawafid",
+                                                         "description":  "A multilingual PHP/MySQL custom CMS platform for community programs, articles, and events, delivered 3 October 2026, serving 2,000+ registered users.",
+                                                         "period":  "FREELANCE · DELIVERED OCT 3, 2026",
+                                                         "role":  "Freelance Full-Stack \u0026 Backend Developer",
+                                                         "architecture":  "A PHP/MySQL custom CMS platform with separate public pages and an admin area. The site organizes community programs, projects, articles, and events for 2,000+ registered users; CSS and JavaScript support the responsive, multilingual experience.",
+                                                         "problem":  "Rawafid Collective needed a multilingual platform to organize community programs, projects, articles, and events while letting staff publish updates and manage registered members from one dedicated admin area.",
+                                                         "solution":  "Built a custom PHP and MySQL CMS separating the responsive multilingual public portal from a structured admin dashboard for content publishing and member management.",
+                                                         "result":  "Delivered live on 3 October 2026 and serves 2,000+ registered users across multilingual community pages.",
+                                                         "highlights":  [
+                                                                            "Organize community programs, projects, articles, and events across an easy-to-manage multilingual platform.",
+                                                                            "Serve 2,000+ registered users with a responsive, multilingual experience.",
+                                                                            "Manage site content and 2,000+ registered users through the admin area."
+                                                                        ],
+                                                         "features":  [
+                                                                          "Multilingual public portal for programs, projects, articles, and events",
+                                                                          "Dedicated admin area for content publishing and user management",
+                                                                          "Responsive layout tailored for desktop and mobile visitors"
+                                                                      ],
+                                                         "techStack":  [
+                                                                           "PHP",
+                                                                           "MySQL",
+                                                                           "CSS",
+                                                                           "JavaScript"
+                                                                       ],
+                                                         "tags":  [
+                                                                      "Custom CMS",
+                                                                      "Freelance",
+                                                                      "Multilingual"
+                                                                  ],
+                                                         "liveUrl":  "https://rawafidcollective.org",
+                                                         "imageUrl":  "images/projects/rawafid.png",
+                                                         "imageAlt":  "Rawafid Collective website showing a community platform with articles and events",
+                                                         "isFeatured":  true,
+                                                         "status":  "live",
+                                                         "published":  true,
+                                                         "sortOrder":  1
+                                                     },
+                                                     {
+                                                         "title":  "TechXpress",
+                                                         "slug":  "tech-xpress",
+                                                         "description":  "An electronics e-commerce platform built with ASP.NET Core MVC, EF Core, SQL Server, and Stripe checkout (DEPI graduation project, graded Excellent, team leader of 9).",
+                                                         "period":  "DEPI GRADUATION PROJECT · OCT 2023–JUN 2024 · GRADED EXCELLENT",
+                                                         "role":  "Team Leader (Team of 9) \u0026 Backend Developer",
+                                                         "architecture":  "A full e-commerce application built with ASP.NET Core MVC, Entity Framework Core, and SQL Server. It integrates Stripe API for secure payments and includes ASP.NET Identity authentication and role-based access.",
+                                                         "problem":  "Building a maintainable electronics store requires structured catalog browsing, role-based store administration, authenticated order workflows, and secure payment processing without tightly coupled data access.",
+                                                         "solution":  "Architected an ASP.NET Core MVC e-commerce platform backed by Entity Framework Core and SQL Server, implementing the repository pattern, ASP.NET Identity role-based access, and Stripe API checkout.",
+                                                         "result":  "Delivered as the DEPI ASP.NET Core graduation project (Oct 2023–Jun 2024), graded Excellent while leading a team of 9 developers.",
+                                                         "highlights":  [
+                                                                            "Browse products and manage orders with authentication and role-based access.",
+                                                                            "Pay securely online through Stripe API integration.",
+                                                                            "Designed with clean architecture, repository pattern, and maintainable code."
+                                                                        ],
+                                                         "features":  [
+                                                                          "Product catalog browsing, filtering, and order management",
+                                                                          "ASP.NET Identity authentication and role-based access control",
+                                                                          "Stripe API online checkout integration",
+                                                                          "Layered clean architecture with repository pattern"
+                                                                      ],
+                                                         "techStack":  [
+                                                                           "ASP.NET Core MVC",
+                                                                           "Entity Framework Core",
+                                                                           "SQL Server",
+                                                                           "Stripe API",
+                                                                           "C#"
+                                                                       ],
+                                                         "tags":  [
+                                                                      "E-commerce",
+                                                                      "Stripe",
+                                                                      "DEPI"
+                                                                  ],
+                                                         "githubUrl":  "https://github.com/IbrahimElmasry/TechXpress",
+                                                         "imageUrl":  "images/projects/tech-xpress.png",
+                                                         "imageAlt":  "Tech Xpress electronics store homepage",
+                                                         "isFeatured":  true,
+                                                         "status":  "github",
+                                                         "published":  true,
+                                                         "sortOrder":  2
+                                                     },
+                                                     {
+                                                         "title":  "E-Learning Platform with AI Chatbot",
+                                                         "slug":  "ai-elearning-platform",
+                                                         "description":  "University graduation project (graded Excellent, team leader of 7) helping students learn online with courses, progress tracking, and an integrated AI chatbot.",
+                                                         "period":  "UNIVERSITY GRADUATION PROJECT · JUN 2024 · GRADED EXCELLENT",
+                                                         "role":  "Team Leader (Team of 7) \u0026 Backend Developer",
+                                                         "architecture":  "Built with ASP.NET Core and MVC, using Identity for authentication and SQL Server for data storage. The platform supports course creation, enrollment, assessments, and an integrated AI chatbot for student support.",
+                                                         "problem":  "Students studying online needed one cohesive platform to follow courses, take assessments, and get immediate answers to learning questions while instructors tracked progress.",
+                                                         "solution":  "Built an ASP.NET Core MVC application with SQL Server and ASP.NET Identity supporting course authoring, enrollment, assessments, progress dashboards, and an integrated AI chatbot.",
+                                                         "result":  "Completed as the Port Said University graduation project (Jun 2024), graded Excellent while leading a team of 7.",
+                                                         "highlights":  [
+                                                                            "Create and manage courses, lessons, and assessments in one place.",
+                                                                            "Track student progress and performance with a clean dashboard.",
+                                                                            "Get instant answers and learning support from the built-in AI chatbot."
+                                                                        ],
+                                                         "features":  [
+                                                                          "Course, lesson, and assessment management",
+                                                                          "Student enrollment and progress tracking dashboard",
+                                                                          "Integrated AI chatbot for instant student learning support",
+                                                                          "ASP.NET Identity role-based access for students and instructors"
+                                                                      ],
+                                                         "techStack":  [
+                                                                           "ASP.NET Core",
+                                                                           "MVC",
+                                                                           "Identity",
+                                                                           "SQL Server",
+                                                                           "AI Chatbot",
+                                                                           "C#"
+                                                                       ],
+                                                         "tags":  [
+                                                                      "Graduation Project",
+                                                                      "E-Learning",
+                                                                      "AI"
+                                                                  ],
+                                                         "githubUrl":  "https://github.com/IbrahimElmasry/E-Learning-Platform-Powered-With-AI-Chat-Bot",
+                                                         "imageUrl":  "images/projects/elearning.png",
+                                                         "imageAlt":  "E-learning platform with courses and AI chatbot",
+                                                         "isFeatured":  true,
+                                                         "status":  "github",
+                                                         "published":  true,
+                                                         "sortOrder":  3
+                                                     },
+                                                     {
+                                                         "title":  "El Wakeel Law Firm Website",
+                                                         "slug":  "el-wakeel-law-firm",
+                                                         "description":  "A live responsive website for El Wakeel Law Firm (Egypt \u0026 GCC), showcasing practice areas, partner credentials, and direct Formspree contact.",
+                                                         "period":  "FREELANCE · OCT 2024",
+                                                         "role":  "Freelance Web Developer",
+                                                         "architecture":  "A static, responsive front-end corporate website built with HTML5, CSS3, Bootstrap, and JavaScript, with jQuery and interactive carousel sections. Contact forms are handled via Formspree.",
+                                                         "problem":  "El Wakeel Law Firm needed a fast, responsive corporate presence for clients across Egypt and the GCC to showcase practice areas, legal credentials, and provide direct inquiry forms.",
+                                                         "solution":  "Designed and delivered a clean static responsive website using HTML5, CSS3, Bootstrap, JavaScript, interactive carousel sections, and Formspree-powered contact forms.",
+                                                         "result":  "",
+                                                         "highlights":  [
+                                                                            "Contact forms via Formspree so visitors can reach the firm directly.",
+                                                                            "Present 20+ years of legal advocacy, 1,500+ closed cases, and practice areas.",
+                                                                            "Responsive corporate layout built for fast loading across all devices."
+                                                                        ],
+                                                         "features":  [
+                                                                          "Practice areas and partner credentials presentation",
+                                                                          "Direct Formspree client contact forms",
+                                                                          "Fast-loading responsive corporate layout across devices"
+                                                                      ],
+                                                         "techStack":  [
+                                                                           "HTML5",
+                                                                           "CSS3",
+                                                                           "JavaScript",
+                                                                           "Bootstrap",
+                                                                           "jQuery",
+                                                                           "Formspree"
+                                                                       ],
+                                                         "tags":  [
+                                                                      "Static Website",
+                                                                      "Freelance",
+                                                                      "Contact forms"
+                                                                  ],
+                                                         "liveUrl":  "https://elwakeellegal.com",
+                                                         "imageUrl":  "images/projects/el-wakeel.png",
+                                                         "imageAlt":  "El Wakeel Law Firm live static website showing Premier Legal Practice in Egypt and GCC",
+                                                         "isFeatured":  true,
+                                                         "status":  "live",
+                                                         "published":  true,
+                                                         "sortOrder":  4
+                                                     },
+                                                     {
+                                                         "title":  "DevERP — Offline-First .NET 8 Desktop ERP",
+                                                         "slug":  "deverp",
+                                                         "description":  "An offline-first Windows desktop ERP for invoicing, inventory, and cash flow management, built with .NET 8, WPF, Entity Framework Core, and SQLite.",
+                                                         "period":  "INDEPENDENT · 2026",
+                                                         "role":  "Independent .NET Developer",
+                                                         "architecture":  "A modular, offline-first .NET 8 WPF desktop application using MVVM, Entity Framework Core, and SQLite for local persistence. Structured with clean domain boundaries for invoicing, stock tracking, and financial reporting.",
+                                                         "problem":  "Small teams and consultants working without dependable internet access need local invoicing, inventory, and cash flow tools that stay fast and reliable completely offline.",
+                                                         "solution":  "Built a modular .NET 8 WPF desktop ERP with MVVM separation, Entity Framework Core, and local SQLite persistence covering invoicing, stock tracking, customers, and financial reporting.",
+                                                         "result":  "",
+                                                         "highlights":  [
+                                                                            "Manage invoices, stock, customers, and cash flow from a single offline-first desktop dashboard.",
+                                                                            "Track payments and expenses with local SQLite persistence via Entity Framework Core.",
+                                                                            "Modular MVVM architecture with clean separation between domain, data, and UI."
+                                                                        ],
+                                                         "features":  [
+                                                                          "Offline-first invoicing, customer, and inventory management",
+                                                                          "Payments, expenses, and cash flow tracking via local SQLite",
+                                                                          "Modular MVVM architecture separating domain, data, and UI layers"
+                                                                      ],
+                                                         "techStack":  [
+                                                                           ".NET 8",
+                                                                           "C#",
+                                                                           "WPF",
+                                                                           "Entity Framework Core",
+                                                                           "SQLite",
+                                                                           "MVVM"
+                                                                       ],
+                                                         "tags":  [
+                                                                      "Desktop",
+                                                                      "ERP",
+                                                                      "Offline-first"
+                                                                  ],
+                                                         "githubUrl":  "https://github.com/IbrahimElmasry/DevERP-WPF-DotNet",
+                                                         "imageUrl":  "images/projects/deverp-wpf.png",
+                                                         "imageAlt":  "DevERP desktop ERP interface built with .NET 8 and WPF",
+                                                         "isFeatured":  true,
+                                                         "status":  "github",
+                                                         "published":  true,
+                                                         "sortOrder":  5
+                                                     },
+                                                     {
+                                                         "title":  "Alkian Alsaamy — Marketing Agency Platform",
+                                                         "slug":  "alkian-alsaamy",
+                                                         "description":  "A live corporate web platform for Al Kian Alsaamy, a Cairo-based marketing agency, featuring service pages, portfolio showcases, and a blog.",
+                                                         "period":  "FREELANCE · 2025",
+                                                         "role":  "Freelance Web Developer",
+                                                         "architecture":  "A responsive marketing website built with HTML5, CSS3, and JavaScript. Uses reusable components, structured content, and clear calls-to-action to present services, portfolio, and articles.",
+                                                         "problem":  "Al Kian Alsaamy needed a structured digital storefront to present agency services, showcase client portfolio pieces, and publish marketing insights.",
+                                                         "solution":  "Built a responsive corporate platform with HTML5, CSS3, and JavaScript featuring reusable sections, SEO-friendly structure, portfolio showcases, and a dedicated blog.",
+                                                         "result":  "",
+                                                         "highlights":  [
+                                                                            "Present services, portfolio, and client work in a clean corporate layout.",
+                                                                            "Share insights and case studies through a dedicated blog section.",
+                                                                            "Responsive layout with clear calls-to-action and contact options."
+                                                                        ],
+                                                         "features":  [
+                                                                          "Agency service pages and structured portfolio showcase",
+                                                                          "Dedicated blog section for insights and case studies",
+                                                                          "Responsive layout with clear calls-to-action"
+                                                                      ],
+                                                         "techStack":  [
+                                                                           "HTML5",
+                                                                           "CSS3",
+                                                                           "JavaScript",
+                                                                           "SEO",
+                                                                           "Responsive Design"
+                                                                       ],
+                                                         "tags":  [
+                                                                      "Marketing",
+                                                                      "Corporate",
+                                                                      "Freelance"
+                                                                  ],
+                                                         "liveUrl":  "https://alkianalsaamy.com",
+                                                         "imageUrl":  "images/projects/alkian-alsaamy.png",
+                                                         "imageAlt":  "Alkian Alsaamy marketing agency website",
+                                                         "isFeatured":  true,
+                                                         "status":  "live",
+                                                         "published":  true,
+                                                         "sortOrder":  6
+                                                     }
+                                                 ],
+                                       "Count":  6
+                                   },
+                      "courses":  {
+                                      "value":  [
+                                                    {
+                                                        "id":  "csharp-dotnet-foundations",
+                                                        "title":  "C# \u0026 .NET Foundations",
+                                                        "titleAr":  "أساسيات C# و .NET",
+                                                        "summary":  "Core language fluency, OOP, LINQ, async/await, and clean project structure for real-world .NET development.",
+                                                        "summaryAr":  "إتقان أساسيات اللغة والبرمجة كائنية التوجه و LINQ والبرمجة غير المتزامنة وبنية المشاريع النظيفة لتطوير .NET عملي.",
+                                                        "tags":  [
+                                                                     "C#",
+                                                                     "OOP \u0026 SOLID",
+                                                                     "LINQ",
+                                                                     "Async / Await",
+                                                                     ".NET Runtime"
+                                                                 ],
+                                                        "published":  true,
+                                                        "sortOrder":  1
+                                                    },
+                                                    {
+                                                        "id":  "aspnet-core-apis-efcore",
+                                                        "title":  "ASP.NET Core APIs \u0026 EF Core",
+                                                        "titleAr":  "واجهات ASP.NET Core و EF Core",
+                                                        "summary":  "Production RESTful Web APIs, Entity Framework Core, SQL Server data modeling, authentication, and clean layered architecture.",
+                                                        "summaryAr":  "بناء واجهات برمجة تطبيقات RESTful احترافية باستخدام ASP.NET Core و Entity Framework Core و SQL Server والمصادقة والمعمارية النظيفة.",
+                                                        "tags":  [
+                                                                     "ASP.NET Core Web API",
+                                                                     "EF Core",
+                                                                     "SQL Server",
+                                                                     "JWT \u0026 Identity",
+                                                                     "Clean Architecture"
+                                                                 ],
+                                                        "published":  true,
+                                                        "sortOrder":  2
+                                                    },
+                                                    {
+                                                        "id":  "ai-assisted-development",
+                                                        "title":  "AI-Assisted Development",
+                                                        "titleAr":  "التطوير بمساعدة الذكاء الاصطناعي",
+                                                        "summary":  "Practical workflows for using AI tools responsibly across architecture, code review, testing, and debugging without sacrificing engineering rigor.",
+                                                        "summaryAr":  "سير عمل عملي لاستخدام أدوات الذكاء الاصطناعي بمسؤولية في المعمارية ومراجعة الكود والاختبار وتصحيح الأخطاء دون التنازل عن الجودة الهندسية.",
+                                                        "tags":  [
+                                                                     "Prompt Engineering",
+                                                                     "Code Review",
+                                                                     "Testing Workflows",
+                                                                     "Debugging",
+                                                                     "Engineering Judgment"
+                                                                 ],
+                                                        "published":  true,
+                                                        "sortOrder":  3
+                                                    },
+                                                    {
+                                                        "id":  "data-structures-algorithms",
+                                                        "title":  "Data Structures \u0026 Algorithms",
+                                                        "titleAr":  "هياكل البيانات والخوارزميات",
+                                                        "summary":  "Practical problem-solving foundations in C# covering complexity analysis, core data structures, graphs, trees, and interview-ready patterns.",
+                                                        "summaryAr":  "أساسيات حل المشكلات العملية بلغة C# وتشمل تحليل التعقيد وهياكل البيانات الأساسية والرسوم البيانية والأشجار وأنماط المقابلات التقنية.",
+                                                        "tags":  [
+                                                                     "Big-O Analysis",
+                                                                     "Arrays \u0026 Hash Maps",
+                                                                     "Trees \u0026 Graphs",
+                                                                     "Dynamic Programming",
+                                                                     "C# Problem Solving"
+                                                                 ],
+                                                        "published":  true,
+                                                        "sortOrder":  4
+                                                    },
+                                                    {
+                                                        "id":  "system-design",
+                                                        "title":  "System Design",
+                                                        "titleAr":  "تصميم الأنظمة",
+                                                        "summary":  "Designing dependable backend systems: database indexing, caching, background jobs, rate limiting, observability, and practical scaling trade-offs.",
+                                                        "summaryAr":  "تصميم أنظمة خلفية موثوقة تشمل فهرسة قواعد البيانات والتخزين المؤقت والمهام الخلفية وتحديد المعدل والمراقبة وموازنات التوسع العملية.",
+                                                        "tags":  [
+                                                                     "Database Scaling",
+                                                                     "Caching",
+                                                                     "Background Jobs",
+                                                                     "Rate Limiting",
+                                                                     "Reliability"
+                                                                 ],
+                                                        "published":  true,
+                                                        "sortOrder":  5
+                                                    }
+                                                ],
+                                      "Count":  5
+                                  },
+                      "experience":  {
+                                         "value":  [
+                                                       {
+                                                           "type":  "FREELANCE",
+                                                           "role":  "Freelance Web Developer",
+                                                           "company":  "Independent Clients (Rawafid Collective, El Wakeel Law Firm, Alkian Alsaamy)",
+                                                           "period":  "OCT 2024 — PRESENT",
+                                                           "location":  "Alexandria, Egypt · Remote",
+                                                           "highlights":  [
+                                                                              "Built and delivered Rawafid Collective (Oct 3, 2026), a multilingual PHP/MySQL custom CMS serving 2,000+ registered users.",
+                                                                              "Delivered live responsive websites for El Wakeel Law Firm (Oct 2024) and Alkian Alsaamy (2025)."
+                                                                          ],
+                                                           "technologies":  [
+                                                                                "PHP",
+                                                                                "MySQL",
+                                                                                "HTML5",
+                                                                                "CSS3",
+                                                                                "JavaScript",
+                                                                                "Formspree"
+                                                                            ]
+                                                       },
+                                                       {
+                                                           "type":  "TRAINING",
+                                                           "role":  "ASP.NET Development Track Intern",
+                                                           "company":  "Digital Egypt Pioneers Initiative (DEPI)",
+                                                           "period":  "OCT 2023 — JUN 2024 · 9 MONTHS",
+                                                           "location":  "Alexandria, Egypt",
+                                                           "highlights":  [
+                                                                              "Completed the 9-month ASP.NET Development Track (Oct 2023–Jun 2024) focused on backend engineering with .NET.",
+                                                                              "Team leader of 9 on the TechXpress e-commerce graduation project (graded Excellent) using ASP.NET Core MVC, EF Core, SQL Server, and Stripe."
+                                                                          ],
+                                                           "technologies":  [
+                                                                                "C#",
+                                                                                "ASP.NET Core",
+                                                                                "Web API",
+                                                                                "Entity Framework Core",
+                                                                                "SQL Server"
+                                                                            ]
+                                                       },
+                                                       {
+                                                           "type":  "EDUCATION",
+                                                           "role":  "Bachelor of Technology in Information Systems, Grade: Good",
+                                                           "company":  "Faculty of Management Technology and Information Systems, Port Said University",
+                                                           "period":  "SEP 2020 — JUN 2024",
+                                                           "location":  "Port Said, Egypt",
+                                                           "highlights":  [
+                                                                              "Bachelor of Technology in Information Systems — Grade: Good.",
+                                                                              "Team leader of 7 on the graduation project: E-Learning Platform Powered With AI Chat Bot (graded Excellent)."
+                                                                          ],
+                                                           "technologies":  [
+                                                                                "Information Systems",
+                                                                                "ASP.NET Core",
+                                                                                "SQL Server"
+                                                                            ]
+                                                       }
+                                                   ],
+                                         "Count":  3
+                                     },
+                      "skills":  {
+                                     "value":  [
+                                                   {
+                                                       "category":  "Backend",
+                                                       "name":  "C#",
+                                                       "published":  true,
+                                                       "sortOrder":  1
+                                                   },
+                                                   {
+                                                       "category":  "Backend",
+                                                       "name":  "ASP.NET Core MVC",
+                                                       "published":  true,
+                                                       "sortOrder":  2
+                                                   },
+                                                   {
+                                                       "category":  "Backend",
+                                                       "name":  "ASP.NET Core Web API",
+                                                       "published":  true,
+                                                       "sortOrder":  3
+                                                   },
+                                                   {
+                                                       "category":  "Backend",
+                                                       "name":  "RESTful APIs",
+                                                       "published":  true,
+                                                       "sortOrder":  4
+                                                   },
+                                                   {
+                                                       "category":  "Backend",
+                                                       "name":  "Entity Framework Core",
+                                                       "published":  true,
+                                                       "sortOrder":  5
+                                                   },
+                                                   {
+                                                       "category":  "Backend",
+                                                       "name":  "ASP.NET Identity",
+                                                       "published":  true,
+                                                       "sortOrder":  6
+                                                   },
+                                                   {
+                                                       "category":  "Backend",
+                                                       "name":  "JWT",
+                                                       "published":  true,
+                                                       "sortOrder":  7
+                                                   },
+                                                   {
+                                                       "category":  "Backend",
+                                                       "name":  "Clean Architecture",
+                                                       "published":  true,
+                                                       "sortOrder":  8
+                                                   },
+                                                   {
+                                                       "category":  "Backend",
+                                                       "name":  "SOLID Principles",
+                                                       "published":  true,
+                                                       "sortOrder":  9
+                                                   },
+                                                   {
+                                                       "category":  "Backend",
+                                                       "name":  "OOP \u0026 Design Patterns",
+                                                       "published":  true,
+                                                       "sortOrder":  10
+                                                   },
+                                                   {
+                                                       "category":  "Database",
+                                                       "name":  "Microsoft SQL Server",
+                                                       "published":  true,
+                                                       "sortOrder":  11
+                                                   },
+                                                   {
+                                                       "category":  "Database",
+                                                       "name":  "Transact-SQL",
+                                                       "published":  true,
+                                                       "sortOrder":  12
+                                                   },
+                                                   {
+                                                       "category":  "Database",
+                                                       "name":  "SQL Server Management Studio",
+                                                       "published":  true,
+                                                       "sortOrder":  13
+                                                   },
+                                                   {
+                                                       "category":  "Database",
+                                                       "name":  "SQLite",
+                                                       "published":  true,
+                                                       "sortOrder":  14
+                                                   },
+                                                   {
+                                                       "category":  "Tools",
+                                                       "name":  "Git",
+                                                       "published":  true,
+                                                       "sortOrder":  15
+                                                   },
+                                                   {
+                                                       "category":  "Tools",
+                                                       "name":  "GitHub",
+                                                       "published":  true,
+                                                       "sortOrder":  16
+                                                   },
+                                                   {
+                                                       "category":  "Tools",
+                                                       "name":  "Visual Studio",
+                                                       "published":  true,
+                                                       "sortOrder":  17
+                                                   },
+                                                   {
+                                                       "category":  "Tools",
+                                                       "name":  "VS Code",
+                                                       "published":  true,
+                                                       "sortOrder":  18
+                                                   },
+                                                   {
+                                                       "category":  "Tools",
+                                                       "name":  "HTML5 \u0026 CSS3",
+                                                       "published":  true,
+                                                       "sortOrder":  19
+                                                   },
+                                                   {
+                                                       "category":  "Tools",
+                                                       "name":  "JavaScript",
+                                                       "published":  true,
+                                                       "sortOrder":  20
+                                                   }
+                                               ],
+                                     "Count":  20
+                                 },
+                      "services":  {
+                                       "value":  [
+                                                     {
+                                                         "title":  "ASP.NET Core Web Applications",
+                                                         "description":  "Full-stack web applications built with ASP.NET Core MVC, Razor views, and Microsoft SQL Server, structured with clean architecture principles and maintainable code.",
+                                                         "capabilities":  [
+                                                                              "Layered MVC architecture and separation of concerns",
+                                                                              "User authentication and role management via ASP.NET Identity",
+                                                                              "Relational data modeling with Entity Framework Core",
+                                                                              "Responsive, accessible UI with Bootstrap and modern CSS"
+                                                                          ],
+                                                         "projectSlug":  "tech-xpress",
+                                                         "projectTitle":  "Tech Xpress",
+                                                         "icon":  "✦",
+                                                         "published":  true,
+                                                         "sortOrder":  1
+                                                     },
+                                                     {
+                                                         "title":  "RESTful APIs \u0026 Backend Architecture",
+                                                         "description":  "Secure, efficient backend web APIs built with C# and ASP.NET Core, engineered for reliable data flow and clear integration with client applications.",
+                                                         "capabilities":  [
+                                                                              "Repository and Unit of Work design patterns",
+                                                                              "Structured JSON endpoints with model validation",
+                                                                              "SQL Server database queries and Transact-SQL procedures",
+                                                                              "Error handling, logging, and environment configuration"
+                                                                          ],
+                                                         "projectSlug":  "ai-elearning-platform",
+                                                         "projectTitle":  "AI E-Learning Platform",
+                                                         "icon":  "⌁",
+                                                         "published":  true,
+                                                         "sortOrder":  2
+                                                     },
+                                                     {
+                                                         "title":  "E-Commerce \u0026 Business Workflows",
+                                                         "description":  "Practical e-commerce platforms and business management features designed to support smooth user journeys, product discovery, and transactions.",
+                                                         "capabilities":  [
+                                                                              "Product catalog navigation, filtering, and search",
+                                                                              "Shopping cart management and checkout workflows",
+                                                                              "Stripe payment gateway integration",
+                                                                              "Administrative tools for product and category management"
+                                                                          ],
+                                                         "projectSlug":  "tech-xpress",
+                                                         "projectTitle":  "Tech Xpress",
+                                                         "icon":  "↗",
+                                                         "published":  true,
+                                                         "sortOrder":  3
+                                                     },
+                                                     {
+                                                         "title":  "Responsive Web Platforms \u0026 CMS Solutions",
+                                                         "description":  "Cross-device web platforms, multilingual content systems, and professional client websites with solid front-end foundations and clear communication paths.",
+                                                         "capabilities":  [
+                                                                              "Multilingual website architecture and dynamic category filtering",
+                                                                              "Administrative content publishing and community hubs",
+                                                                              "Contact integrations with Formspree and direct communication channels",
+                                                                              "Mobile-first responsive design and cross-browser consistency"
+                                                                          ],
+                                                         "projectSlug":  "rawafid",
+                                                         "projectTitle":  "Rawafid",
+                                                         "icon":  "✳",
+                                                         "published":  true,
+                                                         "sortOrder":  4
+                                                     }
+                                                 ],
+                                       "Count":  4
+                                   },
+                      "faqs":  {
+                                   "value":  [
+                                                 {
+                                                     "question":  "What types of applications and systems do you build?",
+                                                     "answer":  "I specialize in ASP.NET Core web applications, RESTful APIs, relational database backends with SQL Server, e-commerce storefronts with payment checkout, and responsive web platforms. My work ranges from complete web systems like Tech Xpress and the AI E-Learning platform to client CMS solutions like Rawafid.",
+                                                     "category":  "Expertise"
+                                                 },
+                                                 {
+                                                     "question":  "What is your primary technology stack?",
+                                                     "answer":  "My primary stack centers on C#, .NET 8, ASP.NET Core (MVC \u0026 Web API), Entity Framework Core, and Microsoft SQL Server. On the frontend, I build responsive user interfaces with HTML5, CSS3, JavaScript, Bootstrap, jQuery..",
+                                                     "category":  "Tech Stack"
+                                                 },
+                                                 {
+                                                     "question":  "What kinds of roles or collaborations are you open to?",
+                                                     "answer":  "I am open to full-time junior ASP.NET Core developer roles, contract engagements, and selective freelance projects. I am based in Alexandria, Egypt and available for remote positions, local opportunities, or relocation.",
+                                                     "category":  "Availability"
+                                                 },
+                                                 {
+                                                     "question":  "Can you work with existing databases or legacy systems?",
+                                                     "answer":  "Yes. My technical background includes hands-on hardware/software troubleshooting at Multi-Computer Service, writing Transact-SQL queries, and structuring Entity Framework Core models over existing schemas. I can analyze existing codebases and build new features or modernizations safely.",
+                                                     "category":  "Engineering"
+                                                 },
+                                                 {
+                                                     "question":  "How do we get started or discuss an opportunity?",
+                                                     "answer":  "You can reach out directly via email at contact@ibrahimtarek.dev, call or WhatsApp at +201019804919, or send a message through the contact form on this site. If calendar booking is enabled, you can also schedule a discussion through the Book a Call page.",
+                                                     "category":  "Communication"
+                                                 }
+                                             ],
+                                   "Count":  5
+                               },
+                      "process":  {
+                                      "value":  [
+                                                    {
+                                                        "stepNumber":  "01",
+                                                        "title":  "Understand \u0026 Scope",
+                                                        "summary":  "Clarifying the core problem, user expectations, and functional requirements before writing any code.",
+                                                        "detail":  "Review requirements, identify edge cases, define data models, and align on deliverables and tech stack constraints."
+                                                    },
+                                                    {
+                                                        "stepNumber":  "02",
+                                                        "title":  "Architecture \u0026 Schema Design",
+                                                        "summary":  "Structuring database relationships and application layers for reliability and future maintainability.",
+                                                        "detail":  "Design relational tables in SQL Server, establish Entity Framework Core mappings, and organize projects into clear domain, data, and presentation layers."
+                                                    },
+                                                    {
+                                                        "stepNumber":  "03",
+                                                        "title":  "Build \u0026 Implement",
+                                                        "summary":  "Developing type-safe C# backend logic, secure endpoints, and responsive user interfaces.",
+                                                        "detail":  "Implement controllers, business services, authentication flows with ASP.NET Identity, and accessible front-end views using Bootstrap and JavaScript."
+                                                    },
+                                                    {
+                                                        "stepNumber":  "04",
+                                                        "title":  "Test \u0026 Refine",
+                                                        "summary":  "Validating behavior across typical and edge cases to ensure dependable operation.",
+                                                        "detail":  "Test business logic, verify database migrations and transactional operations, check mobile responsiveness, and polish input validation."
+                                                    },
+                                                    {
+                                                        "stepNumber":  "05",
+                                                        "title":  "Deliver \u0026 Document",
+                                                        "summary":  "Handing over working software with clear configuration instructions and readable code structure.",
+                                                        "detail":  "Provide clean Git history, document setup and environment settings, and ensure straightforward deployment."
+                                                    }
+                                                ],
+                                      "Count":  5
+                                  },
+                      "testimonials":  {
+                                           "value":  [
+                                                         {
+                                                             "Author":  "Dr. Fifi Farouk",
+                                                             "Role":  "Graduation Project Supervisor \u0026 Faculty Instructor",
+                                                             "Company":  "Faculty of Management Technology \u0026 Information Systems",
+                                                             "Relationship":  "Academic Supervisor",
+                                                             "Project":  "AI-Powered E-Learning Platform (Graduation Project — Excellent)",
+                                                             "SkillHighlight":  "ASP.NET Core · System Architecture · AI Integration",
+                                                             "Quote":  "Ibrahim demonstrated strong technical maturity while architecting the AI-Powered E-Learning Platform. His command of ASP.NET Core, database design, and dedication to clean code produced a standout system in our department.",
+                                                             "Date":  "2024",
+                                                             "AvatarUrl":  "",
+                                                             "Published":  true,
+                                                             "SortOrder":  1
+                                                         },
+                                                         {
+                                                             "Author":  "Eng. Mohamed Abdullah",
+                                                             "Role":  "Lead ASP.NET Track Instructor \u0026 Senior Software Engineer",
+                                                             "Company":  "Digital Egypt Pioneers Initiative (DEPI)",
+                                                             "Relationship":  "DEPI Track Instructor",
+                                                             "Project":  "DEPI 9-Month Intensive .NET Track",
+                                                             "SkillHighlight":  "Clean Architecture · SQL Optimization · RESTful APIs",
+                                                             "Quote":  "Throughout the 9-month DEPI ASP.NET Core track, Ibrahim stood out for his analytical mindset and rigor—crafting resilient Web APIs, applying Clean Architecture, and designing optimized SQL queries.",
+                                                             "Date":  "2024",
+                                                             "AvatarUrl":  "",
+                                                             "Published":  true,
+                                                             "SortOrder":  2
+                                                         },
+                                                         {
+                                                             "Author":  "Mr. Abdullah El-Wakeel",
+                                                             "Role":  "Managing Partner \u0026 Founder",
+                                                             "Company":  "El-Wakeel Legal Firm",
+                                                             "Relationship":  "Client \u0026 Firm Owner",
+                                                             "Project":  "El-Wakeel Legal Firm Website",
+                                                             "SkillHighlight":  "Responsive Web · Brand Execution · Dependability",
+                                                             "Quote":  "Collaborating with Ibrahim was seamless. He translated our firm\u0027s identity into a fast, clean digital presence, and his responsiveness and on-time delivery made him a trusted partner.",
+                                                             "Date":  "2024",
+                                                             "AvatarUrl":  "",
+                                                             "Published":  true,
+                                                             "SortOrder":  3
+                                                         },
+                                                         {
+                                                             "Author":  "Mrs. Rania Elsayed",
+                                                             "Role":  "Product \u0026 Operations Lead",
+                                                             "Company":  "Rawafid Collective",
+                                                             "Relationship":  "Client \u0026 Project Lead",
+                                                             "Project":  "Rawafid Collective Platform",
+                                                             "SkillHighlight":  "PHP · MySQL · Custom CMS",
+                                                             "Quote":  "From database modeling to responsive page rendering, Ibrahim delivered an intuitive, reliable custom CMS platform that our users and stakeholders love. Highly dependable and proactive.",
+                                                             "Date":  "2026",
+                                                             "AvatarUrl":  "",
+                                                             "Published":  true,
+                                                             "SortOrder":  4
+                                                         }
+                                                     ],
+                                           "Count":  4
+                                       },
+                      "certificates":  {
+                                           "value":  [
+                                                         {
+                                                             "Id":  "depi-aspnet",
+                                                             "Title":  "ASP.NET Core Development Track (9-Month Specialization)",
+                                                             "Issuer":  "Digital Egypt Pioneers Initiative (DEPI) · MCIT",
+                                                             "IssuerCode":  "depi",
+                                                             "Category":  ".NET \u0026 Architecture",
+                                                             "IssueDate":  "Oct 2023 — Jun 2024",
+                                                             "CredentialId":  "",
+                                                             "VerificationUrl":  "",
+                                                             "SecondaryVerificationUrl":  "",
+                                                             "PdfUrl":  "",
+                                                             "Description":  "Government-sponsored 9-month intensive training program by the Ministry of Communications and Information Technology (MCIT), focusing on ASP.NET Core, Clean Architecture, and SQL Server.",
+                                                             "Skills":  [
+                                                                            "ASP.NET Core Web API",
+                                                                            "Clean Architecture",
+                                                                            "RESTful APIs",
+                                                                            "SQL Server",
+                                                                            "C#"
+                                                                        ],
+                                                             "Featured":  true
+                                                         },
+                                                         {
+                                                             "Id":  "udemy-dotnet-shopping-cart",
+                                                             "Title":  "Build a Shopping Cart Using .NET Core from Scratch",
+                                                             "Issuer":  "Udemy · Mohamed Assem",
+                                                             "IssuerCode":  "udemy",
+                                                             "Category":  ".NET \u0026 Architecture",
+                                                             "IssueDate":  "Oct 11, 2024",
+                                                             "CredentialId":  "UC-a4e382dc-1001-435f-b890-f8b9ce072483",
+                                                             "VerificationUrl":  "https://ude.my/UC-a4e382dc-1001-435f-b890-f8b9ce072483",
+                                                             "SecondaryVerificationUrl":  "",
+                                                             "PdfUrl":  "certificates/udemy-dotnet-shopping-cart.pdf",
+                                                             "Description":  "Practical 12-hour engineering course on designing and implementing an e-commerce shopping cart system with .NET Core, EF Core, and SQL Server.",
+                                                             "Skills":  [
+                                                                            ".NET Core",
+                                                                            "ASP.NET Core MVC",
+                                                                            "C#",
+                                                                            "Entity Framework Core",
+                                                                            "SQL Server"
+                                                                        ],
+                                                             "Featured":  true
+                                                         }
+                                                     ],
+                                           "Count":  2
+                                       },
+                      "devcare-pricing":  {
+                                              "devCareQuarterly":  90,
+                                              "devCareAnnual":  300,
+                                              "devCarePlusQuarterly":  120,
+                                              "devCarePlusAnnual":  400,
+                                              "packages":  [
+                                                               {
+                                                                   "id":  "devcare-quarterly",
+                                                                   "name":  "DevCare Quarterly",
+                                                                   "nameAr":  "DevCare ربع سنوي",
+                                                                   "tier":  "DevCare",
+                                                                   "billingCycle":  "Quarterly",
+                                                                   "price":  90,
+                                                                   "monthlyEquivalent":  "$30/mo",
+                                                                   "savingsText":  "",
+                                                                   "savingsTextAr":  "",
+                                                                   "badge":  "",
+                                                                   "badgeAr":  "",
+                                                                   "imageUrl":  "images/services/devcare.svg",
+                                                                   "highlights":  [
+                                                                                      "Runtime \u0026 dependency updates",
+                                                                                      "Security patching \u0026 monitoring",
+                                                                                      "Database backups \u0026 restore checks",
+                                                                                      "Performance checks \u0026 uptime monitoring",
+                                                                                      "No contracts — cancel anytime"
+                                                                                  ],
+                                                                   "highlightsAr":  [
+                                                                                        "تحديثات بيئة التشغيل والمكتبات",
+                                                                                        "تحديثات الأمان والمراقبة المستمرة",
+                                                                                        "النسخ الاحتياطي لقاعدة البيانات وفحص الاستعادة",
+                                                                                        "فحوصات الأداء ومراقبة وقت التشغيل",
+                                                                                        "بدون عقود طويلة — إلغاء في أي وقت"
+                                                                                    ],
+                                                                   "published":  true,
+                                                                   "sortOrder":  1
+                                                               },
+                                                               {
+                                                                   "id":  "devcare-annual",
+                                                                   "name":  "DevCare Annual",
+                                                                   "nameAr":  "DevCare سنوي",
+                                                                   "tier":  "DevCare",
+                                                                   "billingCycle":  "Annual",
+                                                                   "price":  300,
+                                                                   "monthlyEquivalent":  "$25/mo",
+                                                                   "savingsText":  "Saves 2 months ($60)",
+                                                                   "savingsTextAr":  "وفر شهرين ($60)",
+                                                                   "badge":  "Best Value · Saves 2 months",
+                                                                   "badgeAr":  "أفضل قيمة · وفر شهرين",
+                                                                   "imageUrl":  "images/services/devcare.svg",
+                                                                   "highlights":  [
+                                                                                      "Everything in DevCare Quarterly",
+                                                                                      "2 months free compared to quarterly billing",
+                                                                                      "Scheduled updates, backups \u0026 restore checks",
+                                                                                      "Uptime monitoring \u0026 priority issue handling",
+                                                                                      "No lock-in — cancel anytime"
+                                                                                  ],
+                                                                   "highlightsAr":  [
+                                                                                        "كل مزايا DevCare ربع السنوية",
+                                                                                        "شهران مجاناً مقارنة بالاشتراك الربع سنوي",
+                                                                                        "تحديثات مجدولة ونسخ احتياطي وفحص الاستعادة",
+                                                                                        "مراقبة وقت التشغيل وأولوية معالجة الأعطال",
+                                                                                        "بدون التزام طويل — إلغاء في أي وقت"
+                                                                                    ],
+                                                                   "published":  true,
+                                                                   "sortOrder":  2
+                                                               },
+                                                               {
+                                                                   "id":  "devcare-plus-quarterly",
+                                                                   "name":  "DevCare Plus Quarterly",
+                                                                   "nameAr":  "DevCare Plus ربع سنوي",
+                                                                   "tier":  "DevCare Plus",
+                                                                   "billingCycle":  "Quarterly",
+                                                                   "price":  120,
+                                                                   "monthlyEquivalent":  "$40/mo",
+                                                                   "savingsText":  "",
+                                                                   "savingsTextAr":  "",
+                                                                   "badge":  "Plus Extras",
+                                                                   "badgeAr":  "مزايا Plus",
+                                                                   "imageUrl":  "images/services/devcare-plus.svg",
+                                                                   "highlights":  [
+                                                                                      "Everything in DevCare",
+                                                                                      "Weekly database backups",
+                                                                                      "Monthly performance report",
+                                                                                      "Priority WhatsApp support within 12 hours",
+                                                                                      "No contracts — cancel anytime"
+                                                                                  ],
+                                                                   "highlightsAr":  [
+                                                                                        "كل مزايا DevCare الأساسية",
+                                                                                        "نسخ احتياطي أسبوعي لقاعدة البيانات",
+                                                                                        "تقرير أداء شهري مفصل",
+                                                                                        "دعم واتساب بأولوية خلال 12 ساعة",
+                                                                                        "بدون عقود طويلة — إلغاء في أي وقت"
+                                                                                    ],
+                                                                   "published":  true,
+                                                                   "sortOrder":  3
+                                                               },
+                                                               {
+                                                                   "id":  "devcare-plus-annual",
+                                                                   "name":  "DevCare Plus Annual",
+                                                                   "nameAr":  "DevCare Plus سنوي",
+                                                                   "tier":  "DevCare Plus",
+                                                                   "billingCycle":  "Annual",
+                                                                   "price":  400,
+                                                                   "monthlyEquivalent":  "$33.33/mo",
+                                                                   "savingsText":  "Saves 2 months ($80)",
+                                                                   "savingsTextAr":  "وفر شهرين ($80)",
+                                                                   "badge":  "Best Value · Saves 2 months",
+                                                                   "badgeAr":  "أفضل قيمة · وفر شهرين",
+                                                                   "imageUrl":  "images/services/devcare-plus.svg",
+                                                                   "highlights":  [
+                                                                                      "Everything in DevCare Plus Quarterly",
+                                                                                      "2 months free compared to quarterly billing",
+                                                                                      "Weekly database backups \u0026 restore checks",
+                                                                                      "Monthly performance report",
+                                                                                      "Priority WhatsApp support within 12 hours"
+                                                                                  ],
+                                                                   "highlightsAr":  [
+                                                                                        "كل مزايا DevCare Plus ربع السنوية",
+                                                                                        "شهران مجاناً مقارنة بالاشتراك الربع سنوي",
+                                                                                        "نسخ احتياطي أسبوعي وفحص استعادة",
+                                                                                        "تقرير أداء شهري مفصل",
+                                                                                        "دعم واتساب بأولوية خلال 12 ساعة"
+                                                                                    ],
+                                                                   "published":  true,
+                                                                   "sortOrder":  4
+                                                               }
+                                                           ]
+                                          },
+                      "articles-index":  {
+                                             "value":  [
+                                                           {
+                                                               "slug":  "deverp-wal",
+                                                               "file":  "deverp-wal.md",
+                                                               "title":  "Building DevERP: Designing an Offline-First Desktop ERP with SQLite WAL Mode",
+                                                               "date":  "2026-08-01",
+                                                               "category":  "ARCHITECTURE \u0026 DATABASE",
+                                                               "description":  "Why we chose SQLite over cloud databases for software consultant cash flow tracking, and how PRAGMA journal_mode = WAL eliminates lock contention.",
+                                                               "cover":  "",
+                                                               "readingTime":  "6 min read",
+                                                               "draft":  false
+                                                           },
+                                                           {
+                                                               "slug":  "efcore-tuning",
+                                                               "file":  "efcore-tuning.md",
+                                                               "title":  "EF Core Query Optimization: Taming N+1 Queries and Split Queries in Production",
+                                                               "date":  "2026-07-01",
+                                                               "category":  "PERFORMANCE TUNING",
+                                                               "description":  "How Cartesian explosions occur with multi-level includes, and how AsSplitQuery() combined with lean projection DTOs drops latency by 70%.",
+                                                               "cover":  "",
+                                                               "readingTime":  "8 min read",
+                                                               "draft":  false
+                                                           },
+                                                           {
+                                                               "slug":  "clean-architecture",
+                                                               "file":  "clean-architecture.md",
+                                                               "title":  "Clean Architecture in .NET 8: Practical Separation vs Over-Engineering",
+                                                               "date":  "2026-05-01",
+                                                               "category":  "SYSTEM DESIGN",
+                                                               "description":  "How to apply Uncle Bob\u0027s Clean Architecture and CQRS without drowning in boilerplate interfaces and redundant mapping layers.",
+                                                               "cover":  "",
+                                                               "readingTime":  "7 min read",
+                                                               "draft":  false
+                                                           }
+                                                       ],
+                                             "Count":  3
+                                         },
+                      "article-deverp-wal":  "---\r\ntitle: \"Building DevERP: Designing an Offline-First Desktop ERP with SQLite WAL Mode\"\r\nslug: \"deverp-wal\"\r\ndate: \"2026-08-01\"\r\ncategory: \"ARCHITECTURE \u0026 DATABASE\"\r\ndescription: \"Why we chose SQLite over cloud databases for software consultant cash flow tracking, and how PRAGMA journal_mode = WAL eliminates lock contention.\"\r\ncover: \"\"\r\nreadingTime: \"6 min read\"\r\ndraft: false\r\n---\r\n\r\nSoftware consultants and freelance engineers frequently handle sensitive multi-currency bank wires, deliverables, and invoices across varying internet reliability. When engineering **DevERP PRO**, we chose an unapologetically offline-first philosophy: 100% data sovereignty, zero cloud database dependencies, and sub-millisecond local queries.\r\n\r\n## The Problem with Traditional Desktop Database Locking\r\n\r\nBy default, SQLite uses a rollback journal for atomic commits. This operates by acquiring an exclusive lock on the database file whenever a write occurs. On a Windows desktop with active WPF UI data binding, running a background batch import or generating a 30-day runway cash flow report while simultaneously creating an invoice caused visible 200–500ms dispatcher stutters.\r\n\r\n## The Solution: Write-Ahead Logging (WAL)\r\n\r\nIn WAL mode, changes are written to a separate `.db-wal` file rather than overwriting the original database file. Readers never wait for writers, and writers never wait for readers.\r\n\r\n```csharp\r\n// DevErpDbContext.cs - SQLite Initialization\r\nprotected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)\r\n{\r\n    var connection = new SqliteConnection(connectionString);\r\n    connection.Open();\r\n\r\n    using var command = connection.CreateCommand();\r\n    command.CommandText = @\"\r\n        PRAGMA journal_mode = WAL;\r\n        PRAGMA synchronous = NORMAL;\r\n        PRAGMA temp_store = MEMORY;\r\n        PRAGMA mmap_size = 268435456;\r\n    \";\r\n    command.ExecuteNonQuery();\r\n    optionsBuilder.UseSqlite(connection);\r\n}\r\n```\r\n\r\n## Key Production Takeaways\r\n\r\n- **Concurrent Read/Write:** Financial forecasting calculations run in the background without freezing user input in WPF.\r\n- **Instant Crash Recovery:** If the desktop app terminates abruptly during a power outage, the uncommitted WAL transactions rollback cleanly on next launch.\r\n- **Portability:** A complete encrypted snapshot of the user\u0027s business can be exported as a single file and restored anywhere in seconds.\r\n",
+                      "article-efcore-tuning":  "---\r\ntitle: \"EF Core Query Optimization: Taming N+1 Queries and Split Queries in Production\"\r\nslug: \"efcore-tuning\"\r\ndate: \"2026-07-01\"\r\ncategory: \"PERFORMANCE TUNING\"\r\ndescription: \"How Cartesian explosions occur with multi-level includes, and how AsSplitQuery() combined with lean projection DTOs drops latency by 70%.\"\r\ncover: \"\"\r\nreadingTime: \"8 min read\"\r\ndraft: false\r\n---\r\n\r\nEntity Framework Core is the gold standard ORM in the .NET ecosystem, but naïve usage can degrade database throughput. When profiling e-commerce endpoints in **Tech Xpress**, two common query antipatterns emerged: Cartesian multiplication and accidental entity tracking.\r\n\r\n## 1. The Cartesian Explosion Problem\r\n\r\nWhen you write an eager loading query with multiple collections, EF Core executes a single SQL query with multiple `LEFT JOIN` clauses, duplicating header columns across dozens or hundreds of result rows.\r\n\r\n```csharp\r\n// Optimized: Clean split queries without row duplication\r\nvar orderDto = await db.Orders\r\n    .AsNoTracking()\r\n    .AsSplitQuery()\r\n    .Where(o =\u003e o.Id == id)\r\n    .Select(o =\u003e new OrderSummaryDto(\r\n        o.Id,\r\n        o.TotalAmount,\r\n        o.Status,\r\n        o.Items.Select(i =\u003e new OrderItemDto(i.ProductId, i.Quantity, i.UnitPrice)).ToList()\r\n    ))\r\n    .FirstOrDefaultAsync();\r\n```\r\n\r\n## Benchmark Results\r\n\r\nIn our Tech Xpress catalog tests with 5,000 order history records, split queries and projection DTOs reduced data transfer from **4.8 MB down to 420 KB** and reduced response time from **185 ms down to 24 ms**.\r\n",
+                      "article-clean-architecture":  "---\r\ntitle: \"Clean Architecture in .NET 8: Practical Separation vs Over-Engineering\"\r\nslug: \"clean-architecture\"\r\ndate: \"2026-05-01\"\r\ncategory: \"SYSTEM DESIGN\"\r\ndescription: \"How to apply Uncle Bob\u0027s Clean Architecture and CQRS without drowning in boilerplate interfaces and redundant mapping layers.\"\r\ncover: \"\"\r\nreadingTime: \"7 min read\"\r\ndraft: false\r\n---\r\n\r\nClean Architecture is frequently celebrated, yet frequently misunderstood. Developers often create 15 separate projects with redundant DTO-to-Domain-to-ViewModel mappers for a straightforward CRUD feature. Here is how I structure clean, pragmatic solutions.\r\n\r\n## The Four Core Tiers\r\n\r\n1. **Core / Domain:** Entities, Value Objects, and Domain Exceptions. Zero dependencies on ASP.NET Core, EF Core, or third-party packages.\r\n2. **Application:** Commands, Queries, Validators, and Interfaces. This layer declares *what* needs to happen using MediatR and FluentValidation.\r\n3. **Infrastructure:** Implementations of persistence, external payment gateways (Stripe), email providers, and system clock.\r\n4. **API / Presentation:** Controllers or Minimal API endpoints that map incoming HTTP requests into Application commands.\r\n\r\n## The Vertical Slice Compromise\r\n\r\nInstead of spreading a single feature across 6 folders, group features into cohesive vertical slices within Application:\r\n\r\n```text\r\nFeatures/\r\n└── Invoices/\r\n    ├── CreateInvoiceCommand.cs\r\n    ├── CreateInvoiceValidator.cs\r\n    ├── CreateInvoiceHandler.cs\r\n    └── InvoiceCreatedEvent.cs\r\n```\r\n\r\nThis allows rapid navigation, isolated unit testing, and confidence that modifications to invoice creation cannot unintentionally alter user authentication logic.\r\n"
+                  }
+}

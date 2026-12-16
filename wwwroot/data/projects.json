@@ -4,11 +4,20 @@
     "slug": "rawafid",
     "description": "A multilingual PHP/MySQL custom CMS platform for community programs, articles, and events, delivered 3 October 2026, serving 2,000+ registered users.",
     "period": "FREELANCE · DELIVERED OCT 3, 2026",
+    "role": "Freelance Full-Stack & Backend Developer",
     "architecture": "A PHP/MySQL custom CMS platform with separate public pages and an admin area. The site organizes community programs, projects, articles, and events for 2,000+ registered users; CSS and JavaScript support the responsive, multilingual experience.",
+    "problem": "Rawafid Collective needed a multilingual platform to organize community programs, projects, articles, and events while letting staff publish updates and manage registered members from one dedicated admin area.",
+    "solution": "Built a custom PHP and MySQL CMS separating the responsive multilingual public portal from a structured admin dashboard for content publishing and member management.",
+    "result": "Delivered live on 3 October 2026 and serves 2,000+ registered users across multilingual community pages.",
     "highlights": [
       "Organize community programs, projects, articles, and events across an easy-to-manage multilingual platform.",
       "Serve 2,000+ registered users with a responsive, multilingual experience.",
       "Manage site content and 2,000+ registered users through the admin area."
+    ],
+    "features": [
+      "Multilingual public portal for programs, projects, articles, and events",
+      "Dedicated admin area for content publishing and user management",
+      "Responsive layout tailored for desktop and mobile visitors"
     ],
     "techStack": ["PHP", "MySQL", "CSS", "JavaScript"],
     "tags": ["Custom CMS", "Freelance", "Multilingual"],
@@ -16,18 +25,30 @@
     "imageUrl": "images/projects/rawafid.png",
     "imageAlt": "Rawafid Collective website showing a community platform with articles and events",
     "isFeatured": true,
-    "status": "live"
+    "status": "live",
+    "published": true,
+    "sortOrder": 1
   },
   {
     "title": "TechXpress",
     "slug": "tech-xpress",
     "description": "An electronics e-commerce platform built with ASP.NET Core MVC, EF Core, SQL Server, and Stripe checkout (DEPI graduation project, graded Excellent, team leader of 9).",
     "period": "DEPI GRADUATION PROJECT · OCT 2023–JUN 2024 · GRADED EXCELLENT",
+    "role": "Team Leader (Team of 9) & Backend Developer",
     "architecture": "A full e-commerce application built with ASP.NET Core MVC, Entity Framework Core, and SQL Server. It integrates Stripe API for secure payments and includes ASP.NET Identity authentication and role-based access.",
+    "problem": "Building a maintainable electronics store requires structured catalog browsing, role-based store administration, authenticated order workflows, and secure payment processing without tightly coupled data access.",
+    "solution": "Architected an ASP.NET Core MVC e-commerce platform backed by Entity Framework Core and SQL Server, implementing the repository pattern, ASP.NET Identity role-based access, and Stripe API checkout.",
+    "result": "Delivered as the DEPI ASP.NET Core graduation project (Oct 2023–Jun 2024), graded Excellent while leading a team of 9 developers.",
     "highlights": [
       "Browse products and manage orders with authentication and role-based access.",
       "Pay securely online through Stripe API integration.",
       "Designed with clean architecture, repository pattern, and maintainable code."
+    ],
+    "features": [
+      "Product catalog browsing, filtering, and order management",
+      "ASP.NET Identity authentication and role-based access control",
+      "Stripe API online checkout integration",
+      "Layered clean architecture with repository pattern"
     ],
     "techStack": ["ASP.NET Core MVC", "Entity Framework Core", "SQL Server", "Stripe API", "C#"],
     "tags": ["E-commerce", "Stripe", "DEPI"],
@@ -35,18 +56,30 @@
     "imageUrl": "images/projects/tech-xpress.png",
     "imageAlt": "Tech Xpress electronics store homepage",
     "isFeatured": true,
-    "status": "github"
+    "status": "github",
+    "published": true,
+    "sortOrder": 2
   },
   {
     "title": "E-Learning Platform with AI Chatbot",
     "slug": "ai-elearning-platform",
     "description": "University graduation project (graded Excellent, team leader of 7) helping students learn online with courses, progress tracking, and an integrated AI chatbot.",
     "period": "UNIVERSITY GRADUATION PROJECT · JUN 2024 · GRADED EXCELLENT",
+    "role": "Team Leader (Team of 7) & Backend Developer",
     "architecture": "Built with ASP.NET Core and MVC, using Identity for authentication and SQL Server for data storage. The platform supports course creation, enrollment, assessments, and an integrated AI chatbot for student support.",
+    "problem": "Students studying online needed one cohesive platform to follow courses, take assessments, and get immediate answers to learning questions while instructors tracked progress.",
+    "solution": "Built an ASP.NET Core MVC application with SQL Server and ASP.NET Identity supporting course authoring, enrollment, assessments, progress dashboards, and an integrated AI chatbot.",
+    "result": "Completed as the Port Said University graduation project (Jun 2024), graded Excellent while leading a team of 7.",
     "highlights": [
       "Create and manage courses, lessons, and assessments in one place.",
       "Track student progress and performance with a clean dashboard.",
       "Get instant answers and learning support from the built-in AI chatbot."
+    ],
+    "features": [
+      "Course, lesson, and assessment management",
+      "Student enrollment and progress tracking dashboard",
+      "Integrated AI chatbot for instant student learning support",
+      "ASP.NET Identity role-based access for students and instructors"
     ],
     "techStack": ["ASP.NET Core", "MVC", "Identity", "SQL Server", "AI Chatbot", "C#"],
     "tags": ["Graduation Project", "E-Learning", "AI"],
@@ -54,18 +87,29 @@
     "imageUrl": "images/projects/elearning.png",
     "imageAlt": "E-learning platform with courses and AI chatbot",
     "isFeatured": true,
-    "status": "github"
+    "status": "github",
+    "published": true,
+    "sortOrder": 3
   },
   {
     "title": "El Wakeel Law Firm Website",
     "slug": "el-wakeel-law-firm",
     "description": "A live responsive website for El Wakeel Law Firm (Egypt & GCC), showcasing practice areas, partner credentials, and direct Formspree contact.",
     "period": "FREELANCE · OCT 2024",
+    "role": "Freelance Web Developer",
     "architecture": "A static, responsive front-end corporate website built with HTML5, CSS3, Bootstrap, and JavaScript, with jQuery and interactive carousel sections. Contact forms are handled via Formspree.",
+    "problem": "El Wakeel Law Firm needed a fast, responsive corporate presence for clients across Egypt and the GCC to showcase practice areas, legal credentials, and provide direct inquiry forms.",
+    "solution": "Designed and delivered a clean static responsive website using HTML5, CSS3, Bootstrap, JavaScript, interactive carousel sections, and Formspree-powered contact forms.",
+    "result": "",
     "highlights": [
       "Contact forms via Formspree so visitors can reach the firm directly.",
       "Present 20+ years of legal advocacy, 1,500+ closed cases, and practice areas.",
       "Responsive corporate layout built for fast loading across all devices."
+    ],
+    "features": [
+      "Practice areas and partner credentials presentation",
+      "Direct Formspree client contact forms",
+      "Fast-loading responsive corporate layout across devices"
     ],
     "techStack": ["HTML5", "CSS3", "JavaScript", "Bootstrap", "jQuery", "Formspree"],
     "tags": ["Static Website", "Freelance", "Contact forms"],
@@ -73,18 +117,29 @@
     "imageUrl": "images/projects/el-wakeel.png",
     "imageAlt": "El Wakeel Law Firm live static website showing Premier Legal Practice in Egypt and GCC",
     "isFeatured": true,
-    "status": "live"
+    "status": "live",
+    "published": true,
+    "sortOrder": 4
   },
   {
     "title": "DevERP — Offline-First .NET 8 Desktop ERP",
     "slug": "deverp",
     "description": "An offline-first Windows desktop ERP for invoicing, inventory, and cash flow management, built with .NET 8, WPF, Entity Framework Core, and SQLite.",
     "period": "INDEPENDENT · 2026",
+    "role": "Independent .NET Developer",
     "architecture": "A modular, offline-first .NET 8 WPF desktop application using MVVM, Entity Framework Core, and SQLite for local persistence. Structured with clean domain boundaries for invoicing, stock tracking, and financial reporting.",
+    "problem": "Small teams and consultants working without dependable internet access need local invoicing, inventory, and cash flow tools that stay fast and reliable completely offline.",
+    "solution": "Built a modular .NET 8 WPF desktop ERP with MVVM separation, Entity Framework Core, and local SQLite persistence covering invoicing, stock tracking, customers, and financial reporting.",
+    "result": "",
     "highlights": [
       "Manage invoices, stock, customers, and cash flow from a single offline-first desktop dashboard.",
       "Track payments and expenses with local SQLite persistence via Entity Framework Core.",
       "Modular MVVM architecture with clean separation between domain, data, and UI."
+    ],
+    "features": [
+      "Offline-first invoicing, customer, and inventory management",
+      "Payments, expenses, and cash flow tracking via local SQLite",
+      "Modular MVVM architecture separating domain, data, and UI layers"
     ],
     "techStack": [".NET 8", "C#", "WPF", "Entity Framework Core", "SQLite", "MVVM"],
     "tags": ["Desktop", "ERP", "Offline-first"],
@@ -92,18 +147,29 @@
     "imageUrl": "images/projects/deverp-wpf.png",
     "imageAlt": "DevERP desktop ERP interface built with .NET 8 and WPF",
     "isFeatured": true,
-    "status": "github"
+    "status": "github",
+    "published": true,
+    "sortOrder": 5
   },
   {
     "title": "Alkian Alsaamy — Marketing Agency Platform",
     "slug": "alkian-alsaamy",
     "description": "A live corporate web platform for Al Kian Alsaamy, a Cairo-based marketing agency, featuring service pages, portfolio showcases, and a blog.",
     "period": "FREELANCE · 2025",
+    "role": "Freelance Web Developer",
     "architecture": "A responsive marketing website built with HTML5, CSS3, and JavaScript. Uses reusable components, structured content, and clear calls-to-action to present services, portfolio, and articles.",
+    "problem": "Al Kian Alsaamy needed a structured digital storefront to present agency services, showcase client portfolio pieces, and publish marketing insights.",
+    "solution": "Built a responsive corporate platform with HTML5, CSS3, and JavaScript featuring reusable sections, SEO-friendly structure, portfolio showcases, and a dedicated blog.",
+    "result": "",
     "highlights": [
       "Present services, portfolio, and client work in a clean corporate layout.",
       "Share insights and case studies through a dedicated blog section.",
       "Responsive layout with clear calls-to-action and contact options."
+    ],
+    "features": [
+      "Agency service pages and structured portfolio showcase",
+      "Dedicated blog section for insights and case studies",
+      "Responsive layout with clear calls-to-action"
     ],
     "techStack": ["HTML5", "CSS3", "JavaScript", "SEO", "Responsive Design"],
     "tags": ["Marketing", "Corporate", "Freelance"],
@@ -111,6 +177,8 @@
     "imageUrl": "images/projects/alkian-alsaamy.png",
     "imageAlt": "Alkian Alsaamy marketing agency website",
     "isFeatured": true,
-    "status": "live"
+    "status": "live",
+    "published": true,
+    "sortOrder": 6
   }
 ]

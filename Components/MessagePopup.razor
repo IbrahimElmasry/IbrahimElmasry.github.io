@@ -30,7 +30,7 @@
         <div class="msg-popup-panel" @onclick:stopPropagation="true">
             <div class="msg-popup-header">
                 <div class="msg-popup-author">
-                    <img src="images/ibrahim.jpg" alt="@(Lang.IsArabic ? "إبراهيم طارق" : "Ibrahim Tarek")" class="msg-popup-avatar" width="48" height="48" />
+                    <img src="@PortraitSource" alt="@(Lang.IsArabic ? "إبراهيم طارق" : "Ibrahim Tarek")" class="msg-popup-avatar" width="48" height="48" />
                     <div class="msg-popup-title-wrap">
                         <span class="msg-popup-name">@(Lang.IsArabic ? "إبراهيم طارق" : "Ibrahim Tarek")</span>
                         <h2 id="msg-popup-title" class="msg-popup-heading">@(Lang.IsArabic ? "أرسل رسالة" : "Send a Message")</h2>
@@ -150,6 +150,14 @@
 
     private string ContactEmail => string.IsNullOrWhiteSpace(profile.Email) ? "contact@ibrahimtarek.dev" : profile.Email;
     private string WhatsAppNumber => string.IsNullOrWhiteSpace(profile.WhatsAppNumber) ? "201019804919" : profile.WhatsAppNumber;
+    private string PortraitSource
+    {
+        get
+        {
+            var resolved = Content.ResolveMediaUrl(profile.PortraitUrl);
+            return string.IsNullOrWhiteSpace(resolved) ? "images/ibrahim.jpg" : resolved;
+        }
+    }
 
     protected override async Task OnInitializedAsync()
     {

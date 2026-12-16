@@ -1,12 +1,122 @@
 (() => {
+  const THEME_KEY = 'portfolio-theme';
   const prefersReducedMotion = () =>
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   let revealObserver = null;
+  let countUpObserver = null;
   let navObserver = null;
   let ticking = false;
   let handledHash = null;
+  let commandPaletteDotNet = null;
+  let analyticsLoaded = false;
 
+  /* ---------- Theme (Dark / Light) ---------- */
+  const applyThemeMeta = (theme) => {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', theme === 'dark' ? '#0b1417' : '#f3f7f5');
+    }
+  };
+
+  window.portfolioGetTheme = () => {
+    const attr = document.documentElement.getAttribute('data-theme');
+    if (attr === 'dark' || attr === 'light') return attr;
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'dark' || saved === 'light') return saved;
+    } catch { }
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  };
+
+  window.portfolioSetTheme = (theme) => {
+    const next = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch { }
+    applyThemeMeta(next);
+    return next;
+  };
+
+  window.portfolioToggleTheme = () => {
+    const current = window.portfolioGetTheme();
+    return window.portfolioSetTheme(current === 'dark' ? 'light' : 'dark');
+  };
+
+  /* ---------- DNT & Optional Third-Party Analytics (Disabled by default) ---------- */
+  window.portfolioIsDntEnabled = () => {
+    const dnt = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+    return dnt === '1' || dnt === 'yes';
+  };
+
+  window.portfolioLoadOptionalAnalytics = (provider, siteId) => {
+    if (analyticsLoaded || window.portfolioIsDntEnabled()) return false;
+    const p = (provider || '').trim().toLowerCase();
+    const id = (siteId || '').trim();
+    if (!p || !id || p === 'none') return false;
+
+    if (p === 'cloudflare') {
+      const s = document.createElement('script');
+      s.defer = true;
+      s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      s.setAttribute('data-cf-beacon', JSON.stringify({ token: id }));
+      document.head.appendChild(s);
+      analyticsLoaded = true;
+      return true;
+    }
+
+    if (p === 'goatcounter') {
+      if (!/^[a-z0-9-]+$/i.test(id)) return false;
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://gc.zgo.at/count.js';
+      s.setAttribute('data-goatcounter', `https://${id}.goatcounter.com/count`);
+      document.head.appendChild(s);
+      analyticsLoaded = true;
+      return true;
+    }
+
+    return false;
+  };
+
+  /* ---------- Command Palette Global Shortcut (Ctrl+K / Cmd+K) ---------- */
+  window.portfolioRegisterCommandPalette = (dotNetRef) => {
+    commandPaletteDotNet = dotNetRef;
+  };
+
+  window.portfolioUnregisterCommandPalette = () => {
+    commandPaletteDotNet = null;
+  };
+
+  window.portfolioFocusElement = (id) => {
+    requestAnimationFrame(() => {
+      const el = document.getElementById(id);
+      if (el && typeof el.focus === 'function') {
+        el.focus();
+      }
+    });
+  };
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'k' || e.key === 'K')) {
+      if (!commandPaletteDotNet) return;
+      e.preventDefault();
+      commandPaletteDotNet.invokeMethodAsync('ToggleFromShortcut').catch(() => { });
+    }
+  });
+
+  /* ---------- Route Transition Fade ---------- */
+  window.portfolioTriggerRouteFade = () => {
+    if (prefersReducedMotion()) return;
+    const main = document.getElementById('main-content');
+    if (!main) return;
+    main.classList.remove('route-enter');
+    void main.offsetWidth;
+    main.classList.add('route-enter');
+  };
+
+  /* ---------- Scroll Reveals ---------- */
   const initReveals = () => {
     const items = document.querySelectorAll('.reveal:not(.is-visible)');
     if (!items.length) return;
@@ -23,19 +133,81 @@
           obs.unobserve(entry.target);
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
     );
 
     items.forEach((el) => revealObserver.observe(el));
   };
 
+  /* ---------- Stats Count-Up (requestAnimationFrame, prefers-reduced-motion safe) ---------- */
+  const formatCount = (value, format) => {
+    if (format === 'pad2') return String(Math.round(value)).padStart(2, '0');
+    return Math.round(value).toLocaleString('en-US');
+  };
+
+  const runCountUp = (el) => {
+    if (el.dataset.countupDone === '1') return;
+    el.dataset.countupDone = '1';
+
+    const target = Number(el.dataset.countup || '0');
+    const suffix = el.dataset.countupSuffix || '';
+    const format = el.dataset.countupFormat || '';
+    if (!Number.isFinite(target) || target <= 0) return;
+
+    if (prefersReducedMotion()) {
+      el.textContent = `${formatCount(target, format)}${suffix}`;
+      return;
+    }
+
+    const duration = 700;
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = `${formatCount(target * eased, format)}${suffix}`;
+      if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = `${formatCount(target, format)}${suffix}`;
+    };
+    requestAnimationFrame(tick);
+  };
+
+  const initCountUps = () => {
+    const items = document.querySelectorAll('[data-countup]:not([data-countup-bound="1"])');
+    if (!items.length) return;
+
+    if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+      items.forEach((el) => {
+        el.dataset.countupBound = '1';
+        runCountUp(el);
+      });
+      return;
+    }
+
+    countUpObserver ??= new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          runCountUp(entry.target);
+          obs.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.35 }
+    );
+
+    items.forEach((el) => {
+      el.dataset.countupBound = '1';
+      countUpObserver.observe(el);
+    });
+  };
+
+  /* ---------- Header Shrink + Scroll FAB ---------- */
   const updateScrollState = () => {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
       const header = document.querySelector('.topbar');
       if (header) {
-        header.classList.toggle('is-scrolled', window.scrollY > 8);
+        header.classList.toggle('is-scrolled', window.scrollY > 12);
       }
       const fab = document.querySelector('.fab-wrap');
       if (fab) {
@@ -45,6 +217,7 @@
     });
   };
 
+  /* ---------- Nav Section Highlight ---------- */
   const initNavObserver = () => {
     if (!('IntersectionObserver' in window)) return;
     const sections = document.querySelectorAll('main section[id]');
@@ -74,6 +247,7 @@
     sections.forEach((section) => navObserver.observe(section));
   };
 
+  /* ---------- Testimonial Drag Carousel + Gentle Auto-Advance ---------- */
   const initCarousels = () => {
     document.querySelectorAll('[data-drag-carousel]').forEach((track) => {
       if (track.dataset.carouselBound === '1') return;
@@ -93,12 +267,14 @@
       };
 
       let isDown = false;
+      let isPaused = false;
       let startX = 0;
       let startScroll = 0;
 
       track.addEventListener('pointerdown', (e) => {
         if (e.target.closest('button, a')) return;
         isDown = true;
+        isPaused = true;
         startX = e.clientX;
         startScroll = track.scrollLeft;
         track.classList.add('is-dragging');
@@ -115,6 +291,7 @@
       const endDrag = () => {
         if (!isDown) return;
         isDown = false;
+        isPaused = false;
         track.classList.remove('is-dragging');
       };
 
@@ -122,8 +299,20 @@
       track.addEventListener('pointercancel', endDrag);
       track.addEventListener('scroll', updateProgress, { passive: true });
 
-      const scrollByCard = (dir) => {
+      if (wrap) {
+        wrap.addEventListener('mouseenter', () => { isPaused = true; });
+        wrap.addEventListener('mouseleave', () => { isPaused = false; });
+        wrap.addEventListener('focusin', () => { isPaused = true; });
+        wrap.addEventListener('focusout', () => { isPaused = false; });
+      }
+
+      const scrollByCard = (dir, loop = false) => {
         const isRtl = document.documentElement.dir === 'rtl';
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        if (loop && maxScroll > 8 && Math.abs(track.scrollLeft) >= maxScroll - 8) {
+          track.scrollTo({ left: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+          return;
+        }
         const step = Math.min(440, track.clientWidth * 0.85) * dir * (isRtl ? -1 : 1);
         track.scrollBy({
           left: step,
@@ -133,10 +322,19 @@
 
       if (prevBtn) prevBtn.addEventListener('click', () => scrollByCard(-1));
       if (nextBtn) nextBtn.addEventListener('click', () => scrollByCard(1));
+
+      if (!prefersReducedMotion()) {
+        setInterval(() => {
+          if (isPaused || isDown || document.hidden || !document.body.contains(track)) return;
+          scrollByCard(1, true);
+        }, 5500);
+      }
+
       updateProgress();
     });
   };
 
+  /* ---------- Hash Scroll & Document Helpers ---------- */
   const scrollToHashTarget = () => {
     if (!location.hash) return;
     const id = decodeURIComponent(location.hash.slice(1));
@@ -192,6 +390,7 @@
 
   const boot = () => {
     initReveals();
+    initCountUps();
     initNavObserver();
     initCarousels();
     updateScrollState();

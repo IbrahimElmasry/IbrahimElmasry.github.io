@@ -14,7 +14,7 @@
 
 <section class="band band-mint subpage-hero">
     <div class="section-wrap">
-        <div class="subpage-hero-inner">
+        <div class="subpage-hero-inner hero-stagger">
             <span class="eyebrow eyebrow-bar">
                 @(Lang.IsArabic ? "DEVCARE · الرعاية التقنية المستمرة" : "DEVCARE · ONGOING TECHNICAL CARE")
             </span>
@@ -47,7 +47,7 @@
 
 <section class="band band-white">
     <div class="section-wrap">
-        <div class="section-header-split">
+        <div class="section-header-split reveal">
             <div>
                 <span class="eyebrow">@(Lang.IsArabic ? "مستويان واضحان" : "TWO CLEAR TIERS")</span>
                 <h2>@(Lang.IsArabic ? "اختر مستوى الرعاية المناسب لمشروعك" : "DevCare vs. DevCare Plus")</h2>
@@ -60,9 +60,9 @@
         </div>
 
         <div class="devcare-tiers-grid">
-            <article class="devcare-tier-card">
+            <article class="devcare-tier-card reveal">
                 <div class="devcare-tier-media">
-                    <img src="images/services/devcare.svg"
+                    <img src="@TierImageUrl("DevCare", "images/services/devcare.svg")"
                          alt="@(Lang.IsArabic ? "باقة DevCare للرعاية التقنية المستمرة" : "DevCare ongoing technical care illustration")"
                          loading="lazy" />
                 </div>
@@ -75,14 +75,16 @@
                             : "For live websites and production backends that need reliable updates, security patching, backups, and uptime monitoring.")
                     </p>
                     <p class="devcare-tier-price">
-                        @(Lang.IsArabic ? $"{pricing.Money(pricing.DevCareQuarterly)} / ربع سنوي · أو {pricing.Money(pricing.DevCareAnnual)} / سنويًا (توفير {pricing.ArabicMonthsSaved(pricing.DevCareQuarterly, pricing.DevCareAnnual)})" : $"{pricing.Money(pricing.DevCareQuarterly)} / quarter · or {pricing.Money(pricing.DevCareAnnual)} / year (saves {pricing.MonthsSaved(pricing.DevCareQuarterly, pricing.DevCareAnnual)} months)")
+                        @(Lang.IsArabic
+                            ? $"{pricing.Money(pricing.DevCareQuarterly)} / ربع سنوي · أو {pricing.Money(pricing.DevCareAnnual)} / سنويًا (توفر {pricing.ArabicMonthsSaved(pricing.DevCareQuarterly, pricing.DevCareAnnual)})"
+                            : $"{pricing.Money(pricing.DevCareQuarterly)} / quarter · or {pricing.Money(pricing.DevCareAnnual)} / year (saves {pricing.MonthsSaved(pricing.DevCareQuarterly, pricing.DevCareAnnual)} months)")
                     </p>
                 </div>
             </article>
 
-            <article class="devcare-tier-card is-plus">
+            <article class="devcare-tier-card is-plus reveal">
                 <div class="devcare-tier-media">
-                    <img src="images/services/devcare-plus.svg"
+                    <img src="@TierImageUrl("DevCare Plus", "images/services/devcare-plus.svg")"
                          alt="@(Lang.IsArabic ? "باقة DevCare Plus للرعاية المتقدمة والأولوية" : "DevCare Plus priority technical care illustration")"
                          loading="lazy" />
                 </div>
@@ -95,7 +97,9 @@
                             : "Everything in DevCare plus weekly database backups, a monthly performance report, and priority WhatsApp support within 12 hours.")
                     </p>
                     <p class="devcare-tier-price">
-                        @(Lang.IsArabic ? $"{pricing.Money(pricing.DevCarePlusQuarterly)} / ربع سنوي · أو {pricing.Money(pricing.DevCarePlusAnnual)} / سنويًا (توفير {pricing.ArabicMonthsSaved(pricing.DevCarePlusQuarterly, pricing.DevCarePlusAnnual)})" : $"{pricing.Money(pricing.DevCarePlusQuarterly)} / quarter · or {pricing.Money(pricing.DevCarePlusAnnual)} / year (saves {pricing.MonthsSaved(pricing.DevCarePlusQuarterly, pricing.DevCarePlusAnnual)} months)")
+                        @(Lang.IsArabic
+                            ? $"{pricing.Money(pricing.DevCarePlusQuarterly)} / ربع سنوي · أو {pricing.Money(pricing.DevCarePlusAnnual)} / سنويًا (توفر {pricing.ArabicMonthsSaved(pricing.DevCarePlusQuarterly, pricing.DevCarePlusAnnual)})"
+                            : $"{pricing.Money(pricing.DevCarePlusQuarterly)} / quarter · or {pricing.Money(pricing.DevCarePlusAnnual)} / year (saves {pricing.MonthsSaved(pricing.DevCarePlusQuarterly, pricing.DevCarePlusAnnual)} months)")
                     </p>
                 </div>
             </article>
@@ -105,7 +109,7 @@
 
 <section class="band band-offwhite band-border-top">
     <div class="section-wrap">
-        <div class="section-header-split">
+        <div class="section-header-split reveal">
             <div>
                 <span class="eyebrow">@(Lang.IsArabic ? "ماذا يشمل DevCare" : "CORE COVERAGE")</span>
                 <h2>@(Lang.IsArabic ? "٦ ركائز لحماية واستقرار موقعك" : "Six essentials included in every plan")</h2>
@@ -118,7 +122,7 @@
         </div>
 
         <div class="care-grid">
-            <article class="care-card">
+            <article class="care-card reveal">
                 <span class="care-icon" aria-hidden="true">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
                 </span>
@@ -126,7 +130,7 @@
                 <p>@(Lang.IsArabic ? "تحديثات منتظمة وآمنة لحزم .NET وNuGet أو PHP/CMS مع اختبار التوافق قبل النشر." : "Scheduled updates for .NET/NuGet packages, runtime patches, or CMS dependencies—verified before going live.")</p>
             </article>
 
-            <article class="care-card">
+            <article class="care-card reveal">
                 <span class="care-icon" aria-hidden="true">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                 </span>
@@ -134,7 +138,7 @@
                 <p>@(Lang.IsArabic ? "متابعة الثغرات الأمنية، صلاحيات الوصول، شهادات SSL، وسد نقاط الضعف بشكل استباقي." : "Proactive patching of known advisories, SSL/HTTPS hygiene, access checks, and basic security hardening.")</p>
             </article>
 
-            <article class="care-card">
+            <article class="care-card reveal">
                 <span class="care-icon" aria-hidden="true">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
                 </span>
@@ -142,7 +146,7 @@
                 <p>@(Lang.IsArabic ? "جدولة نسخ احتياطية منتظمة لقواعد البيانات والملفات مع التأكد الفعلي من صلاحيتها للاستعادة." : "Routine off-site database and file backups paired with periodic restore verification so recovery is never guesswork.")</p>
             </article>
 
-            <article class="care-card">
+            <article class="care-card reveal">
                 <span class="care-icon" aria-hidden="true">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
                 </span>
@@ -150,7 +154,7 @@
                 <p>@(Lang.IsArabic ? "مراجعة سرعة الاستجابة، استعلامات قواعد البيانات، وتنظيف الاختناقات قبل أن يشعر بها المستخدم." : "Periodic checks on response times, slow queries, and asset weight to keep pages and APIs responsive.")</p>
             </article>
 
-            <article class="care-card">
+            <article class="care-card reveal">
                 <span class="care-icon" aria-hidden="true">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 </span>
@@ -158,7 +162,7 @@
                 <p>@(Lang.IsArabic ? "تنبيهات فورية عند أي توقف غير متوقع للتدخل السريع وإعادة تشغيل الخدمة." : "Automated availability alerts so unexpected downtime is detected quickly and investigated immediately.")</p>
             </article>
 
-            <article class="care-card">
+            <article class="care-card reveal">
                 <span class="care-icon" aria-hidden="true">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
                 </span>
@@ -171,7 +175,7 @@
 
 <section class="band band-mint band-border-y" id="pricing">
     <div class="section-wrap">
-        <div class="section-header-stack pricing-header-center">
+        <div class="section-header-stack pricing-header-center reveal">
             <span class="eyebrow">@(Lang.IsArabic ? "الباقات والأسعار" : "CLEAR PRICING")</span>
             <h2>@(Lang.IsArabic ? "اختر DevCare أو DevCare Plus — ربع سنوي أو سنوي" : "Choose DevCare or DevCare Plus—Quarterly or Annual")</h2>
             <p>
@@ -192,167 +196,76 @@
         </div>
 
         <div class="pricing-grid pricing-grid-4">
-            <article class="pricing-card">
-                <div class="pricing-card-head">
-                    <span class="eyebrow">@(Lang.IsArabic ? "DEVCARE · ربع سنوي" : "DEVCARE · QUARTERLY")</span>
-                    <h3>DevCare Quarterly</h3>
-                    <p class="pricing-card-sub">
-                        @(Lang.IsArabic ? "الرعاية التقنية الأساسية بمرونة دفع كل ٣ أشهر." : "Core ongoing technical care billed every 3 months.")
-                    </p>
-                </div>
+            @foreach (var pkg in publishedPackages)
+            {
+                var isAnnual = pkg.BillingCycle.Equals("Annual", StringComparison.OrdinalIgnoreCase);
+                var isPlus = pkg.Tier.Contains("Plus", StringComparison.OrdinalIgnoreCase)
+                    || pkg.Name.Contains("Plus", StringComparison.OrdinalIgnoreCase);
+                var displayName = Lang.IsArabic && !string.IsNullOrWhiteSpace(pkg.NameAr) ? pkg.NameAr : pkg.Name;
+                var displayBadge = Lang.IsArabic && !string.IsNullOrWhiteSpace(pkg.BadgeAr) ? pkg.BadgeAr : pkg.Badge;
+                var displaySavings = Lang.IsArabic && !string.IsNullOrWhiteSpace(pkg.SavingsTextAr) ? pkg.SavingsTextAr : pkg.SavingsText;
+                var monthlyEq = pkg.MonthlyEquivalent > 0
+                    ? pkg.MonthlyEquivalent
+                    : (isAnnual ? pkg.Price / 12m : pkg.Price / 3m);
+                var cycleSuffixEn = isAnnual ? "year" : "quarter";
+                var cycleSuffixAr = isAnnual ? "سنويًا" : "ربع سنوي";
+                var cardClasses = isAnnual
+                    ? (isPlus ? "pricing-card is-featured is-plus-featured reveal" : "pricing-card is-featured reveal")
+                    : "pricing-card reveal";
+                var btnClasses = isAnnual
+                    ? (isPlus ? "button button-primary pricing-btn-full" : "button button-teal pricing-btn-full")
+                    : "button button-outline pricing-btn-full";
+                var highlights = GetPackageHighlights(pkg, isPlus, isAnnual);
+                var planLabel = $"{pkg.Name} ({pricing.Money(pkg.Price)}/{cycleSuffixEn})";
 
-                <div class="pricing-amount-block">
-                    <div class="pricing-monthly">
-                        <strong>@pricing.Money(pricing.DevCareQuarterlyMonthly)</strong>
-                        <span>@(Lang.IsArabic ? "/ شهريًا" : "/ month")</span>
-                    </div>
-                    <p class="pricing-due">
-                        @(Lang.IsArabic ? $"المستحق اليوم: {pricing.Money(pricing.DevCareQuarterly)} / ربع سنوي" : $"Due today: {pricing.Money(pricing.DevCareQuarterly)} / quarter")
-                    </p>
-                </div>
-
-                <ul class="check-list">
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "كل ركائز DevCare الـ ٦ الأساسية" : "All 6 core DevCare essentials")</span></li>
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "تحديثات البيئة والأمان والاعتماديات" : "Runtime, dependency & security updates")</span></li>
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "نسخ احتياطية منتظمة وفحص الاستعادة" : "Scheduled backups & restore checks")</span></li>
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "مراقبة وقت التشغيل وفحص الأداء" : "Uptime monitoring & performance checks")</span></li>
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "بدون عقود — إلغاء في أي وقت" : "No contracts — cancel anytime")</span></li>
-                </ul>
-
-                <div class="pricing-card-cta">
-                    <button type="button"
-                            class="button button-outline pricing-btn-full"
-                            disabled="@isProcessing"
-                            @onclick='() => StartPlanWhatsAppAsync("DevCare Quarterly", $"DevCare Quarterly ({pricing.Money(pricing.DevCareQuarterly)}/quarter)")'>
-                        @(Lang.IsArabic ? "اشترك في DevCare ربع سنوي" : "Subscribe to DevCare Quarterly") <span aria-hidden="true">↗</span>
-                    </button>
-                </div>
-            </article>
-
-            <article class="pricing-card is-featured">
-                @if (pricing.DevCareQuarterlySavings > 0)
-                {
-                    <span class="pricing-badge">@(Lang.IsArabic ? $"أفضل قيمة · وفر {pricing.ArabicMonthsSaved(pricing.DevCareQuarterly, pricing.DevCareAnnual)} ({pricing.Money(pricing.DevCareQuarterlySavings)})" : $"Best Value · Saves {pricing.MonthsSaved(pricing.DevCareQuarterly, pricing.DevCareAnnual)} months ({pricing.Money(pricing.DevCareQuarterlySavings)})")</span>
-                }
-                <div class="pricing-card-head">
-                    <span class="eyebrow">@(Lang.IsArabic ? "DEVCARE · سنوي" : "DEVCARE · ANNUAL")</span>
-                    <h3>DevCare Annual</h3>
-                    <p class="pricing-card-sub">
-                        @(Lang.IsArabic ? $"نفس الرعاية الأساسية مع توفير {pricing.Money(pricing.DevCareQuarterlySavings)} سنويًا." : $"Full core DevCare coverage with {pricing.MonthsSaved(pricing.DevCareQuarterly, pricing.DevCareAnnual)} months free.")
-                    </p>
-                </div>
-
-                <div class="pricing-amount-block">
-                    <div class="pricing-monthly">
-                        <strong>@pricing.Money(pricing.DevCareAnnualMonthly)</strong>
-                        <span>@(Lang.IsArabic ? "/ شهريًا" : "/ month")</span>
-                    </div>
-                    <p class="pricing-due">
-                        @(Lang.IsArabic ? $"المستحق اليوم: {pricing.Money(pricing.DevCareAnnual)} / سنويًا (يوفر {pricing.Money(pricing.DevCareQuarterlySavings)})" : $"Due today: {pricing.Money(pricing.DevCareAnnual)} / year (saves {pricing.Money(pricing.DevCareQuarterlySavings)})")
-                    </p>
-                </div>
-
-                <ul class="check-list">
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "كل مزايا DevCare ربع السنوي بالكامل" : "Everything in DevCare Quarterly")</span></li>
-                    @if (pricing.DevCareQuarterlySavings > 0)
+                <article class="@cardClasses">
+                    @if (!string.IsNullOrWhiteSpace(displayBadge))
                     {
-                        <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? $"توفير {pricing.ArabicMonthsSaved(pricing.DevCareQuarterly, pricing.DevCareAnnual)} كاملين ({pricing.Money(pricing.DevCareQuarterlySavings)} سنويًا)" : $"Saves {pricing.MonthsSaved(pricing.DevCareQuarterly, pricing.DevCareAnnual)} months ({pricing.Money(pricing.DevCareQuarterlySavings)}/year)")</span></li>
+                        <span class="pricing-badge">@displayBadge</span>
                     }
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "فوترة سنوية واحدة مريحة" : "Simple single annual billing")</span></li>
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "دعم تقني مباشر عبر واتساب والبريد" : "Direct WhatsApp & email support")</span></li>
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "بدون عقود — إلغاء في أي وقت" : "No contracts — cancel anytime")</span></li>
-                </ul>
-
-                <div class="pricing-card-cta">
-                    <button type="button"
-                            class="button button-teal pricing-btn-full"
-                            disabled="@isProcessing"
-                            @onclick='() => StartPlanWhatsAppAsync("DevCare Annual", $"DevCare Annual ({pricing.Money(pricing.DevCareAnnual)}/year)")'>
-                        @(Lang.IsArabic ? "اشترك في DevCare سنوي" : "Subscribe to DevCare Annual") <span aria-hidden="true">↗</span>
-                    </button>
-                </div>
-            </article>
-
-            <article class="pricing-card">
-                <div class="pricing-card-head">
-                    <span class="eyebrow">@(Lang.IsArabic ? "DEVCARE PLUS · ربع سنوي" : "DEVCARE PLUS · QUARTERLY")</span>
-                    <h3>DevCare Plus Quarterly</h3>
-                    <p class="pricing-card-sub">
-                        @(Lang.IsArabic ? "رعاية متقدمة مع نسخ أسبوعي وتقرير شهري وأولوية ١٢ ساعة." : "Priority care with weekly backups, monthly reports & 12h WhatsApp.")
-                    </p>
-                </div>
-
-                <div class="pricing-amount-block">
-                    <div class="pricing-monthly">
-                        <strong>@pricing.Money(pricing.DevCarePlusQuarterlyMonthly)</strong>
-                        <span>@(Lang.IsArabic ? "/ شهريًا" : "/ month")</span>
+                    <div class="pricing-card-head">
+                        <span class="eyebrow">@GetPackageEyebrow(pkg, isAnnual)</span>
+                        <h3>@displayName</h3>
+                        <p class="pricing-card-sub">@GetPackageSubtitle(isPlus, isAnnual)</p>
                     </div>
-                    <p class="pricing-due">
-                        @(Lang.IsArabic ? $"المستحق اليوم: {pricing.Money(pricing.DevCarePlusQuarterly)} / ربع سنوي" : $"Due today: {pricing.Money(pricing.DevCarePlusQuarterly)} / quarter")
-                    </p>
-                </div>
 
-                <ul class="check-list">
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "كل ركائز DevCare الـ ٦ الأساسية" : "All 6 core DevCare essentials")</span></li>
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span><strong>@(Lang.IsArabic ? "نسخ احتياطي أسبوعي لقواعد البيانات" : "Weekly database backups")</strong></span></li>
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span><strong>@(Lang.IsArabic ? "تقرير أداء شهري مفصل" : "Monthly performance report")</strong></span></li>
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span><strong>@(Lang.IsArabic ? "دعم واتساب بأولوية خلال ١٢ ساعة" : "Priority WhatsApp support within 12 hours")</strong></span></li>
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "بدون عقود — إلغاء في أي وقت" : "No contracts — cancel anytime")</span></li>
-                </ul>
-
-                <div class="pricing-card-cta">
-                    <button type="button"
-                            class="button button-outline pricing-btn-full"
-                            disabled="@isProcessing"
-                            @onclick='() => StartPlanWhatsAppAsync("DevCare Plus Quarterly", $"DevCare Plus Quarterly ({pricing.Money(pricing.DevCarePlusQuarterly)}/quarter)")'>
-                        @(Lang.IsArabic ? "اشترك في DevCare Plus ربع سنوي" : "Subscribe to DevCare Plus Quarterly") <span aria-hidden="true">↗</span>
-                    </button>
-                </div>
-            </article>
-
-            <article class="pricing-card is-featured is-plus-featured">
-                @if (pricing.DevCarePlusQuarterlySavings > 0)
-                {
-                    <span class="pricing-badge">@(Lang.IsArabic ? $"أفضل قيمة · وفر {pricing.ArabicMonthsSaved(pricing.DevCarePlusQuarterly, pricing.DevCarePlusAnnual)} ({pricing.Money(pricing.DevCarePlusQuarterlySavings)})" : $"Best Value · Saves {pricing.MonthsSaved(pricing.DevCarePlusQuarterly, pricing.DevCarePlusAnnual)} months ({pricing.Money(pricing.DevCarePlusQuarterlySavings)})")</span>
-                }
-                <div class="pricing-card-head">
-                    <span class="eyebrow">@(Lang.IsArabic ? "DEVCARE PLUS · سنوي" : "DEVCARE PLUS · ANNUAL")</span>
-                    <h3>DevCare Plus Annual</h3>
-                    <p class="pricing-card-sub">
-                        @(Lang.IsArabic ? $"أعلى مستوى من الرعاية والأولوية مع توفير {pricing.Money(pricing.DevCarePlusQuarterlySavings)} سنويًا." : $"Complete priority coverage with {pricing.MonthsSaved(pricing.DevCarePlusQuarterly, pricing.DevCarePlusAnnual)} months free.")
-                    </p>
-                </div>
-
-                <div class="pricing-amount-block">
-                    <div class="pricing-monthly">
-                        <strong>@pricing.Money(pricing.DevCarePlusAnnualMonthly)</strong>
-                        <span>@(Lang.IsArabic ? "/ شهريًا" : "/ month")</span>
+                    <div class="pricing-amount-block">
+                        <div class="pricing-monthly">
+                            <strong>@pricing.Money(monthlyEq)</strong>
+                            <span>@(Lang.IsArabic ? "/ شهريًا" : "/ month")</span>
+                        </div>
+                        <p class="pricing-due">
+                            @if (Lang.IsArabic)
+                            {
+                                <span>المستحق اليوم: @pricing.Money(pkg.Price) / @cycleSuffixAr@(!string.IsNullOrWhiteSpace(displaySavings) ? $" ({displaySavings})" : "")</span>
+                            }
+                            else
+                            {
+                                <span>Due today: @pricing.Money(pkg.Price) / @cycleSuffixEn@(!string.IsNullOrWhiteSpace(displaySavings) ? $" ({displaySavings})" : "")</span>
+                            }
+                        </p>
                     </div>
-                    <p class="pricing-due">
-                        @(Lang.IsArabic ? $"المستحق اليوم: {pricing.Money(pricing.DevCarePlusAnnual)} / سنويًا (يوفر {pricing.Money(pricing.DevCarePlusQuarterlySavings)})" : $"Due today: {pricing.Money(pricing.DevCarePlusAnnual)} / year (saves {pricing.Money(pricing.DevCarePlusQuarterlySavings)})")
-                    </p>
-                </div>
 
-                <ul class="check-list">
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "كل ركائز DevCare الـ ٦ الأساسية" : "All 6 core DevCare essentials")</span></li>
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span><strong>@(Lang.IsArabic ? "نسخ احتياطي أسبوعي لقواعد البيانات" : "Weekly database backups")</strong></span></li>
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span><strong>@(Lang.IsArabic ? "تقرير أداء شهري مفصل" : "Monthly performance report")</strong></span></li>
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span><strong>@(Lang.IsArabic ? "دعم واتساب بأولوية خلال ١٢ ساعة" : "Priority WhatsApp support within 12 hours")</strong></span></li>
-                    @if (pricing.DevCarePlusQuarterlySavings > 0)
-                    {
-                        <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? $"توفير {pricing.ArabicMonthsSaved(pricing.DevCarePlusQuarterly, pricing.DevCarePlusAnnual)} كاملين ({pricing.Money(pricing.DevCarePlusQuarterlySavings)}) · إلغاء في أي وقت" : $"Saves {pricing.MonthsSaved(pricing.DevCarePlusQuarterly, pricing.DevCarePlusAnnual)} months ({pricing.Money(pricing.DevCarePlusQuarterlySavings)}) · cancel anytime")</span></li>
-                    }
-                </ul>
+                    <ul class="check-list">
+                        @foreach (var point in highlights)
+                        {
+                            <li>
+                                <span class="check-icon" aria-hidden="true">✓</span>
+                                <span>@point</span>
+                            </li>
+                        }
+                    </ul>
 
-                <div class="pricing-card-cta">
-                    <button type="button"
-                            class="button button-primary pricing-btn-full"
-                            disabled="@isProcessing"
-                            @onclick='() => StartPlanWhatsAppAsync("DevCare Plus Annual", $"DevCare Plus Annual ({pricing.Money(pricing.DevCarePlusAnnual)}/year)")'>
-                        @(Lang.IsArabic ? "اشترك في DevCare Plus سنوي" : "Subscribe to DevCare Plus Annual") <span aria-hidden="true">↗</span>
-                    </button>
-                </div>
-            </article>
+                    <div class="pricing-card-cta">
+                        <button type="button"
+                                class="@btnClasses"
+                                disabled="@isProcessing"
+                                @onclick="() => StartPlanWhatsAppAsync(pkg.Name, planLabel)">
+                            @(Lang.IsArabic ? $"اشترك في {displayName}" : $"Subscribe to {pkg.Name}") <span aria-hidden="true">↗</span>
+                        </button>
+                    </div>
+                </article>
+            }
         </div>
 
         <p class="pricing-footnote">
@@ -365,7 +278,7 @@
 
 <section class="band band-dark">
     <div class="section-wrap">
-        <div class="final-cta-inner">
+        <div class="final-cta-inner reveal">
             <span class="eyebrow">@(Lang.IsArabic ? "غير متأكد أي باقة تناسب نظامك؟" : "NOT SURE WHICH PLAN FITS YOUR STACK?")</span>
             <h2>@(Lang.IsArabic ? "دعنا نراجع موقعك أو نظامك في استشارة مجانية لمدة ٦٠ دقيقة" : "Let's review your site or backend in a free 60-minute call")</h2>
             <p>
@@ -387,12 +300,12 @@
 
 <section class="band band-white">
     <div class="section-wrap">
-        <div class="section-header-stack">
+        <div class="section-header-stack reveal">
             <span class="eyebrow">@(Lang.IsArabic ? "الأسئلة الشائعة" : "FAQ")</span>
             <h2>@(Lang.IsArabic ? "أسئلة شائعة حول DevCare" : "Common questions about DevCare")</h2>
         </div>
 
-        <div class="faq-list">
+        <div class="faq-list reveal">
             <details class="faq-item" open>
                 <summary>
                     <span>@(Lang.IsArabic ? "ما الفرق بين DevCare وDevCare Plus؟" : "What is the difference between DevCare and DevCare Plus?")</span>
@@ -459,6 +372,7 @@
 @code {
     private Profile profile = new();
     private DevCarePricing pricing = new();
+    private List<DevCarePackage> publishedPackages = [];
     private string websiteUrl = "";
     private bool isProcessing;
 
@@ -470,6 +384,88 @@
         Lang.OnLanguageChanged += HandleLanguageChanged;
         profile = await Content.GetProfileAsync();
         pricing = await Content.GetDevCarePricingAsync();
+        publishedPackages = pricing.GetPublishedPackages();
+    }
+
+    private string TierImageUrl(string tier, string fallback)
+    {
+        var match = publishedPackages.FirstOrDefault(p =>
+            p.Tier.Equals(tier, StringComparison.OrdinalIgnoreCase) &&
+            !string.IsNullOrWhiteSpace(p.ImageUrl));
+        var resolved = Content.ResolveMediaUrl(match?.ImageUrl);
+        return string.IsNullOrWhiteSpace(resolved) ? fallback : resolved;
+    }
+
+    private string GetPackageEyebrow(DevCarePackage pkg, bool isAnnual)
+    {
+        var tier = string.IsNullOrWhiteSpace(pkg.Tier) ? "DEVCARE" : pkg.Tier.ToUpperInvariant();
+        if (Lang.IsArabic)
+            return $"{tier} · {(isAnnual ? "سنوي" : "ربع سنوي")}";
+        return $"{tier} · {(isAnnual ? "ANNUAL" : "QUARTERLY")}";
+    }
+
+    private string GetPackageSubtitle(bool isPlus, bool isAnnual)
+    {
+        if (Lang.IsArabic)
+        {
+            return (isPlus, isAnnual) switch
+            {
+                (true, true) => "أعلى مستوى من الرعاية والأولوية مع توفير سنوي.",
+                (true, false) => "رعاية متقدمة مع نسخ أسبوعي وتقرير شهري وأولوية ١٢ ساعة.",
+                (false, true) => "نفس الرعاية الأساسية مع توفير عند الدفع السنوي.",
+                _ => "الرعاية التقنية الأساسية بمرونة دفع كل ٣ أشهر."
+            };
+        }
+
+        return (isPlus, isAnnual) switch
+        {
+            (true, true) => "Complete priority coverage with annual savings.",
+            (true, false) => "Priority care with weekly backups, monthly reports & 12h WhatsApp.",
+            (false, true) => "Full core DevCare coverage with annual savings.",
+            _ => "Core ongoing technical care billed every 3 months."
+        };
+    }
+
+    private string[] GetPackageHighlights(DevCarePackage pkg, bool isPlus, bool isAnnual)
+    {
+        if (Lang.IsArabic && pkg.HighlightsAr is { Length: > 0 }) return pkg.HighlightsAr;
+        if (!Lang.IsArabic && pkg.Highlights is { Length: > 0 }) return pkg.Highlights;
+        if (pkg.Highlights is { Length: > 0 }) return pkg.Highlights;
+
+        if (isPlus)
+        {
+            return Lang.IsArabic
+                ? [
+                    "كل ركائز DevCare الـ ٦ الأساسية",
+                    "نسخ احتياطي أسبوعي لقواعد البيانات",
+                    "تقرير أداء شهري مفصل",
+                    "دعم واتساب بأولوية خلال ١٢ ساعة",
+                    "بدون عقود — إلغاء في أي وقت"
+                ]
+                : [
+                    "All 6 core DevCare essentials",
+                    "Weekly database backups",
+                    "Monthly performance report",
+                    "Priority WhatsApp support within 12 hours",
+                    "No contracts — cancel anytime"
+                ];
+        }
+
+        return Lang.IsArabic
+            ? [
+                "كل ركائز DevCare الـ ٦ الأساسية",
+                "تحديثات البيئة والأمان والاعتماديات",
+                "نسخ احتياطية منتظمة وفحص الاستعادة",
+                "مراقبة وقت التشغيل وفحص الأداء",
+                isAnnual ? "فوترة سنوية واحدة مريحة · إلغاء في أي وقت" : "بدون عقود — إلغاء في أي وقت"
+            ]
+            : [
+                "All 6 core DevCare essentials",
+                "Runtime, dependency & security updates",
+                "Scheduled backups & restore checks",
+                "Uptime monitoring & performance checks",
+                isAnnual ? "Simple annual billing · cancel anytime" : "No contracts — cancel anytime"
+            ];
     }
 
     private string BuildWhatsAppUrl(string planLabel)
@@ -479,7 +475,7 @@
         return $"https://wa.me/{WhatsAppNumber}?text={Uri.EscapeDataString(text)}";
     }
 
-    private async Task StartPlanWhatsAppAsync(string billingCycle, string planLabel)
+    private async Task StartPlanWhatsAppAsync(string planName, string planLabel)
     {
         if (isProcessing) return;
         isProcessing = true;
@@ -491,9 +487,12 @@
                 try
                 {
                     var endpoint = $"{profile.ApiBaseUrl.TrimEnd('/')}/api/leads/maintenance";
+                    var normalizedPlan = planName is "DevCare Quarterly" or "DevCare Annual" or "DevCare Plus Quarterly" or "DevCare Plus Annual"
+                        ? planName
+                        : (planName.Contains("Annual", StringComparison.OrdinalIgnoreCase) ? "Annual" : "Quarterly");
                     await Http.PostAsJsonAsync(endpoint, new
                     {
-                        plan = billingCycle,
+                        plan = normalizedPlan,
                         websiteUrl = string.IsNullOrWhiteSpace(websiteUrl) ? null : websiteUrl.Trim()
                     });
                 }

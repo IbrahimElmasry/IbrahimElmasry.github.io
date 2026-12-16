@@ -2,70 +2,165 @@
 @inject ContentService Content
 @inject NavigationManager Nav
 @inject LanguageService Lang
+@inject IJSRuntime JS
 @implements IDisposable
 
-<PageTitle>@(project?.Title ?? (Lang.IsArabic ? "مشروع" : "Project")) — @(Lang.IsArabic ? "إبراهيم طارق" : "Ibrahim Tarek")</PageTitle>
+@if (project is not null)
+{
+    <PageTitle>@project.Title — @(Lang.IsArabic ? "دراسة حالة — إبراهيم طارق" : "Case Study — Ibrahim Tarek")</PageTitle>
+
+    <HeadContent>
+        <meta name="description" content="@project.Description" />
+        <meta property="og:type" content="article" />
+        <meta property="og:title" content="@($"{project.Title} — Ibrahim Tarek")" />
+        <meta property="og:description" content="@project.Description" />
+        <meta property="og:url" content="@CanonicalUrl" />
+        <meta property="og:image" content="@OgImageUrl" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="@($"{project.Title} — Ibrahim Tarek")" />
+        <meta name="twitter:description" content="@project.Description" />
+        <meta name="twitter:image" content="@OgImageUrl" />
+        <link rel="canonical" href="@CanonicalUrl" />
+    </HeadContent>
+}
+else if (!isLoading)
+{
+    <PageTitle>@(Lang.IsArabic ? "المشروع غير موجود — إبراهيم طارق" : "Project Not Found — Ibrahim Tarek")</PageTitle>
+}
 
 <section class="band band-offwhite">
     <div class="section-wrap detail-page">
-        @if (project is null)
+        @if (isLoading)
+        {
+            <div class="filter-empty-state" role="status">
+                <p>@(Lang.IsArabic ? "جاري تحميل تفاصيل المشروع..." : "Loading project case study...")</p>
+            </div>
+        }
+        else if (project is null)
         {
             <a class="back-link" href="@($"{Nav.BaseUri}#work")">
                 <span aria-hidden="true">@(Lang.IsArabic ? "→" : "←")</span>
                 <span>@(Lang.IsArabic ? "العودة للأعمال" : "Back to selected work")</span>
             </a>
             <h1>@(Lang.IsArabic ? "المشروع غير موجود." : "Project not found.")</h1>
+            <p class="detail-lead">
+                @(Lang.IsArabic
+                    ? "قد يكون هذا الرابط غير صحيح أو أن المشروع غير منشور حاليًا."
+                    : "This link may be incorrect or the project is currently hidden.")
+            </p>
         }
         else
         {
+            var heroImg = ResolveProjectImage(project.ImageUrl);
+            var liveLink = project.EffectiveDemoUrl;
+            var features = EffectiveFeatures;
+
             <a class="back-link" href="@($"{Nav.BaseUri}#work")">
                 <span aria-hidden="true">@(Lang.IsArabic ? "→" : "←")</span>
                 <span>@(Lang.IsArabic ? "العودة للأعمال" : "Back to selected work")</span>
             </a>
 
-            @if (!string.IsNullOrWhiteSpace(project.Period))
+            <div class="hero-stagger">
+                <span class="eyebrow eyebrow-bar" style="margin-bottom: 10px;">
+                    @(Lang.IsArabic ? "دراسة حالة مشروع" : "PROJECT CASE STUDY")
+                </span>
+
+                <h1>@project.Title</h1>
+                <p class="detail-lead">@project.Description</p>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(project.Role) || !string.IsNullOrWhiteSpace(project.Period))
             {
-                <p class="eyebrow" style="margin-bottom: 10px;">@project.Period</p>
+                <div class="case-study-meta-grid">
+                    @if (!string.IsNullOrWhiteSpace(project.Role))
+                    {
+                        <div class="case-study-meta-item">
+                            <span>@(Lang.IsArabic ? "الدور" : "ROLE")</span>
+                            <strong>@project.Role</strong>
+                        </div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(project.Period))
+                    {
+                        <div class="case-study-meta-item">
+                            <span>@(Lang.IsArabic ? "الإطار الزمني" : "TIMELINE")</span>
+                            <strong>@project.Period</strong>
+                        </div>
+                    }
+                </div>
             }
 
-            <h1>@project.Title</h1>
-            <p class="detail-lead">@project.Description</p>
+            @if (project.TechStack.Length > 0)
+            {
+                <div class="tech-badge-list" style="margin-bottom: 24px;" aria-label="@(Lang.IsArabic ? "التقنيات المستخدمة" : "Tech stack")">
+                    @foreach (var technology in project.TechStack)
+                    {
+                        <span class="tech-badge">@technology</span>
+                    }
+                </div>
+            }
 
-            @if (!string.IsNullOrWhiteSpace(project.ImageUrl))
+            @if (!string.IsNullOrWhiteSpace(heroImg))
             {
                 <img class="detail-cover"
-                     src="@ImageSource(project.ImageUrl)"
+                     src="@heroImg"
                      alt="@(string.IsNullOrWhiteSpace(project.ImageAlt) ? $"Preview of {project.Title}" : project.ImageAlt)" />
             }
 
-            <div class="detail-actions">
-                @if (!string.IsNullOrWhiteSpace(project.GithubUrl))
-                {
-                    <a class="button button-primary" href="@project.GithubUrl" target="_blank" rel="noreferrer">
-                        <span>@(Lang.IsArabic ? "عرض الكود المصدري" : "View source")</span>
-                        <span aria-hidden="true">↗</span>
-                    </a>
-                }
-                @if (!string.IsNullOrWhiteSpace(project.DemoUrl))
-                {
-                    <a class="button button-outline" href="@project.DemoUrl" target="_blank" rel="noreferrer">
-                        <span>@(Lang.IsArabic ? "زيارة الموقع الحي" : "Live site")</span>
-                        <span aria-hidden="true">↗</span>
-                    </a>
-                }
-            </div>
+            @if (!string.IsNullOrWhiteSpace(liveLink) || !string.IsNullOrWhiteSpace(project.GithubUrl))
+            {
+                <div class="detail-actions">
+                    @if (!string.IsNullOrWhiteSpace(liveLink))
+                    {
+                        <a class="button button-primary" href="@liveLink" target="_blank" rel="noopener noreferrer">
+                            <span>@(Lang.IsArabic ? "زيارة الموقع الحي" : "Live Demo")</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(project.GithubUrl))
+                    {
+                        <a class="button @(string.IsNullOrWhiteSpace(liveLink) ? "button-primary" : "button-outline")" href="@project.GithubUrl" target="_blank" rel="noopener noreferrer">
+                            <span>@(Lang.IsArabic ? "عرض الكود على GitHub" : "View on GitHub")</span>
+                            <span aria-hidden="true">↗</span>
+                        </a>
+                    }
+                </div>
+            }
 
-            @if (!string.IsNullOrWhiteSpace(project.Architecture) || project.Highlights.Length > 0 || project.TechStack.Length > 0 || project.Tags.Length > 0)
+            @if (HasCaseStudyBody)
             {
                 <div class="detail-panel">
-                    @if (project.Highlights.Length > 0)
+                    @if (!string.IsNullOrWhiteSpace(project.Problem))
                     {
                         <div class="detail-block">
-                            <h2>@(Lang.IsArabic ? "أبرز المزايا" : "Key features")</h2>
+                            <h2>@(Lang.IsArabic ? "المشكلة" : "Problem")</h2>
+                            <p>@project.Problem</p>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(project.Solution))
+                    {
+                        <div class="detail-block">
+                            <h2>@(Lang.IsArabic ? "الحل الهندسي" : "Solution")</h2>
+                            <p>@project.Solution</p>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(project.Result))
+                    {
+                        <div class="detail-block">
+                            <h2>@(Lang.IsArabic ? "النتيجة" : "Result")</h2>
+                            <p>@project.Result</p>
+                        </div>
+                    }
+
+                    @if (features.Length > 0)
+                    {
+                        <div class="detail-block">
+                            <h2>@(Lang.IsArabic ? "أبرز المزايا" : "Key Features")</h2>
                             <ul>
-                                @foreach (var highlight in project.Highlights)
+                                @foreach (var feature in features)
                                 {
-                                    <li>@highlight</li>
+                                    <li>@feature</li>
                                 }
                             </ul>
                         </div>
@@ -74,37 +169,101 @@
                     @if (!string.IsNullOrWhiteSpace(project.Architecture))
                     {
                         <div class="detail-block">
-                            <h2>@(Lang.IsArabic ? "نظرة عامة على النظام" : "System overview")</h2>
+                            <h2>@(Lang.IsArabic ? "نظرة معمارية على النظام" : "System Architecture")</h2>
                             <p>@project.Architecture</p>
-                        </div>
-                    }
-
-                    @if (project.TechStack.Length > 0)
-                    {
-                        <div class="detail-block">
-                            <h2>@(Lang.IsArabic ? "التقنيات المستخدمة" : "Tech stack")</h2>
-                            <div class="tag-row">
-                                @foreach (var technology in project.TechStack)
-                                {
-                                    <span class="tech-tag">@technology</span>
-                                }
-                            </div>
                         </div>
                     }
 
                     @if (project.Tags.Length > 0)
                     {
                         <div class="detail-block">
-                            <h2>@(Lang.IsArabic ? "موضوعات المشروع" : "Project topics")</h2>
-                            <div class="tag-row">
+                            <h2>@(Lang.IsArabic ? "مجالات المشروع" : "Topics")</h2>
+                            <div class="tech-badge-list">
                                 @foreach (var tag in project.Tags)
                                 {
-                                    <span class="tech-tag">@tag</span>
+                                    <span class="tech-badge">@tag</span>
                                 }
                             </div>
                         </div>
                     }
                 </div>
+            }
+
+            <div class="case-study-share-row">
+                <span class="article-share-label">@(Lang.IsArabic ? "شارك المشروع" : "Share this case study")</span>
+                <div class="article-share-actions">
+                    <a class="article-share-btn"
+                       href="@LinkedInShareUrl"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="@(Lang.IsArabic ? "مشاركة على LinkedIn" : "Share on LinkedIn")">
+                        <span>LinkedIn</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                    <a class="article-share-btn"
+                       href="@XShareUrl"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="@(Lang.IsArabic ? "مشاركة على X" : "Share on X")">
+                        <span>X</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                    <button type="button"
+                            class="article-share-btn"
+                            @onclick="CopyProjectLinkAsync">
+                        @(linkCopied
+                            ? (Lang.IsArabic ? "تم نسخ الرابط" : "Link copied")
+                            : (Lang.IsArabic ? "نسخ الرابط" : "Copy link"))
+                    </button>
+                </div>
+            </div>
+
+            @if (relatedProjects.Count > 0)
+            {
+                <section class="credentials-block" aria-labelledby="related-projects-heading">
+                    <h2 id="related-projects-heading" class="sub-block-title">
+                        @(Lang.IsArabic ? "مشاريع أخرى ذات صلة" : "Related Projects")
+                    </h2>
+                    <div class="related-projects-grid">
+                        @foreach (var related in relatedProjects)
+                        {
+                            var relImg = ResolveProjectImage(related.ImageUrl);
+                            <article class="work-card">
+                                @if (!string.IsNullOrWhiteSpace(relImg))
+                                {
+                                    <a class="work-card-media" href="projects/@related.Slug" aria-label="@(Lang.IsArabic ? $"دراسة حالة {related.Title}" : $"{related.Title} case study")">
+                                        <img src="@relImg"
+                                             alt="@(string.IsNullOrWhiteSpace(related.ImageAlt) ? $"Preview of {related.Title}" : related.ImageAlt)"
+                                             loading="lazy" />
+                                    </a>
+                                }
+                                <div class="work-card-body">
+                                    @if (!string.IsNullOrWhiteSpace(related.Period))
+                                    {
+                                        <span class="work-card-period">@related.Period</span>
+                                    }
+                                    <h3><a href="projects/@related.Slug">@related.Title</a></h3>
+                                    <p>@related.Description</p>
+                                    @if (related.TechStack.Length > 0)
+                                    {
+                                        <div class="tech-badge-list">
+                                            @foreach (var tech in related.TechStack.Take(4))
+                                            {
+                                                <span class="tech-badge">@tech</span>
+                                            }
+                                        </div>
+                                    }
+                                    <div class="work-card-links">
+                                        <a href="projects/@related.Slug">
+                                            <span>@(Lang.IsArabic ? "قراءة دراسة الحالة" : "Read case study")</span>
+                                            <span class="arrow-icon" aria-hidden="true">@(Lang.IsArabic ? "←" : "→")</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </article>
+                        }
+                    </div>
+                </section>
             }
         }
     </div>
@@ -112,16 +271,114 @@
 
 @code {
     [Parameter] public string Slug { get; set; } = "";
-    private Project? project;
 
-    protected override void OnInitialized()
+    private Project? project;
+    private List<Project> relatedProjects = [];
+    private bool isLoading = true;
+    private bool linkCopied;
+    private string loadedSlug = "";
+
+    private string[] EffectiveFeatures =>
+        project is null
+            ? []
+            : (project.Features is { Length: > 0 } ? project.Features : project.Highlights);
+
+    private bool HasCaseStudyBody =>
+        project is not null && (
+            !string.IsNullOrWhiteSpace(project.Problem) ||
+            !string.IsNullOrWhiteSpace(project.Solution) ||
+            !string.IsNullOrWhiteSpace(project.Result) ||
+            EffectiveFeatures.Length > 0 ||
+            !string.IsNullOrWhiteSpace(project.Architecture) ||
+            project.Tags.Length > 0
+        );
+
+    private string CanonicalUrl => $"https://ibrahimtarek.dev/projects/{project?.Slug ?? Slug}";
+
+    private string OgImageUrl
+    {
+        get
+        {
+            var resolved = Content.ResolveMediaUrl(project?.ImageUrl);
+            if (string.IsNullOrWhiteSpace(resolved))
+                return "https://ibrahimtarek.dev/images/social/social-share-og.png";
+            return resolved.StartsWith("http", StringComparison.OrdinalIgnoreCase)
+                ? resolved
+                : $"https://ibrahimtarek.dev/{resolved.TrimStart('/')}";
+        }
+    }
+
+    private string LinkedInShareUrl =>
+        $"https://www.linkedin.com/sharing/share-offsite/?url={Uri.EscapeDataString(CanonicalUrl)}";
+
+    private string XShareUrl =>
+        $"https://twitter.com/intent/tweet?url={Uri.EscapeDataString(CanonicalUrl)}&text={Uri.EscapeDataString(project?.Title ?? "")}";
+
+    protected override async Task OnInitializedAsync()
     {
         Lang.OnLanguageChanged += HandleLangChanged;
+        _ = await Content.GetProfileAsync();
     }
 
     protected override async Task OnParametersSetAsync()
     {
-        project = (await Content.GetProjectsAsync()).FirstOrDefault(p => p.Slug.Equals(Slug, StringComparison.OrdinalIgnoreCase));
+        if (Slug.Equals(loadedSlug, StringComparison.OrdinalIgnoreCase) && !isLoading)
+            return;
+
+        loadedSlug = Slug;
+        isLoading = true;
+        linkCopied = false;
+
+        var allPublished = (await Content.GetProjectsAsync())
+            .Where(p => p.Published)
+            .OrderBy(p => p.SortOrder)
+            .ToList();
+
+        project = allPublished.FirstOrDefault(p => p.Slug.Equals(Slug, StringComparison.OrdinalIgnoreCase));
+
+        if (project is not null)
+        {
+            var currentTech = new HashSet<string>(project.TechStack, StringComparer.OrdinalIgnoreCase);
+            relatedProjects = allPublished
+                .Where(p => !p.Slug.Equals(project.Slug, StringComparison.OrdinalIgnoreCase))
+                .OrderByDescending(p => p.TechStack.Count(t => currentTech.Contains(t)))
+                .ThenBy(p => p.SortOrder)
+                .Take(2)
+                .ToList();
+        }
+        else
+        {
+            relatedProjects = [];
+        }
+
+        isLoading = false;
+    }
+
+    private string ResolveProjectImage(string? imageUrl)
+    {
+        var resolved = Content.ResolveMediaUrl(imageUrl);
+        if (string.IsNullOrWhiteSpace(resolved)) return "";
+        if (Uri.TryCreate(resolved, UriKind.Absolute, out _)) return resolved;
+        return new Uri(new Uri(Nav.BaseUri), resolved.TrimStart('/')).ToString();
+    }
+
+    private async Task CopyProjectLinkAsync()
+    {
+        try
+        {
+            var ok = await JS.InvokeAsync<bool>("portfolioCopyText", CanonicalUrl);
+            if (ok)
+            {
+                linkCopied = true;
+                StateHasChanged();
+                await Task.Delay(1800);
+                linkCopied = false;
+            }
+        }
+        catch
+        {
+            // Clipboard unavailable
+        }
     }
 
     private void HandleLangChanged() => StateHasChanged();
@@ -129,12 +386,5 @@
     public void Dispose()
     {
         Lang.OnLanguageChanged -= HandleLangChanged;
-    }
-
-    private string ImageSource(string imageUrl)
-    {
-        if (Uri.TryCreate(imageUrl, UriKind.Absolute, out _)) return imageUrl;
-        var resolved = new Uri(new Uri(Nav.BaseUri), imageUrl.TrimStart('/')).ToString();
-        return resolved + (resolved.Contains('?') ? "&" : "?") + "v=20261215-v2";
     }
 }
