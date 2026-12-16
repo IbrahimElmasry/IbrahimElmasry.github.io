@@ -4,3 +4,6 @@ publish/
 build-temp/
 .vs/
 *.publishSettings
+**/PublishProfiles/
+*.csproj.user
+PortfolioApi/wwwroot/uploads/
