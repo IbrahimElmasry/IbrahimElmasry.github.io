@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace PortfolioApp.Models;
 
 public sealed class Project
@@ -19,7 +21,11 @@ public sealed class Project
     public string[] TechStack { get; set; } = [];
     public string GithubUrl { get; set; } = "";
     public string DemoUrl { get; set; } = "";
+    public string LiveUrl { get; set; } = "";
     public bool Featured { get; set; }
     public bool Published { get; set; } = true;
     public int SortOrder { get; set; }
+
+    [JsonIgnore]
+    public string EffectiveDemoUrl => !string.IsNullOrWhiteSpace(DemoUrl) ? DemoUrl : LiveUrl;
 }
