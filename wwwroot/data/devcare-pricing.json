@@ -2,5 +2,127 @@
   "devCareQuarterly": 90,
   "devCareAnnual": 300,
   "devCarePlusQuarterly": 120,
-  "devCarePlusAnnual": 400
+  "devCarePlusAnnual": 400,
+  "packages": [
+    {
+      "id": "devcare-quarterly",
+      "name": "DevCare Quarterly",
+      "nameAr": "DevCare ربع سنوي",
+      "tier": "DevCare",
+      "billingCycle": "Quarterly",
+      "price": 90,
+      "monthlyEquivalent": "$30/mo",
+      "savingsText": "",
+      "savingsTextAr": "",
+      "badge": "",
+      "badgeAr": "",
+      "imageUrl": "images/services/devcare.svg",
+      "highlights": [
+        "Runtime & dependency updates",
+        "Security patching & monitoring",
+        "Database backups & restore checks",
+        "Performance checks & uptime monitoring",
+        "No contracts — cancel anytime"
+      ],
+      "highlightsAr": [
+        "تحديثات بيئة التشغيل والمكتبات",
+        "تحديثات الأمان والمراقبة المستمرة",
+        "النسخ الاحتياطي لقاعدة البيانات وفحص الاستعادة",
+        "فحوصات الأداء ومراقبة وقت التشغيل",
+        "بدون عقود طويلة — إلغاء في أي وقت"
+      ],
+      "published": true,
+      "sortOrder": 1
+    },
+    {
+      "id": "devcare-annual",
+      "name": "DevCare Annual",
+      "nameAr": "DevCare سنوي",
+      "tier": "DevCare",
+      "billingCycle": "Annual",
+      "price": 300,
+      "monthlyEquivalent": "$25/mo",
+      "savingsText": "Saves 2 months ($60)",
+      "savingsTextAr": "وفر شهرين ($60)",
+      "badge": "Best Value · Saves 2 months",
+      "badgeAr": "أفضل قيمة · وفر شهرين",
+      "imageUrl": "images/services/devcare.svg",
+      "highlights": [
+        "Everything in DevCare Quarterly",
+        "2 months free compared to quarterly billing",
+        "Scheduled updates, backups & restore checks",
+        "Uptime monitoring & priority issue handling",
+        "No lock-in — cancel anytime"
+      ],
+      "highlightsAr": [
+        "كل مزايا DevCare ربع السنوية",
+        "شهران مجاناً مقارنة بالاشتراك الربع سنوي",
+        "تحديثات مجدولة ونسخ احتياطي وفحص الاستعادة",
+        "مراقبة وقت التشغيل وأولوية معالجة الأعطال",
+        "بدون التزام طويل — إلغاء في أي وقت"
+      ],
+      "published": true,
+      "sortOrder": 2
+    },
+    {
+      "id": "devcare-plus-quarterly",
+      "name": "DevCare Plus Quarterly",
+      "nameAr": "DevCare Plus ربع سنوي",
+      "tier": "DevCare Plus",
+      "billingCycle": "Quarterly",
+      "price": 120,
+      "monthlyEquivalent": "$40/mo",
+      "savingsText": "",
+      "savingsTextAr": "",
+      "badge": "Plus Extras",
+      "badgeAr": "مزايا Plus",
+      "imageUrl": "images/services/devcare-plus.svg",
+      "highlights": [
+        "Everything in DevCare",
+        "Weekly database backups",
+        "Monthly performance report",
+        "Priority WhatsApp support within 12 hours",
+        "No contracts — cancel anytime"
+      ],
+      "highlightsAr": [
+        "كل مزايا DevCare الأساسية",
+        "نسخ احتياطي أسبوعي لقاعدة البيانات",
+        "تقرير أداء شهري مفصل",
+        "دعم واتساب بأولوية خلال 12 ساعة",
+        "بدون عقود طويلة — إلغاء في أي وقت"
+      ],
+      "published": true,
+      "sortOrder": 3
+    },
+    {
+      "id": "devcare-plus-annual",
+      "name": "DevCare Plus Annual",
+      "nameAr": "DevCare Plus سنوي",
+      "tier": "DevCare Plus",
+      "billingCycle": "Annual",
+      "price": 400,
+      "monthlyEquivalent": "$33.33/mo",
+      "savingsText": "Saves 2 months ($80)",
+      "savingsTextAr": "وفر شهرين ($80)",
+      "badge": "Best Value · Saves 2 months",
+      "badgeAr": "أفضل قيمة · وفر شهرين",
+      "imageUrl": "images/services/devcare-plus.svg",
+      "highlights": [
+        "Everything in DevCare Plus Quarterly",
+        "2 months free compared to quarterly billing",
+        "Weekly database backups & restore checks",
+        "Monthly performance report",
+        "Priority WhatsApp support within 12 hours"
+      ],
+      "highlightsAr": [
+        "كل مزايا DevCare Plus ربع السنوية",
+        "شهران مجاناً مقارنة بالاشتراك الربع سنوي",
+        "نسخ احتياطي أسبوعي وفحص استعادة",
+        "تقرير أداء شهري مفصل",
+        "دعم واتساب بأولوية خلال 12 ساعة"
+      ],
+      "published": true,
+      "sortOrder": 4
+    }
+  ]
 }

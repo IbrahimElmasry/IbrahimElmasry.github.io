@@ -4,6 +4,7 @@
   "summary": "I build practical web applications with ASP.NET Core, C#, and SQL Server, with a focus on clean architecture, useful features, and dependable delivery.",
   "location": "Alexandria, Egypt",
   "available": true,
+  "portraitUrl": "images/ibrahim.jpg",
   "githubUrl": "https://github.com/ibrahimelmasry",
   "linkedInUrl": "https://linkedin.com/in/ibrahim-tarek-dev",
   "whatsAppUrl": "https://wa.me/201019804919",
@@ -18,5 +19,7 @@
   "bookingFormat": "Google Meet",
   "newsletterProvider": "",
   "newsletterReachFormId": "",
-  "newsletterFormEndpoint": ""
+  "newsletterFormEndpoint": "",
+  "analyticsProvider": "",
+  "analyticsSiteId": ""
 }

@@ -15,8 +15,9 @@
       --teal-dark: #0a4246;
       --ink: #10262b;
       --muted: #5c6e6a;
-      --accent: #e85d22;
-      --accent-hover: #cf4e17;
+      --accent: #eb881f;
+      --accent-hover: #d47514;
+      --accent-ink: #171b1a;
       --danger: #b42318;
       --danger-bg: #fef3f2;
       --success: #067647;
@@ -45,7 +46,7 @@
     }
 
     .topbar-inner {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 14px 20px;
       display: flex;
@@ -83,7 +84,7 @@
     }
 
     .container {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       padding: 28px 20px 64px;
     }
@@ -93,25 +94,27 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 9px 16px;
+      padding: 8px 14px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink);
       font-weight: 600;
-      font-size: 0.875rem;
+      font-size: 0.85rem;
       cursor: pointer;
       transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     .btn:hover { background: var(--mint); border-color: #c8d6d0; }
     .btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-sm { padding: 5px 9px; font-size: 0.78rem; }
 
     .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
-      color: #ffffff;
+      color: var(--accent-ink);
     }
     .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 
@@ -131,7 +134,6 @@
     }
     .btn-danger:hover { background: #fee4e2; }
 
-    /* Login Card */
     .login-wrap {
       max-width: 440px;
       margin: 64px auto;
@@ -151,32 +153,27 @@
       margin: 0 0 8px;
     }
 
-    .login-wrap h1 {
-      margin: 0 0 8px;
-      font-size: 1.5rem;
-    }
+    .login-wrap h1 { margin: 0 0 8px; font-size: 1.5rem; }
+    .login-wrap p { margin: 0 0 20px; color: var(--muted); font-size: 0.92rem; }
 
-    .login-wrap p {
-      margin: 0 0 20px;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
-
+    .field { margin-bottom: 12px; }
     .field label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
+      color: var(--ink);
     }
 
-    .input, .select {
+    .input, .select, textarea.input {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       color: var(--ink);
       background: var(--surface);
+      font-family: inherit;
     }
 
     .input:focus, .select:focus {
@@ -196,13 +193,14 @@
     .alert-error { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecdca; }
     .alert-success { background: var(--success-bg); color: var(--success); border: 1px solid #abefc6; }
 
-    /* KPI Grid */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 16px;
       margin-bottom: 24px;
     }
+
+    .kpi-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
     .kpi-card {
       background: var(--mint);
@@ -212,7 +210,7 @@
     }
 
     .kpi-label {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       font-weight: 700;
@@ -227,13 +225,8 @@
       color: var(--ink);
     }
 
-    .kpi-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 6px;
-    }
+    .kpi-sub { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
 
-    /* Tabs & Toolbar */
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -248,7 +241,7 @@
       border-bottom: 1px solid var(--border);
       background: var(--mint);
       padding: 0 12px;
-      gap: 4px;
+      gap: 2px;
     }
 
     .tab-btn {
@@ -256,8 +249,8 @@
       background: transparent;
       border: none;
       border-bottom: 3px solid transparent;
-      padding: 14px 16px;
-      font-size: 0.9rem;
+      padding: 13px 14px;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--muted);
       cursor: pointer;
@@ -291,16 +284,9 @@
     .toolbar-left .input { max-width: 280px; }
     .toolbar-left .select { max-width: 170px; }
 
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-    }
+    .table-wrap { width: 100%; overflow-x: auto; }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.875rem;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
 
     th, td {
       text-align: left;
@@ -310,7 +296,7 @@
     }
 
     th {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--muted);
@@ -321,23 +307,22 @@
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: #f8fbfa; }
 
-    .msg-cell {
-      max-width: 340px;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
+    .msg-cell { max-width: 340px; white-space: pre-wrap; word-break: break-word; }
 
     .pill {
       display: inline-block;
       padding: 2px 9px;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       background: var(--mint);
       color: var(--teal);
       border: 1px solid var(--border);
       white-space: nowrap;
     }
+
+    .pill-muted { background: #f2f4f3; color: var(--muted); }
+    .pill-warn { background: #fdf3e9; color: #9a4b00; border-color: #f3cfa4; }
 
     .status-select {
       padding: 6px 8px;
@@ -349,63 +334,181 @@
       color: var(--ink);
     }
 
-    .empty-state {
-      padding: 40px 20px;
-      text-align: center;
-      color: var(--muted);
-    }
+    .empty-state { padding: 40px 20px; text-align: center; color: var(--muted); }
 
+    .section-pad { padding: 24px; }
     .campaign-panel { padding: 24px; }
     .content-panel { padding: 24px; }
     .content-editor-layout { display: grid; grid-template-columns: minmax(220px, 0.32fr) minmax(0, 1fr); gap: 20px; }
-    .content-editor-help { color: var(--muted); font-size: 0.88rem; }
-    .content-editor { min-height: 520px; width: 100%; resize: vertical; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.84rem; line-height: 1.55; }
+    .content-editor-help { color: var(--muted); font-size: 0.86rem; }
+    .content-editor { min-height: 480px; width: 100%; resize: vertical; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.84rem; line-height: 1.55; }
     .content-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
-    @media (max-width: 760px) { .content-editor-layout { grid-template-columns: 1fr; } .content-editor { min-height: 380px; } }
-    .campaign-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr);
-      gap: 24px;
-    }
+
+    .campaign-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr); gap: 24px; }
     .campaign-fields { display: grid; gap: 16px; align-content: start; }
     .campaign-fields textarea { min-height: 210px; resize: vertical; font: inherit; }
     .campaign-draft-toolbar { display: grid; grid-template-columns: minmax(170px, 1fr) auto auto auto; gap: 8px; align-items: center; }
     .campaign-draft-toolbar .btn { padding: 9px 11px; }
     .campaign-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .campaign-count { color: var(--teal-dark); font-weight: 700; }
-    .campaign-hint { margin: 6px 0 0; color: var(--muted); font-size: 0.85rem; }
-    .campaign-preview {
-      min-height: 240px;
-      padding: 24px;
-      background: var(--mint);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-    }
-    .campaign-preview-card {
-      margin-top: 18px;
-      padding: 22px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface);
-      box-shadow: var(--shadow);
-    }
+    .campaign-hint { margin: 6px 0 0; color: var(--muted); font-size: 0.84rem; }
+    .campaign-preview { min-height: 240px; padding: 24px; background: var(--mint); border: 1px solid var(--border); border-radius: var(--radius); }
+    .campaign-preview-card { margin-top: 18px; padding: 22px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); }
     .campaign-preview-title { color: var(--teal-dark); margin: 0 0 14px; }
     .campaign-preview-body { min-height: 70px; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
     .campaign-footer { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.78rem; }
     .campaign-history { margin-top: 28px; }
     .campaign-history h3 { color: var(--teal-dark); }
 
+    /* Structured CMS Manager */
+    .cms-subnav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cms-sub-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--mint);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cms-sub-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #ffffff;
+    }
+    .cms-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .cms-header-row h2 { margin: 0; font-size: 1.2rem; }
+    .cms-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 1.15fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .cms-list { display: grid; gap: 10px; }
+    .cms-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+    }
+    .cms-item.selected { border-color: var(--teal); background: #f6fbf9; }
+    .cms-item-main { display: flex; gap: 12px; min-width: 0; flex: 1; }
+    .cms-thumb {
+      width: 56px;
+      height: 42px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--mint);
+      flex-shrink: 0;
+    }
+    .cms-item-title { font-weight: 700; font-size: 0.92rem; margin: 0 0 2px; }
+    .cms-item-meta { font-size: 0.78rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .cms-item-actions { display: flex; flex-wrap: wrap; gap: 4px; flex-shrink: 0; }
+    .cms-form-card {
+      background: var(--mint);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .cms-form-card h3 { margin: 0 0 14px; font-size: 1rem; color: var(--teal-dark); }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; font-weight: 600; margin: 8px 0; }
+
+    /* Media Upload Widget */
+    .media-widget {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .media-preview-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+    .media-preview-img {
+      width: 96px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--mint);
+    }
+    .media-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+
+    /* Backup & Analytics Cards */
+    .two-col-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .info-card {
+      background: var(--mint);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .info-card h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--teal-dark); }
+    .preview-counts-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .preview-count-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+    .preview-count-box strong { display: block; font-size: 1.25rem; color: var(--teal); }
+    .preview-count-box span { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; }
+
+    .trend-bar-track {
+      height: 10px;
+      background: var(--mint);
+      border-radius: 999px;
+      overflow: hidden;
+      min-width: 90px;
+    }
+    .trend-bar-fill {
+      height: 100%;
+      background: var(--teal);
+      border-radius: 999px;
+    }
+
     .hidden { display: none !important; }
 
-    @media (max-width: 900px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 960px) {
+      .kpi-grid, .kpi-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cms-grid, .two-col-cards { grid-template-columns: 1fr; }
+      .preview-counts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .content-editor-layout { grid-template-columns: 1fr; }
+      .content-editor { min-height: 360px; }
+      .form-row-2 { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 560px) {
-      .kpi-grid { grid-template-columns: 1fr; }
+      .kpi-grid, .kpi-grid-3 { grid-template-columns: 1fr; }
       .login-wrap { margin: 28px auto; padding: 24px; }
       .campaign-layout { grid-template-columns: 1fr; }
-      .campaign-panel { padding: 16px; }
+      .campaign-panel, .section-pad, .content-panel { padding: 16px; }
       .campaign-draft-toolbar { grid-template-columns: 1fr 1fr; }
     }
   </style>
@@ -415,7 +518,7 @@
     <div class="topbar-inner">
       <div class="brand">
         <span>Ibrahim Tarek</span>
-        <span class="brand-badge">Leads Admin</span>
+        <span class="brand-badge">Portfolio Admin</span>
       </div>
       <div class="topbar-actions hidden" id="topbarActions">
         <button type="button" class="btn" id="refreshBtn">Refresh</button>
@@ -429,7 +532,7 @@
     <section id="loginView" class="login-wrap" aria-label="Admin Sign In">
       <p class="eyebrow">Protected Dashboard</p>
       <h1>Admin Sign In</h1>
-      <p>Enter your <code>X-Admin-Key</code> to manage portfolio contacts, course waitlist entries, newsletter subscribers, and maintenance inquiries.</p>
+      <p>Enter your <code>X-Admin-Key</code> to manage leads, newsletter campaigns, site CMS content, uploads, backups, and privacy-first analytics.</p>
       <form id="loginForm">
         <div class="field">
           <label for="adminKeyInput">Admin API Key</label>
@@ -443,7 +546,7 @@
     </section>
 
     <!-- Dashboard View -->
-    <section id="dashboardView" class="hidden" aria-label="Leads Dashboard">
+    <section id="dashboardView" class="hidden" aria-label="Admin Dashboard">
       <div id="statusToast" class="alert" role="status" style="margin: 0 0 16px;"></div>
 
       <div class="kpi-grid">
@@ -470,13 +573,16 @@
       </div>
 
       <div class="panel">
-        <div class="tabs" role="tablist" aria-label="Lead Categories">
+        <div class="tabs" role="tablist" aria-label="Admin Sections">
           <button type="button" class="tab-btn" role="tab" data-tab="contacts" aria-selected="true">Contacts</button>
           <button type="button" class="tab-btn" role="tab" data-tab="waitlist" aria-selected="false">Course Waitlist</button>
           <button type="button" class="tab-btn" role="tab" data-tab="newsletter" aria-selected="false">Newsletter</button>
           <button type="button" class="tab-btn" role="tab" data-tab="maintenance" aria-selected="false">Maintenance</button>
           <button type="button" class="tab-btn" role="tab" data-tab="campaign" aria-selected="false">Newsletter Campaigns</button>
-          <button type="button" class="tab-btn" role="tab" data-tab="content" aria-selected="false">Site Content</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="cms" aria-selected="false">CMS Manager</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="backup" aria-selected="false">Backup</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="analytics" aria-selected="false">Analytics</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="content" aria-selected="false">Advanced Document Editor</button>
         </div>
 
         <div class="toolbar" id="leadsToolbar">
@@ -499,6 +605,7 @@
           </table>
         </div>
 
+        <!-- Newsletter Campaigns Panel (Preserved) -->
         <section id="campaignPanel" class="campaign-panel hidden" aria-label="Newsletter campaign editor">
           <div class="campaign-layout">
             <div class="campaign-fields">
@@ -554,18 +661,44 @@
           </div>
         </section>
 
-        <section id="contentPanel" class="content-panel hidden" aria-label="Site content editor">
+        <!-- Friendly Structured CMS Manager Panel -->
+        <section id="cmsPanel" class="section-pad hidden" aria-label="Structured CMS Manager">
+          <div class="cms-subnav" id="cmsSubnav" role="tablist" aria-label="CMS Entities">
+            <button type="button" class="cms-sub-btn active" data-cms="projects">Projects</button>
+            <button type="button" class="cms-sub-btn" data-cms="articles">Articles</button>
+            <button type="button" class="cms-sub-btn" data-cms="courses">Courses</button>
+            <button type="button" class="cms-sub-btn" data-cms="services">Services</button>
+            <button type="button" class="cms-sub-btn" data-cms="devcare">DevCare Packages</button>
+            <button type="button" class="cms-sub-btn" data-cms="testimonials">Testimonials</button>
+            <button type="button" class="cms-sub-btn" data-cms="settings">Skills &amp; Site Settings</button>
+            <button type="button" class="cms-sub-btn" data-cms="media">Uploaded Images</button>
+          </div>
+          <div id="cmsWorkspace"></div>
+        </section>
+
+        <!-- CMS Backup (Export / Import) Panel -->
+        <section id="backupPanel" class="section-pad hidden" aria-label="CMS Backup Export and Import">
+          <div id="backupWorkspace"></div>
+        </section>
+
+        <!-- First-Party Analytics Panel -->
+        <section id="analyticsPanel" class="section-pad hidden" aria-label="First-Party Visit Analytics">
+          <div id="analyticsWorkspace"></div>
+        </section>
+
+        <!-- Advanced Document Editor Panel (Raw JSON / Markdown) -->
+        <section id="contentPanel" class="content-panel hidden" aria-label="Advanced raw document editor">
           <div class="content-editor-layout">
             <div>
-              <p class="eyebrow" style="margin:0">Published content</p>
+              <p class="eyebrow" style="margin:0">Advanced raw editor</p>
               <div class="field">
                 <label for="contentDocumentSelect">Content document</label>
                 <select id="contentDocumentSelect" class="select" aria-label="Choose a content document">
                   <option value="">Loading documents…</option>
                 </select>
               </div>
-              <p class="content-editor-help">Edits are saved to the API database and appear on the site without a GitHub Pages redeploy. JSON must remain valid. Article files are Markdown; keep your text and quotes in your own words.</p>
-              <p class="content-editor-help">If the API is sleeping or unavailable, the site continues to show its bundled JSON and Markdown content.</p>
+              <p class="content-editor-help">Direct JSON/Markdown editor for power edits. Most day-to-day updates are easier in the <strong>CMS Manager</strong> tab.</p>
+              <p class="content-editor-help">If the API is sleeping or unavailable, the site continues to show its bundled fallback content.</p>
               <button type="button" class="btn" id="reloadContentBtn">Reload from database</button>
             </div>
             <div>
@@ -584,6 +717,7 @@
     </section>
   </main>
 
+  <script src="/admin/cms.js"></script>
   <script>
     (function () {
       const STORAGE_KEY = "portfolio_admin_api_key";
@@ -617,6 +751,9 @@
         leadsToolbar: document.getElementById("leadsToolbar"),
         leadsTableWrap: document.getElementById("leadsTableWrap"),
         campaignPanel: document.getElementById("campaignPanel"),
+        cmsPanel: document.getElementById("cmsPanel"),
+        backupPanel: document.getElementById("backupPanel"),
+        analyticsPanel: document.getElementById("analyticsPanel"),
         contentPanel: document.getElementById("contentPanel"),
         contentDocumentSelect: document.getElementById("contentDocumentSelect"),
         contentDocumentEditor: document.getElementById("contentDocumentEditor"),
@@ -674,14 +811,15 @@
         window.clearTimeout(showToast._t);
         showToast._t = window.setTimeout(() => {
           el.statusToast.classList.remove("show");
-        }, 3500);
+        }, 4000);
       }
 
       async function apiFetch(path, options = {}) {
         const headers = Object.assign({}, options.headers || {}, {
           "X-Admin-Key": state.apiKey
         });
-        if (options.body && !headers["Content-Type"]) {
+        const isFormData = typeof FormData !== "undefined" && options.body instanceof FormData;
+        if (options.body && !isFormData && !headers["Content-Type"]) {
           headers["Content-Type"] = "application/json";
         }
         const res = await fetch(path, Object.assign({}, options, { headers }));
@@ -709,6 +847,10 @@
         return res.json();
       }
 
+      if (window.AdminCms) {
+        window.AdminCms.init({ apiFetch, escapeHtml, formatDate, showToast });
+      }
+
       function updateStatusFilterOptions() {
         const isNewsletter = state.activeTab === "newsletter";
         el.statusFilter.innerHTML = isNewsletter
@@ -730,31 +872,33 @@
       }
 
       async function loadTabRows() {
-        const isCampaign = state.activeTab === "campaign";
-        const isContent = state.activeTab === "content";
-        const isSpecialTab = isCampaign || isContent;
+        const tab = state.activeTab;
+        const specialTabs = ["campaign", "cms", "backup", "analytics", "content"];
+        const isSpecialTab = specialTabs.includes(tab);
         el.leadsToolbar.classList.toggle("hidden", isSpecialTab);
         el.leadsTableWrap.classList.toggle("hidden", isSpecialTab);
-        el.campaignPanel.classList.toggle("hidden", !isCampaign);
-        el.contentPanel.classList.toggle("hidden", !isContent);
-        if (isCampaign) {
-          await loadCampaignWorkspace();
-          return;
-        }
-        if (isContent) {
-          await loadContentWorkspace();
-          return;
-        }
+        el.campaignPanel.classList.toggle("hidden", tab !== "campaign");
+        el.cmsPanel.classList.toggle("hidden", tab !== "cms");
+        el.backupPanel.classList.toggle("hidden", tab !== "backup");
+        el.analyticsPanel.classList.toggle("hidden", tab !== "analytics");
+        el.contentPanel.classList.toggle("hidden", tab !== "content");
+
+        if (tab === "campaign") { await loadCampaignWorkspace(); return; }
+        if (tab === "cms") { await window.AdminCms?.loadCms(); return; }
+        if (tab === "backup") { window.AdminCms?.loadBackup(); return; }
+        if (tab === "analytics") { await window.AdminCms?.loadAnalytics(); return; }
+        if (tab === "content") { await loadContentWorkspace(); return; }
 
         el.tableBody.innerHTML = '<tr><td colspan="8" class="empty-state">Loading...</td></tr>';
-        const data = await apiFetch("/api/admin/" + state.activeTab);
+        const data = await apiFetch("/api/admin/" + tab);
         state.rows = Array.isArray(data) ? data : [];
         renderTable();
       }
 
       const contentLabels = {
-        profile: "Profile",
+        profile: "Profile & Site Settings",
         projects: "Projects",
+        courses: "Courses",
         experience: "Experience",
         skills: "Skills",
         services: "Services",
@@ -763,10 +907,7 @@
         testimonials: "Testimonials",
         certificates: "Certificates",
         "articles-index": "Articles index",
-        "article-deverp-wal": "Article: DevERP WAL",
-        "article-efcore-tuning": "Article: EF Core tuning",
-        "article-clean-architecture": "Article: Clean Architecture",
-        "devcare-pricing": "DevCare prices"
+        "devcare-pricing": "DevCare pricing & packages"
       };
 
       async function loadContentWorkspace(selectedKey = el.contentDocumentSelect.value) {
@@ -774,10 +915,11 @@
           const documents = await apiFetch("/api/admin/content");
           state.contentDocuments = documents;
           el.contentDocumentSelect.replaceChildren(new Option("Choose a document", ""));
-          for (const document of documents) {
-            el.contentDocumentSelect.add(new Option(contentLabels[document.key] || document.key, document.key));
+          for (const doc of documents) {
+            const label = contentLabels[doc.key] || (doc.key.startsWith("article-") ? `Article: ${doc.key.slice(8)}` : doc.key);
+            el.contentDocumentSelect.add(new Option(label, doc.key));
           }
-          if (selectedKey && documents.some(document => document.key === selectedKey)) {
+          if (selectedKey && documents.some(doc => doc.key === selectedKey)) {
             el.contentDocumentSelect.value = selectedKey;
             await openContentDocument(selectedKey);
           } else {
@@ -799,20 +941,20 @@
           el.contentDocumentSelect.value = el.contentDocumentSelect.dataset.loadedKey || "";
           return;
         }
-        const document = await apiFetch(`/api/admin/content/${encodeURIComponent(key)}`);
+        const doc = await apiFetch(`/api/admin/content/${encodeURIComponent(key)}`);
         el.contentDocumentSelect.dataset.loadedKey = key;
-        el.contentDocumentEditor.value = document.content;
+        el.contentDocumentEditor.value = doc.content;
         el.contentDocumentEditor.disabled = false;
         state.contentDirty = false;
         el.saveContentBtn.disabled = true;
-        el.contentDocumentStatus.textContent = `${document.contentType} · updated ${formatDate(document.updatedAtUtc)} · ${document.content.length.toLocaleString()} characters`;
+        el.contentDocumentStatus.textContent = `${doc.contentType} · updated ${formatDate(doc.updatedAtUtc)} · ${doc.content.length.toLocaleString()} characters`;
       }
 
       async function saveContentDocument() {
         const key = el.contentDocumentSelect.value;
         if (!key || !state.contentDirty) return;
-        const document = state.contentDocuments.find(item => item.key === key);
-        if (document?.contentType === "application/json") {
+        const doc = state.contentDocuments.find(item => item.key === key);
+        if (doc?.contentType === "application/json") {
           try { JSON.parse(el.contentDocumentEditor.value); }
           catch (_) { showToast("Fix the JSON syntax before saving.", true); return; }
         }
@@ -833,6 +975,7 @@
         }
       }
 
+      // Newsletter Campaigns (preserved intact)
       let campaignRecipientCount = null;
       let emailConfigured = false;
       let activeDraftId = null;
@@ -932,12 +1075,8 @@
       }
 
       function clearCampaignDraft() {
-        activeDraftId = null;
-        campaignDirty = false;
-        campaignTestSent = false;
-        campaignAlreadySent = false;
-        testRequestId = null;
-        campaignId = null;
+        activeDraftId = null; campaignDirty = false; campaignTestSent = false;
+        campaignAlreadySent = false; testRequestId = null; campaignId = null;
         el.campaignDraftSelect.value = "";
         el.campaignSubject.value = "";
         el.campaignContent.value = "";
@@ -946,17 +1085,12 @@
       }
 
       async function openCampaignDraft(id) {
-        if (!id) {
-          clearCampaignDraft();
-          return;
-        }
+        if (!id) { clearCampaignDraft(); return; }
         const draft = await apiFetch(`/api/admin/newsletter-campaign/drafts/${id}`);
-        activeDraftId = draft.id;
-        campaignDirty = false;
+        activeDraftId = draft.id; campaignDirty = false;
         campaignTestSent = Boolean(draft.testSentAtUtc);
         campaignAlreadySent = Boolean(draft.broadcastSentAtUtc);
-        testRequestId = null;
-        campaignId = null;
+        testRequestId = null; campaignId = null;
         el.campaignSubject.value = draft.subject;
         el.campaignContent.value = draft.content;
         el.campaignDraftSelect.value = String(draft.id);
@@ -967,22 +1101,13 @@
       async function saveCampaignDraft() {
         const subject = el.campaignSubject.value.trim();
         const content = el.campaignContent.value.trim();
-        if (!subject || !content) {
-          showToast("Enter a subject and email content before saving.", true);
-          return;
-        }
+        if (!subject || !content) { showToast("Enter a subject and email content before saving.", true); return; }
         const options = { method: activeDraftId ? "PUT" : "POST", body: JSON.stringify({ subject, content }) };
-        const path = activeDraftId
-          ? `/api/admin/newsletter-campaign/drafts/${activeDraftId}`
-          : "/api/admin/newsletter-campaign/drafts";
+        const path = activeDraftId ? `/api/admin/newsletter-campaign/drafts/${activeDraftId}` : "/api/admin/newsletter-campaign/drafts";
         try {
           const draft = await apiFetch(path, options);
-          activeDraftId = draft.id;
-          campaignDirty = false;
-          campaignTestSent = false;
-          campaignAlreadySent = false;
-          testRequestId = null;
-          campaignId = null;
+          activeDraftId = draft.id; campaignDirty = false; campaignTestSent = false;
+          campaignAlreadySent = false; testRequestId = null; campaignId = null;
           await loadCampaignDraftList(activeDraftId);
           setDraftStatus();
           showToast("Draft saved. Send a new test before broadcasting.");
@@ -998,9 +1123,7 @@
           clearCampaignDraft();
           await loadCampaignDraftList(null);
           showToast("Draft deleted.");
-        } catch (err) {
-          showToast(err.message || "Could not delete draft.", true);
-        }
+        } catch (err) { showToast(err.message || "Could not delete draft.", true); }
       }
 
       async function sendCampaignTest() {
@@ -1010,11 +1133,9 @@
         el.sendTestEmailBtn.textContent = "Sending test…";
         try {
           await apiFetch(`/api/admin/newsletter-campaign/drafts/${activeDraftId}/test`, {
-            method: "POST",
-            body: JSON.stringify({ requestId: testRequestId })
+            method: "POST", body: JSON.stringify({ requestId: testRequestId })
           });
-          campaignTestSent = true;
-          testRequestId = null;
+          campaignTestSent = true; testRequestId = null;
           await openCampaignDraft(activeDraftId);
           showToast("Test email accepted for contact@ibrahimtarek.dev. No subscribers were emailed.");
         } catch (err) {
@@ -1031,14 +1152,12 @@
           return;
         }
         if (!window.confirm(`Broadcast this tested draft to ${campaignRecipientCount} active newsletter subscribers?`)) return;
-
         campaignId ||= crypto.randomUUID();
         el.sendCampaignBtn.disabled = true;
         el.sendCampaignBtn.textContent = "Sending…";
         try {
           const result = await apiFetch(`/api/admin/newsletter-campaign/drafts/${activeDraftId}/send`, {
-            method: "POST",
-            body: JSON.stringify({ expectedRecipientCount: campaignRecipientCount, campaignId })
+            method: "POST", body: JSON.stringify({ expectedRecipientCount: campaignRecipientCount, campaignId })
           });
           campaignId = null;
           await Promise.all([openCampaignDraft(activeDraftId), loadCampaignHistory(), refreshCampaignPreview()]);
@@ -1054,53 +1173,37 @@
         }
       }
 
+      // Leads tables
       function getFilteredRows() {
         const q = state.search.trim().toLowerCase();
         const sf = state.statusFilter;
-
         return state.rows.filter(row => {
           if (sf) {
             if (state.activeTab === "newsletter") {
-              const label = row.isActive ? "Active" : "Unsubscribed";
-              if (label !== sf) return false;
-            } else if (row.status !== sf) {
-              return false;
-            }
+              if ((row.isActive ? "Active" : "Unsubscribed") !== sf) return false;
+            } else if (row.status !== sf) return false;
           }
-          if (!q) return true;
-          return JSON.stringify(row).toLowerCase().includes(q);
+          return !q || JSON.stringify(row).toLowerCase().includes(q);
         });
       }
 
       function renderStatusSelect(id, currentStatus, isNewsletter) {
-        const options = isNewsletter
-          ? ["Active", "Unsubscribed"]
-          : ["New", "Contacted", "Archived"];
-
+        const options = isNewsletter ? ["Active", "Unsubscribed"] : ["New", "Contacted", "Archived"];
         return '<select class="status-select" data-action="status" data-id="' + id + '">' +
-          options.map(opt =>
-            '<option value="' + opt + '"' + (opt === currentStatus ? ' selected' : '') + '>' + opt + '</option>'
-          ).join("") +
+          options.map(opt => '<option value="' + opt + '"' + (opt === currentStatus ? ' selected' : '') + '>' + opt + '</option>').join("") +
           '</select>';
       }
 
       function renderTable() {
         const rows = getFilteredRows();
-
         if (state.activeTab === "contacts") {
           el.tableHead.innerHTML = "<tr><th>ID</th><th>Name</th><th>Contact</th><th>Preferred</th><th>Message</th><th>Created</th><th>Status</th><th>Action</th></tr>";
-          if (!rows.length) {
-            el.tableBody.innerHTML = '<tr><td colspan="8" class="empty-state">No contact messages found.</td></tr>';
-            return;
-          }
+          if (!rows.length) { el.tableBody.innerHTML = '<tr><td colspan="8" class="empty-state">No contact messages found.</td></tr>'; return; }
           el.tableBody.innerHTML = rows.map(r => `
             <tr>
               <td>#${r.id}</td>
               <td><strong>${escapeHtml(r.firstName)} ${escapeHtml(r.lastName)}</strong></td>
-              <td>
-                <div>${escapeHtml(r.email)}</div>
-                <div style="color:var(--muted);font-size:0.82rem;">${escapeHtml(r.phone)}</div>
-              </td>
+              <td><div>${escapeHtml(r.email)}</div><div style="color:var(--muted);font-size:0.82rem;">${escapeHtml(r.phone)}</div></td>
               <td><span class="pill">${escapeHtml(r.preferredContactMethod)}</span></td>
               <td class="msg-cell">${escapeHtml(r.message)}</td>
               <td style="white-space:nowrap;">${escapeHtml(formatDate(r.createdAtUtc))}</td>
@@ -1109,18 +1212,12 @@
             </tr>`).join("");
         } else if (state.activeTab === "waitlist") {
           el.tableHead.innerHTML = "<tr><th>ID</th><th>Name</th><th>Contact</th><th>Course Topic</th><th>Created</th><th>Status</th><th>Action</th></tr>";
-          if (!rows.length) {
-            el.tableBody.innerHTML = '<tr><td colspan="7" class="empty-state">No course waitlist entries found.</td></tr>';
-            return;
-          }
+          if (!rows.length) { el.tableBody.innerHTML = '<tr><td colspan="7" class="empty-state">No course waitlist entries found.</td></tr>'; return; }
           el.tableBody.innerHTML = rows.map(r => `
             <tr>
               <td>#${r.id}</td>
               <td><strong>${escapeHtml(r.firstName)} ${escapeHtml(r.lastName)}</strong></td>
-              <td>
-                <div>${escapeHtml(r.email)}</div>
-                <div style="color:var(--muted);font-size:0.82rem;">${escapeHtml(r.phone)}</div>
-              </td>
+              <td><div>${escapeHtml(r.email)}</div><div style="color:var(--muted);font-size:0.82rem;">${escapeHtml(r.phone)}</div></td>
               <td><span class="pill">${escapeHtml(r.courseTopic || "General")}</span></td>
               <td style="white-space:nowrap;">${escapeHtml(formatDate(r.createdAtUtc))}</td>
               <td>${renderStatusSelect(r.id, r.status, false)}</td>
@@ -1128,10 +1225,7 @@
             </tr>`).join("");
         } else if (state.activeTab === "newsletter") {
           el.tableHead.innerHTML = "<tr><th>ID</th><th>Email</th><th>Subscribed</th><th>Status</th><th>Action</th></tr>";
-          if (!rows.length) {
-            el.tableBody.innerHTML = '<tr><td colspan="5" class="empty-state">No newsletter subscribers found.</td></tr>';
-            return;
-          }
+          if (!rows.length) { el.tableBody.innerHTML = '<tr><td colspan="5" class="empty-state">No newsletter subscribers found.</td></tr>'; return; }
           el.tableBody.innerHTML = rows.map(r => `
             <tr>
               <td>#${r.id}</td>
@@ -1142,18 +1236,12 @@
             </tr>`).join("");
         } else if (state.activeTab === "maintenance") {
           el.tableHead.innerHTML = "<tr><th>ID</th><th>Plan</th><th>Name / Contact</th><th>Website URL</th><th>Created</th><th>Status</th><th>Action</th></tr>";
-          if (!rows.length) {
-            el.tableBody.innerHTML = '<tr><td colspan="7" class="empty-state">No maintenance inquiries found.</td></tr>';
-            return;
-          }
+          if (!rows.length) { el.tableBody.innerHTML = '<tr><td colspan="7" class="empty-state">No maintenance inquiries found.</td></tr>'; return; }
           el.tableBody.innerHTML = rows.map(r => `
             <tr>
               <td>#${r.id}</td>
               <td><span class="pill">${escapeHtml(r.plan)}</span></td>
-              <td>
-                <div><strong>${escapeHtml(r.name || "—")}</strong></div>
-                <div style="color:var(--muted);font-size:0.82rem;">${escapeHtml(r.email || "")} ${r.phone ? "· " + escapeHtml(r.phone) : ""}</div>
-              </td>
+              <td><div><strong>${escapeHtml(r.name || "—")}</strong></div><div style="color:var(--muted);font-size:0.82rem;">${escapeHtml(r.email || "")} ${r.phone ? "· " + escapeHtml(r.phone) : ""}</div></td>
               <td>${escapeHtml(r.websiteUrl || "—")}</td>
               <td style="white-space:nowrap;">${escapeHtml(formatDate(r.createdAtUtc))}</td>
               <td>${renderStatusSelect(r.id, r.status, false)}</td>
@@ -1164,25 +1252,15 @@
 
       function csvCell(value) {
         let str = String(value ?? "");
-        if (/^[=+\-@\t\r]/.test(str)) {
-          str = "'" + str;
-        }
+        if (/^[=+\-@\t\r]/.test(str)) str = "'" + str;
         return '"' + str.replace(/"/g, '""') + '"';
       }
 
       function exportCsv() {
         const rows = getFilteredRows();
-        if (!rows.length) {
-          showToast("No rows to export.", true);
-          return;
-        }
-
+        if (!rows.length) { showToast("No rows to export.", true); return; }
         const headers = Object.keys(rows[0]);
-        const lines = [
-          headers.map(csvCell).join(","),
-          ...rows.map(r => headers.map(h => csvCell(r[h])).join(","))
-        ];
-
+        const lines = [headers.map(csvCell).join(","), ...rows.map(r => headers.map(h => csvCell(r[h])).join(","))];
         const blob = new Blob([lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
@@ -1216,11 +1294,9 @@
         el.loginError.classList.remove("show");
         const key = el.adminKeyInput.value.trim();
         if (!key) return;
-
         el.loginBtn.disabled = true;
         el.loginBtn.textContent = "Verifying...";
         state.apiKey = key;
-
         try {
           await loadSummary();
           sessionStorage.setItem(STORAGE_KEY, key);
@@ -1242,24 +1318,12 @@
           state.activeTab = tab;
           el.tabs.forEach(t => t.setAttribute("aria-selected", String(t.dataset.tab === tab)));
           updateStatusFilterOptions();
-          try {
-            await loadTabRows();
-          } catch (err) {
-            showToast(err.message, true);
-          }
+          try { await loadTabRows(); } catch (err) { showToast(err.message, true); }
         });
       });
 
-      el.searchInput.addEventListener("input", () => {
-        state.search = el.searchInput.value;
-        renderTable();
-      });
-
-      el.statusFilter.addEventListener("change", () => {
-        state.statusFilter = el.statusFilter.value;
-        renderTable();
-      });
-
+      el.searchInput.addEventListener("input", () => { state.search = el.searchInput.value; renderTable(); });
+      el.statusFilter.addEventListener("change", () => { state.statusFilter = el.statusFilter.value; renderTable(); });
       el.exportCsvBtn.addEventListener("click", exportCsv);
       el.refreshCampaignCountBtn.addEventListener("click", refreshCampaignPreview);
       el.sendCampaignBtn.addEventListener("click", sendCampaign);
@@ -1289,12 +1353,8 @@
       }
 
       el.refreshBtn.addEventListener("click", async () => {
-        try {
-          await Promise.all([loadSummary(), loadTabRows()]);
-          showToast("Refreshed.");
-        } catch (err) {
-          showToast(err.message, true);
-        }
+        try { await Promise.all([loadSummary(), loadTabRows()]); showToast("Refreshed."); }
+        catch (err) { showToast(err.message, true); }
       });
 
       el.signOutBtn.addEventListener("click", signOut);
@@ -1306,15 +1366,11 @@
         const newStatus = target.value;
         try {
           await apiFetch(`/api/admin/leads/${state.activeTab}/${id}/status`, {
-            method: "PATCH",
-            body: JSON.stringify({ status: newStatus })
+            method: "PATCH", body: JSON.stringify({ status: newStatus })
           });
           await Promise.all([loadSummary(), loadTabRows()]);
           showToast(`Updated #${id} to ${newStatus}.`);
-        } catch (err) {
-          showToast(err.message, true);
-          await loadTabRows();
-        }
+        } catch (err) { showToast(err.message, true); await loadTabRows(); }
       });
 
       el.tableBody.addEventListener("click", async (e) => {
@@ -1326,9 +1382,7 @@
           await apiFetch(`/api/admin/leads/${state.activeTab}/${id}`, { method: "DELETE" });
           await Promise.all([loadSummary(), loadTabRows()]);
           showToast(`Deleted #${id}.`);
-        } catch (err) {
-          showToast(err.message, true);
-        }
+        } catch (err) { showToast(err.message, true); }
       });
 
       if (state.apiKey) {

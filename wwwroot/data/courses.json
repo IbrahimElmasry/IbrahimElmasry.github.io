@@ -1,0 +1,82 @@
+[
+  {
+    "id": "csharp-dotnet-foundations",
+    "title": "C# & .NET Foundations",
+    "titleAr": "أساسيات C# و .NET",
+    "summary": "Core language fluency, OOP, LINQ, async/await, and clean project structure for real-world .NET development.",
+    "summaryAr": "إتقان أساسيات اللغة والبرمجة كائنية التوجه و LINQ والبرمجة غير المتزامنة وبنية المشاريع النظيفة لتطوير .NET عملي.",
+    "tags": [
+      "C#",
+      "OOP & SOLID",
+      "LINQ",
+      "Async / Await",
+      ".NET Runtime"
+    ],
+    "published": true,
+    "sortOrder": 1
+  },
+  {
+    "id": "aspnet-core-apis-efcore",
+    "title": "ASP.NET Core APIs & EF Core",
+    "titleAr": "واجهات ASP.NET Core و EF Core",
+    "summary": "Production RESTful Web APIs, Entity Framework Core, SQL Server data modeling, authentication, and clean layered architecture.",
+    "summaryAr": "بناء واجهات برمجة تطبيقات RESTful احترافية باستخدام ASP.NET Core و Entity Framework Core و SQL Server والمصادقة والمعمارية النظيفة.",
+    "tags": [
+      "ASP.NET Core Web API",
+      "EF Core",
+      "SQL Server",
+      "JWT & Identity",
+      "Clean Architecture"
+    ],
+    "published": true,
+    "sortOrder": 2
+  },
+  {
+    "id": "ai-assisted-development",
+    "title": "AI-Assisted Development",
+    "titleAr": "التطوير بمساعدة الذكاء الاصطناعي",
+    "summary": "Practical workflows for using AI tools responsibly across architecture, code review, testing, and debugging without sacrificing engineering rigor.",
+    "summaryAr": "سير عمل عملي لاستخدام أدوات الذكاء الاصطناعي بمسؤولية في المعمارية ومراجعة الكود والاختبار وتصحيح الأخطاء دون التنازل عن الجودة الهندسية.",
+    "tags": [
+      "Prompt Engineering",
+      "Code Review",
+      "Testing Workflows",
+      "Debugging",
+      "Engineering Judgment"
+    ],
+    "published": true,
+    "sortOrder": 3
+  },
+  {
+    "id": "data-structures-algorithms",
+    "title": "Data Structures & Algorithms",
+    "titleAr": "هياكل البيانات والخوارزميات",
+    "summary": "Practical problem-solving foundations in C# covering complexity analysis, core data structures, graphs, trees, and interview-ready patterns.",
+    "summaryAr": "أساسيات حل المشكلات العملية بلغة C# وتشمل تحليل التعقيد وهياكل البيانات الأساسية والرسوم البيانية والأشجار وأنماط المقابلات التقنية.",
+    "tags": [
+      "Big-O Analysis",
+      "Arrays & Hash Maps",
+      "Trees & Graphs",
+      "Dynamic Programming",
+      "C# Problem Solving"
+    ],
+    "published": true,
+    "sortOrder": 4
+  },
+  {
+    "id": "system-design",
+    "title": "System Design",
+    "titleAr": "تصميم الأنظمة",
+    "summary": "Designing dependable backend systems: database indexing, caching, background jobs, rate limiting, observability, and practical scaling trade-offs.",
+    "summaryAr": "تصميم أنظمة خلفية موثوقة تشمل فهرسة قواعد البيانات والتخزين المؤقت والمهام الخلفية وتحديد المعدل والمراقبة وموازنات التوسع العملية.",
+    "tags": [
+      "Database Scaling",
+      "Caching",
+      "Background Jobs",
+      "Rate Limiting",
+      "Reliability"
+    ],
+    "published": true,
+    "sortOrder": 5
+  }
+]

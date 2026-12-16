@@ -10,7 +10,9 @@
     ],
     "projectSlug": "tech-xpress",
     "projectTitle": "Tech Xpress",
-    "icon": "✦"
+    "icon": "✦",
+    "published": true,
+    "sortOrder": 1
   },
   {
     "title": "RESTful APIs & Backend Architecture",
@@ -23,7 +25,9 @@
     ],
     "projectSlug": "ai-elearning-platform",
     "projectTitle": "AI E-Learning Platform",
-    "icon": "⌁"
+    "icon": "⌁",
+    "published": true,
+    "sortOrder": 2
   },
   {
     "title": "E-Commerce & Business Workflows",
@@ -36,7 +40,9 @@
     ],
     "projectSlug": "tech-xpress",
     "projectTitle": "Tech Xpress",
-    "icon": "↗"
+    "icon": "↗",
+    "published": true,
+    "sortOrder": 3
   },
   {
     "title": "Responsive Web Platforms & CMS Solutions",
@@ -49,6 +55,8 @@
     ],
     "projectSlug": "rawafid",
     "projectTitle": "Rawafid",
-    "icon": "✳"
+    "icon": "✳",
+    "published": true,
+    "sortOrder": 4
   }
 ]

@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>portfolio-api-secrets-local</UserSecretsId>
+    <ExcludeFoldersFromDeployment>wwwroot\uploads</ExcludeFoldersFromDeployment>
   </PropertyGroup>
 
   <ItemGroup>
@@ -17,7 +18,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="..\wwwroot\data\profile.json;..\wwwroot\data\projects.json;..\wwwroot\data\experience.json;..\wwwroot\data\skills.json;..\wwwroot\data\services.json;..\wwwroot\data\faqs.json;..\wwwroot\data\process.json;..\wwwroot\data\testimonials.json;..\wwwroot\data\certificates.json;..\wwwroot\data\devcare-pricing.json">
+    <Content Remove="wwwroot\uploads\**" />
+    <None Remove="wwwroot\uploads\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\wwwroot\data\profile.json;..\wwwroot\data\projects.json;..\wwwroot\data\courses.json;..\wwwroot\data\experience.json;..\wwwroot\data\skills.json;..\wwwroot\data\services.json;..\wwwroot\data\faqs.json;..\wwwroot\data\process.json;..\wwwroot\data\testimonials.json;..\wwwroot\data\certificates.json;..\wwwroot\data\devcare-pricing.json">
       <Link>ContentSeed\data\%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
