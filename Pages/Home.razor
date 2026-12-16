@@ -139,7 +139,7 @@
                     <span class="service-card-eyebrow">@(Lang.IsArabic ? "حافظ على استقراره" : "KEEP IT RUNNING")</span>
                     <h3>@(Lang.IsArabic ? "DevCare — الرعاية المستمرة" : "DevCare")</h3>
                     <p>@(Lang.IsArabic ? "دعم فني مستمر، تحديثات دورية، نسخ احتياطي لقواعد البيانات، مراقبة الأمان وحل المشكلات — مع خطط DevCare وDevCare Plus." : "Ongoing technical support, runtime and dependency updates, database backups, security checks, and issue resolution—with DevCare and DevCare Plus plans.")</p>
-                    <span class="service-card-meta">@(Lang.IsArabic ? "ابتداءً من $90 / ربع سنوي" : "From $90 / quarter")</span>
+                    <span class="service-card-meta">@(Lang.IsArabic ? $"ابتداءً من {pricing.Money(pricing.DevCareQuarterly)} / ربع سنوي" : $"From {pricing.Money(pricing.DevCareQuarterly)} / quarter")</span>
                     <div class="service-card-footer">
                         <span>@(Lang.IsArabic ? "استكشف DevCare" : "Explore DevCare")</span>
                         <span class="arrow-icon" aria-hidden="true">@(Lang.IsArabic ? "←" : "→")</span>
@@ -791,8 +791,8 @@
                 </summary>
                 <p class="faq-answer">
                     @(Lang.IsArabic
-                        ? "تشمل DevCare (ابتداءً من $90/ربع سنوي) وDevCare Plus (ابتداءً من $120/ربع سنوي) التحديثات الدورية، فحص الأمان، النسخ الاحتياطي لقواعد البيانات، مراقبة التوقف، والدعم الفني المباشر — بدون عقود طويلة. يمكنك استعراض الباقات في صفحة DevCare والاشتراك مباشرة عبر واتساب."
-                        : "DevCare (from $90/quarter) and DevCare Plus (from $120/quarter) cover runtime and dependency updates, security checks, database backups and restore checks, uptime monitoring, and priority support—with no long-term contracts. See the DevCare page for full details and start via WhatsApp.")
+                        ? $"تشمل DevCare (ابتداءً من {pricing.Money(pricing.DevCareQuarterly)}/ربع سنوي) وDevCare Plus (ابتداءً من {pricing.Money(pricing.DevCarePlusQuarterly)}/ربع سنوي) التحديثات الدورية، فحص الأمان، النسخ الاحتياطي لقواعد البيانات، مراقبة التوقف، والدعم الفني المباشر — بدون عقود طويلة. يمكنك استعراض الباقات في صفحة DevCare والاشتراك مباشرة عبر واتساب."
+                        : $"DevCare (from {pricing.Money(pricing.DevCareQuarterly)}/quarter) and DevCare Plus (from {pricing.Money(pricing.DevCarePlusQuarterly)}/quarter) cover runtime and dependency updates, security checks, database backups and restore checks, uptime monitoring, and priority support—with no long-term contracts. See the DevCare page for full details and start via WhatsApp.")
                 </p>
             </details>
 
@@ -884,6 +884,7 @@
 
 @code {
     private Profile profile = new();
+    private DevCarePricing pricing = new();
     private List<Project> projects = [];
     private List<Experience> experience = [];
     private List<Skill> skills = [];
@@ -896,6 +897,7 @@
     {
         Lang.OnLanguageChanged += HandleLangChanged;
         profile = await Content.GetProfileAsync();
+        pricing = await Content.GetDevCarePricingAsync();
         projects = await Content.GetProjectsAsync();
         experience = await Content.GetExperienceAsync();
         skills = await Content.GetSkillsAsync();

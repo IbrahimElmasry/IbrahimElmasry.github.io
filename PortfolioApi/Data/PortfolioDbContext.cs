@@ -11,6 +11,7 @@ public class PortfolioDbContext(DbContextOptions<PortfolioDbContext> options) : 
     public DbSet<MaintenanceInquiry> MaintenanceInquiries => Set<MaintenanceInquiry>();
     public DbSet<NewsletterCampaignDraft> NewsletterCampaignDrafts => Set<NewsletterCampaignDraft>();
     public DbSet<NewsletterCampaignSend> NewsletterCampaignSends => Set<NewsletterCampaignSend>();
+    public DbSet<SiteContentDocument> SiteContentDocuments => Set<SiteContentDocument>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -78,6 +79,16 @@ public class PortfolioDbContext(DbContextOptions<PortfolioDbContext> options) : 
             entity.Property(e => e.SentAtUtc).HasDefaultValueSql("GETUTCDATE()");
             entity.HasIndex(e => e.CampaignId).IsUnique();
             entity.HasIndex(e => e.SentAtUtc);
+        });
+
+        modelBuilder.Entity<SiteContentDocument>(entity =>
+        {
+            entity.ToTable("SiteContentDocuments");
+            entity.HasKey(e => e.Key);
+            entity.Property(e => e.Key).HasMaxLength(100);
+            entity.Property(e => e.ContentType).IsRequired().HasMaxLength(100);
+            entity.Property(e => e.Content).IsRequired();
+            entity.Property(e => e.UpdatedAtUtc).HasDefaultValueSql("GETUTCDATE()");
         });
 
         modelBuilder.Entity<MaintenanceInquiry>(entity =>

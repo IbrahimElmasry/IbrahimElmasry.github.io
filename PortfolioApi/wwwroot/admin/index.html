@@ -356,6 +356,12 @@
     }
 
     .campaign-panel { padding: 24px; }
+    .content-panel { padding: 24px; }
+    .content-editor-layout { display: grid; grid-template-columns: minmax(220px, 0.32fr) minmax(0, 1fr); gap: 20px; }
+    .content-editor-help { color: var(--muted); font-size: 0.88rem; }
+    .content-editor { min-height: 520px; width: 100%; resize: vertical; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 0.84rem; line-height: 1.55; }
+    .content-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+    @media (max-width: 760px) { .content-editor-layout { grid-template-columns: 1fr; } .content-editor { min-height: 380px; } }
     .campaign-layout {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr);
@@ -470,6 +476,7 @@
           <button type="button" class="tab-btn" role="tab" data-tab="newsletter" aria-selected="false">Newsletter</button>
           <button type="button" class="tab-btn" role="tab" data-tab="maintenance" aria-selected="false">Maintenance</button>
           <button type="button" class="tab-btn" role="tab" data-tab="campaign" aria-selected="false">Newsletter Campaigns</button>
+          <button type="button" class="tab-btn" role="tab" data-tab="content" aria-selected="false">Site Content</button>
         </div>
 
         <div class="toolbar" id="leadsToolbar">
@@ -546,6 +553,33 @@
             </div>
           </div>
         </section>
+
+        <section id="contentPanel" class="content-panel hidden" aria-label="Site content editor">
+          <div class="content-editor-layout">
+            <div>
+              <p class="eyebrow" style="margin:0">Published content</p>
+              <div class="field">
+                <label for="contentDocumentSelect">Content document</label>
+                <select id="contentDocumentSelect" class="select" aria-label="Choose a content document">
+                  <option value="">Loading documents…</option>
+                </select>
+              </div>
+              <p class="content-editor-help">Edits are saved to the API database and appear on the site without a GitHub Pages redeploy. JSON must remain valid. Article files are Markdown; keep your text and quotes in your own words.</p>
+              <p class="content-editor-help">If the API is sleeping or unavailable, the site continues to show its bundled JSON and Markdown content.</p>
+              <button type="button" class="btn" id="reloadContentBtn">Reload from database</button>
+            </div>
+            <div>
+              <div class="field">
+                <label for="contentDocumentEditor">Document content</label>
+                <textarea id="contentDocumentEditor" class="input content-editor" spellcheck="false" disabled placeholder="Choose a document to edit."></textarea>
+              </div>
+              <div class="content-meta">
+                <span id="contentDocumentStatus" class="content-editor-help" role="status">Choose a document to begin.</span>
+                <button type="button" class="btn btn-teal" id="saveContentBtn" disabled>Save content</button>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
   </main>
@@ -559,7 +593,9 @@
         activeTab: "contacts",
         rows: [],
         search: "",
-        statusFilter: ""
+        statusFilter: "",
+        contentDirty: false,
+        contentDocuments: []
       };
 
       const el = {
@@ -581,6 +617,12 @@
         leadsToolbar: document.getElementById("leadsToolbar"),
         leadsTableWrap: document.getElementById("leadsTableWrap"),
         campaignPanel: document.getElementById("campaignPanel"),
+        contentPanel: document.getElementById("contentPanel"),
+        contentDocumentSelect: document.getElementById("contentDocumentSelect"),
+        contentDocumentEditor: document.getElementById("contentDocumentEditor"),
+        contentDocumentStatus: document.getElementById("contentDocumentStatus"),
+        reloadContentBtn: document.getElementById("reloadContentBtn"),
+        saveContentBtn: document.getElementById("saveContentBtn"),
         campaignSubject: document.getElementById("campaignSubject"),
         campaignContent: document.getElementById("campaignContent"),
         campaignRecipientCount: document.getElementById("campaignRecipientCount"),
@@ -689,11 +731,18 @@
 
       async function loadTabRows() {
         const isCampaign = state.activeTab === "campaign";
-        el.leadsToolbar.classList.toggle("hidden", isCampaign);
-        el.leadsTableWrap.classList.toggle("hidden", isCampaign);
+        const isContent = state.activeTab === "content";
+        const isSpecialTab = isCampaign || isContent;
+        el.leadsToolbar.classList.toggle("hidden", isSpecialTab);
+        el.leadsTableWrap.classList.toggle("hidden", isSpecialTab);
         el.campaignPanel.classList.toggle("hidden", !isCampaign);
+        el.contentPanel.classList.toggle("hidden", !isContent);
         if (isCampaign) {
           await loadCampaignWorkspace();
+          return;
+        }
+        if (isContent) {
+          await loadContentWorkspace();
           return;
         }
 
@@ -701,6 +750,87 @@
         const data = await apiFetch("/api/admin/" + state.activeTab);
         state.rows = Array.isArray(data) ? data : [];
         renderTable();
+      }
+
+      const contentLabels = {
+        profile: "Profile",
+        projects: "Projects",
+        experience: "Experience",
+        skills: "Skills",
+        services: "Services",
+        faqs: "FAQs",
+        process: "Process",
+        testimonials: "Testimonials",
+        certificates: "Certificates",
+        "articles-index": "Articles index",
+        "article-deverp-wal": "Article: DevERP WAL",
+        "article-efcore-tuning": "Article: EF Core tuning",
+        "article-clean-architecture": "Article: Clean Architecture",
+        "devcare-pricing": "DevCare prices"
+      };
+
+      async function loadContentWorkspace(selectedKey = el.contentDocumentSelect.value) {
+        try {
+          const documents = await apiFetch("/api/admin/content");
+          state.contentDocuments = documents;
+          el.contentDocumentSelect.replaceChildren(new Option("Choose a document", ""));
+          for (const document of documents) {
+            el.contentDocumentSelect.add(new Option(contentLabels[document.key] || document.key, document.key));
+          }
+          if (selectedKey && documents.some(document => document.key === selectedKey)) {
+            el.contentDocumentSelect.value = selectedKey;
+            await openContentDocument(selectedKey);
+          } else {
+            el.contentDocumentSelect.value = "";
+            el.contentDocumentEditor.value = "";
+            el.contentDocumentEditor.disabled = true;
+            el.saveContentBtn.disabled = true;
+            el.contentDocumentStatus.textContent = `${documents.length} editable documents loaded.`;
+          }
+        } catch (err) {
+          el.contentDocumentStatus.textContent = err.message || "Could not load site content.";
+          showToast(err.message || "Could not load site content.", true);
+        }
+      }
+
+      async function openContentDocument(key) {
+        if (!key) return;
+        if (state.contentDirty && !window.confirm("Discard unsaved content changes?")) {
+          el.contentDocumentSelect.value = el.contentDocumentSelect.dataset.loadedKey || "";
+          return;
+        }
+        const document = await apiFetch(`/api/admin/content/${encodeURIComponent(key)}`);
+        el.contentDocumentSelect.dataset.loadedKey = key;
+        el.contentDocumentEditor.value = document.content;
+        el.contentDocumentEditor.disabled = false;
+        state.contentDirty = false;
+        el.saveContentBtn.disabled = true;
+        el.contentDocumentStatus.textContent = `${document.contentType} · updated ${formatDate(document.updatedAtUtc)} · ${document.content.length.toLocaleString()} characters`;
+      }
+
+      async function saveContentDocument() {
+        const key = el.contentDocumentSelect.value;
+        if (!key || !state.contentDirty) return;
+        const document = state.contentDocuments.find(item => item.key === key);
+        if (document?.contentType === "application/json") {
+          try { JSON.parse(el.contentDocumentEditor.value); }
+          catch (_) { showToast("Fix the JSON syntax before saving.", true); return; }
+        }
+        el.saveContentBtn.disabled = true;
+        try {
+          const result = await apiFetch(`/api/admin/content/${encodeURIComponent(key)}`, {
+            method: "PUT",
+            body: JSON.stringify({ content: el.contentDocumentEditor.value })
+          });
+          state.contentDirty = false;
+          el.contentDocumentSelect.dataset.loadedKey = key;
+          el.contentDocumentStatus.textContent = `${result.contentType} · saved ${formatDate(result.updatedAtUtc)} · ${result.content.length.toLocaleString()} characters`;
+          showToast("Site content saved.");
+        } catch (err) {
+          showToast(err.message || "Could not save site content.", true);
+        } finally {
+          el.saveContentBtn.disabled = !state.contentDirty;
+        }
       }
 
       let campaignRecipientCount = null;
@@ -1140,6 +1270,16 @@
       el.campaignDraftSelect.addEventListener("change", () => {
         openCampaignDraft(el.campaignDraftSelect.value).catch(err => showToast(err.message || "Could not open draft.", true));
       });
+      el.contentDocumentSelect.addEventListener("change", () => {
+        openContentDocument(el.contentDocumentSelect.value).catch(err => showToast(err.message || "Could not open content.", true));
+      });
+      el.contentDocumentEditor.addEventListener("input", () => {
+        state.contentDirty = true;
+        el.saveContentBtn.disabled = false;
+        el.contentDocumentStatus.textContent = "Unsaved changes";
+      });
+      el.reloadContentBtn.addEventListener("click", () => loadContentWorkspace(el.contentDocumentSelect.value));
+      el.saveContentBtn.addEventListener("click", saveContentDocument);
       for (const input of [el.campaignSubject, el.campaignContent]) {
         input.addEventListener("input", () => {
           campaignDirty = Boolean(activeDraftId) || Boolean(input.value.trim());

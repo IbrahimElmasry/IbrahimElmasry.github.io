@@ -310,6 +310,31 @@ namespace PortfolioApi.Migrations
 
                     b.ToTable("NewsletterSubscribers", (string)null);
                 });
+
+            modelBuilder.Entity("PortfolioApi.Models.SiteContentDocument", b =>
+                {
+                    b.Property<string>("Key")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETUTCDATE()");
+
+                    b.HasKey("Key");
+
+                    b.ToTable("SiteContentDocuments", (string)null);
+                });
 #pragma warning restore 612, 618
         }
     }
