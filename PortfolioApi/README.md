@@ -47,6 +47,10 @@ PortfolioApi/
 - `GET /api/admin/waitlist` — List waitlist entries (optional `?status=New|Contacted|Archived`)
 - `GET /api/admin/newsletter` — List newsletter subscribers (optional `?active=true|false`)
 - `GET /api/admin/maintenance` — List DevCare inquiries (optional `?status=New|Contacted|Archived`)
+- `GET /api/content/{key}` — Read published site content (public JSON or Markdown document)
+- `GET /api/admin/content` — List editable site content documents
+- `GET /api/admin/content/{key}` — Read a document for editing
+- `PUT /api/admin/content/{key}` — Save valid JSON or Markdown content
 - `PATCH /api/admin/leads/{type}/{id}/status` — Update status (`type`: `contacts`, `waitlist`, `newsletter`, `maintenance`)
 - `DELETE /api/admin/leads/{type}/{id}` — Permanently delete a lead
 
@@ -56,12 +60,7 @@ PortfolioApi/
 
 ## Local Development Setup
 
-1. **Configure local secrets** (stored outside git via .NET User Secrets):
-   ```powershell
-   cd PortfolioApi
-   dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=(localdb)\mssqllocaldb;Database=PortfolioLeadsDb;Trusted_Connection=True;TrustServerCertificate=True;"
-   dotnet user-secrets set "Admin:ApiKey" "replace-with-a-strong-random-key"
-   ```
+1. Configure local values through process or operating-system environment variables only. Required names are `ConnectionStrings__DefaultConnection`, `Admin__ApiKey`, and (when testing email) `Resend__ApiKey`. Do not put secret values or connection strings in this repository, command history, or logs.
 
 2. **Create and apply the initial EF Core migration**:
    ```powershell
@@ -92,13 +91,10 @@ Deploy `PortfolioApi` on MonsterASP.NET's free tier with the **.NET 10 LTS** run
 ### Step 2: Provision the Free SQL Server Database
 1. In the MonsterASP Control Panel, go to **Databases → MS SQL Server → Add Database**.
 2. Use database `db87988` on server `db87988.databaseasp.net`, and create or select its database user with a strong password.
-3. Copy the **Connection String** shown by MonsterASP. It will look like:
-   ```text
-   Server=dbXXXX.public.databaseasp.net;Database=dbXXXX;User Id=dbXXXX;Password=YOUR_DB_PASSWORD;Encrypt=True;TrustServerCertificate=True;
-   ```
+3. Set the MonsterASP-provided connection string only in the server environment variable `ConnectionStrings__DefaultConnection`. Do not copy it into repository files, source code, or logs.
 
 ### Step 3: Generate a Strong Admin API Key
-Generate a random 32+ character key locally in PowerShell (do **not** commit it to git — save it in your password manager):
+Generate a random 32+ character key locally in PowerShell, then place it only in the server's `Admin__ApiKey` environment variable. Do not write the value into repository files or logs:
 ```powershell
 [Convert]::ToBase64String((1..32 | ForEach-Object { Get-Random -Minimum 0 -Maximum 256 }))
 ```
@@ -140,12 +136,14 @@ Configure these environment variables in MonsterASP's **Environment Variables** 
 
 All notification, test, and newsletter messages use `contact@ibrahimtarek.dev` as both From and Reply-To. The Resend key must be supplied only through the `Resend__ApiKey` environment variable and must never be committed or logged. New contact, waitlist, DevCare, and newsletter leads trigger an owner notification. The admin Newsletter Campaigns tab supports saved drafts, a fixed site-styled preview, active subscriber management, a test message to the owner, and a separately confirmed broadcast to active subscribers. Newsletter sends are individualized; each includes a visible unsubscribe link and one-click unsubscribe headers. Sent history records recipient, success, and failure counts. Check SPF/DKIM verification in Resend's Domains dashboard; the application does not change DNS.
 
+The **Site Content** admin tab edits the profile and active JSON collections, the article index and Markdown articles, and the DevCare plan prices. On first application of the site-content migration, the API database is seeded byte-for-byte from the corresponding bundled files in `wwwroot/data` and `wwwroot/content/articles`. Saved edits are stored in SQL Server and are returned by the public content API. The Blazor app uses its bundled files as fallback if the API is asleep or unavailable, so site content remains available without the API.
+
 Restart the site's Application Pool in MonsterASP after saving.
 
 ### Step 8: Verify the Live API & Admin Dashboard
 1. Open `https://<your-monsterasp-domain>/api/health` in your browser → should return `{"status":"ok","timestampUtc":"..."}`.
 2. Open `https://<your-monsterasp-domain>/admin` → paste your `Admin__ApiKey` to unlock the dashboard.
-3. Confirm the 4 tabs (Contacts, Course Waitlist, Newsletter, Maintenance) load with `0` entries and zero errors.
+3. Confirm Contacts, Course Waitlist, Newsletter, Maintenance, Newsletter Campaigns, and Site Content load without errors.
 
 ### Step 9: Connect the Blazor Frontend (`wwwroot/data/profile.json`)
 Once the API is live over HTTPS, open `wwwroot/data/profile.json` in the repository and set `apiBaseUrl` (with **no trailing slash**):
@@ -166,5 +164,5 @@ Until `apiBaseUrl` is set, the Blazor frontend stays in an honest fallback state
 If you later prefer a Linux VPS (Ubuntu) on Oracle Cloud Always Free:
 1. Install the **.NET 10 ASP.NET Core Runtime** (`aspnetcore-runtime-10.0`) and **SQL Server Express** (or point to a managed SQL Server instance).
 2. Publish with `dotnet publish PortfolioApi/PortfolioApi.csproj -c Release -o /var/www/portfolio-api`.
-3. Create a `systemd` service with an `EnvironmentFile` (`chmod 600`) containing `ConnectionStrings__DefaultConnection=...` and `Admin__ApiKey=...`.
+3. Configure the service manager to provide `ConnectionStrings__DefaultConnection` and `Admin__ApiKey` as process environment variables. Keep their values out of repository files and logs.
 4. Reverse-proxy with **Caddy** (automatic HTTPS) to `http://127.0.0.1:5000`.

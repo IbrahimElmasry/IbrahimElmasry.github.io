@@ -38,8 +38,8 @@
             </div>
             <p class="subpage-price-note">
                 @(Lang.IsArabic
-                    ? "ابتداءً من $90 / ربع سنوي (DevCare) أو $120 / ربع سنوي (DevCare Plus) · بدون بوابة دفع إلكتروني — يتم التأكيد مباشرة عبر واتساب."
-                    : "Starting from $90 / quarter (DevCare) or $120 / quarter (DevCare Plus) · No online checkout—confirmed directly via WhatsApp.")
+                    ? $"ابتداءً من {pricing.Money(pricing.DevCareQuarterly)} / ربع سنوي (DevCare) أو {pricing.Money(pricing.DevCarePlusQuarterly)} / ربع سنوي (DevCare Plus) · بدون بوابة دفع إلكتروني — يتم التأكيد مباشرة عبر واتساب."
+                    : $"Starting from {pricing.Money(pricing.DevCareQuarterly)} / quarter (DevCare) or {pricing.Money(pricing.DevCarePlusQuarterly)} / quarter (DevCare Plus) · No online checkout—confirmed directly via WhatsApp.")
             </p>
         </div>
     </div>
@@ -75,7 +75,7 @@
                             : "For live websites and production backends that need reliable updates, security patching, backups, and uptime monitoring.")
                     </p>
                     <p class="devcare-tier-price">
-                        @(Lang.IsArabic ? "$90 / ربع سنوي · أو $300 / سنويًا (توفير شهرين)" : "$90 / quarter · or $300 / year (saves 2 months)")
+                        @(Lang.IsArabic ? $"{pricing.Money(pricing.DevCareQuarterly)} / ربع سنوي · أو {pricing.Money(pricing.DevCareAnnual)} / سنويًا (توفير {pricing.ArabicMonthsSaved(pricing.DevCareQuarterly, pricing.DevCareAnnual)})" : $"{pricing.Money(pricing.DevCareQuarterly)} / quarter · or {pricing.Money(pricing.DevCareAnnual)} / year (saves {pricing.MonthsSaved(pricing.DevCareQuarterly, pricing.DevCareAnnual)} months)")
                     </p>
                 </div>
             </article>
@@ -95,7 +95,7 @@
                             : "Everything in DevCare plus weekly database backups, a monthly performance report, and priority WhatsApp support within 12 hours.")
                     </p>
                     <p class="devcare-tier-price">
-                        @(Lang.IsArabic ? "$120 / ربع سنوي · أو $400 / سنويًا (توفير شهرين)" : "$120 / quarter · or $400 / year (saves 2 months)")
+                        @(Lang.IsArabic ? $"{pricing.Money(pricing.DevCarePlusQuarterly)} / ربع سنوي · أو {pricing.Money(pricing.DevCarePlusAnnual)} / سنويًا (توفير {pricing.ArabicMonthsSaved(pricing.DevCarePlusQuarterly, pricing.DevCarePlusAnnual)})" : $"{pricing.Money(pricing.DevCarePlusQuarterly)} / quarter · or {pricing.Money(pricing.DevCarePlusAnnual)} / year (saves {pricing.MonthsSaved(pricing.DevCarePlusQuarterly, pricing.DevCarePlusAnnual)} months)")
                     </p>
                 </div>
             </article>
@@ -203,11 +203,11 @@
 
                 <div class="pricing-amount-block">
                     <div class="pricing-monthly">
-                        <strong>$30</strong>
+                        <strong>@pricing.Money(pricing.DevCareQuarterlyMonthly)</strong>
                         <span>@(Lang.IsArabic ? "/ شهريًا" : "/ month")</span>
                     </div>
                     <p class="pricing-due">
-                        @(Lang.IsArabic ? "المستحق اليوم: $90 / ربع سنوي" : "Due today: $90 / quarter")
+                        @(Lang.IsArabic ? $"المستحق اليوم: {pricing.Money(pricing.DevCareQuarterly)} / ربع سنوي" : $"Due today: {pricing.Money(pricing.DevCareQuarterly)} / quarter")
                     </p>
                 </div>
 
@@ -223,35 +223,41 @@
                     <button type="button"
                             class="button button-outline pricing-btn-full"
                             disabled="@isProcessing"
-                            @onclick='() => StartPlanWhatsAppAsync("DevCare Quarterly", "DevCare Quarterly ($90/quarter)")'>
+                            @onclick='() => StartPlanWhatsAppAsync("DevCare Quarterly", $"DevCare Quarterly ({pricing.Money(pricing.DevCareQuarterly)}/quarter)")'>
                         @(Lang.IsArabic ? "اشترك في DevCare ربع سنوي" : "Subscribe to DevCare Quarterly") <span aria-hidden="true">↗</span>
                     </button>
                 </div>
             </article>
 
             <article class="pricing-card is-featured">
-                <span class="pricing-badge">@(Lang.IsArabic ? "أفضل قيمة · وفر شهرين ($60)" : "Best Value · Saves 2 months ($60)")</span>
+                @if (pricing.DevCareQuarterlySavings > 0)
+                {
+                    <span class="pricing-badge">@(Lang.IsArabic ? $"أفضل قيمة · وفر {pricing.ArabicMonthsSaved(pricing.DevCareQuarterly, pricing.DevCareAnnual)} ({pricing.Money(pricing.DevCareQuarterlySavings)})" : $"Best Value · Saves {pricing.MonthsSaved(pricing.DevCareQuarterly, pricing.DevCareAnnual)} months ({pricing.Money(pricing.DevCareQuarterlySavings)})")</span>
+                }
                 <div class="pricing-card-head">
                     <span class="eyebrow">@(Lang.IsArabic ? "DEVCARE · سنوي" : "DEVCARE · ANNUAL")</span>
                     <h3>DevCare Annual</h3>
                     <p class="pricing-card-sub">
-                        @(Lang.IsArabic ? "نفس الرعاية الأساسية مع توفير $60 سنويًا." : "Full core DevCare coverage with 2 months free.")
+                        @(Lang.IsArabic ? $"نفس الرعاية الأساسية مع توفير {pricing.Money(pricing.DevCareQuarterlySavings)} سنويًا." : $"Full core DevCare coverage with {pricing.MonthsSaved(pricing.DevCareQuarterly, pricing.DevCareAnnual)} months free.")
                     </p>
                 </div>
 
                 <div class="pricing-amount-block">
                     <div class="pricing-monthly">
-                        <strong>$25</strong>
+                        <strong>@pricing.Money(pricing.DevCareAnnualMonthly)</strong>
                         <span>@(Lang.IsArabic ? "/ شهريًا" : "/ month")</span>
                     </div>
                     <p class="pricing-due">
-                        @(Lang.IsArabic ? "المستحق اليوم: $300 / سنويًا (يوفر $60)" : "Due today: $300 / year (saves $60)")
+                        @(Lang.IsArabic ? $"المستحق اليوم: {pricing.Money(pricing.DevCareAnnual)} / سنويًا (يوفر {pricing.Money(pricing.DevCareQuarterlySavings)})" : $"Due today: {pricing.Money(pricing.DevCareAnnual)} / year (saves {pricing.Money(pricing.DevCareQuarterlySavings)})")
                     </p>
                 </div>
 
                 <ul class="check-list">
                     <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "كل مزايا DevCare ربع السنوي بالكامل" : "Everything in DevCare Quarterly")</span></li>
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "توفير شهرين كاملين ($60 سنويًا)" : "Saves 2 months ($60/year)")</span></li>
+                    @if (pricing.DevCareQuarterlySavings > 0)
+                    {
+                        <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? $"توفير {pricing.ArabicMonthsSaved(pricing.DevCareQuarterly, pricing.DevCareAnnual)} كاملين ({pricing.Money(pricing.DevCareQuarterlySavings)} سنويًا)" : $"Saves {pricing.MonthsSaved(pricing.DevCareQuarterly, pricing.DevCareAnnual)} months ({pricing.Money(pricing.DevCareQuarterlySavings)}/year)")</span></li>
+                    }
                     <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "فوترة سنوية واحدة مريحة" : "Simple single annual billing")</span></li>
                     <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "دعم تقني مباشر عبر واتساب والبريد" : "Direct WhatsApp & email support")</span></li>
                     <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "بدون عقود — إلغاء في أي وقت" : "No contracts — cancel anytime")</span></li>
@@ -261,7 +267,7 @@
                     <button type="button"
                             class="button button-teal pricing-btn-full"
                             disabled="@isProcessing"
-                            @onclick='() => StartPlanWhatsAppAsync("DevCare Annual", "DevCare Annual ($300/year)")'>
+                            @onclick='() => StartPlanWhatsAppAsync("DevCare Annual", $"DevCare Annual ({pricing.Money(pricing.DevCareAnnual)}/year)")'>
                         @(Lang.IsArabic ? "اشترك في DevCare سنوي" : "Subscribe to DevCare Annual") <span aria-hidden="true">↗</span>
                     </button>
                 </div>
@@ -278,11 +284,11 @@
 
                 <div class="pricing-amount-block">
                     <div class="pricing-monthly">
-                        <strong>$40</strong>
+                        <strong>@pricing.Money(pricing.DevCarePlusQuarterlyMonthly)</strong>
                         <span>@(Lang.IsArabic ? "/ شهريًا" : "/ month")</span>
                     </div>
                     <p class="pricing-due">
-                        @(Lang.IsArabic ? "المستحق اليوم: $120 / ربع سنوي" : "Due today: $120 / quarter")
+                        @(Lang.IsArabic ? $"المستحق اليوم: {pricing.Money(pricing.DevCarePlusQuarterly)} / ربع سنوي" : $"Due today: {pricing.Money(pricing.DevCarePlusQuarterly)} / quarter")
                     </p>
                 </div>
 
@@ -298,29 +304,32 @@
                     <button type="button"
                             class="button button-outline pricing-btn-full"
                             disabled="@isProcessing"
-                            @onclick='() => StartPlanWhatsAppAsync("DevCare Plus Quarterly", "DevCare Plus Quarterly ($120/quarter)")'>
+                            @onclick='() => StartPlanWhatsAppAsync("DevCare Plus Quarterly", $"DevCare Plus Quarterly ({pricing.Money(pricing.DevCarePlusQuarterly)}/quarter)")'>
                         @(Lang.IsArabic ? "اشترك في DevCare Plus ربع سنوي" : "Subscribe to DevCare Plus Quarterly") <span aria-hidden="true">↗</span>
                     </button>
                 </div>
             </article>
 
             <article class="pricing-card is-featured is-plus-featured">
-                <span class="pricing-badge">@(Lang.IsArabic ? "أفضل قيمة · وفر شهرين ($80)" : "Best Value · Saves 2 months ($80)")</span>
+                @if (pricing.DevCarePlusQuarterlySavings > 0)
+                {
+                    <span class="pricing-badge">@(Lang.IsArabic ? $"أفضل قيمة · وفر {pricing.ArabicMonthsSaved(pricing.DevCarePlusQuarterly, pricing.DevCarePlusAnnual)} ({pricing.Money(pricing.DevCarePlusQuarterlySavings)})" : $"Best Value · Saves {pricing.MonthsSaved(pricing.DevCarePlusQuarterly, pricing.DevCarePlusAnnual)} months ({pricing.Money(pricing.DevCarePlusQuarterlySavings)})")</span>
+                }
                 <div class="pricing-card-head">
                     <span class="eyebrow">@(Lang.IsArabic ? "DEVCARE PLUS · سنوي" : "DEVCARE PLUS · ANNUAL")</span>
                     <h3>DevCare Plus Annual</h3>
                     <p class="pricing-card-sub">
-                        @(Lang.IsArabic ? "أعلى مستوى من الرعاية والأولوية مع توفير $80 سنويًا." : "Complete priority coverage with 2 months free.")
+                        @(Lang.IsArabic ? $"أعلى مستوى من الرعاية والأولوية مع توفير {pricing.Money(pricing.DevCarePlusQuarterlySavings)} سنويًا." : $"Complete priority coverage with {pricing.MonthsSaved(pricing.DevCarePlusQuarterly, pricing.DevCarePlusAnnual)} months free.")
                     </p>
                 </div>
 
                 <div class="pricing-amount-block">
                     <div class="pricing-monthly">
-                        <strong>$33.33</strong>
+                        <strong>@pricing.Money(pricing.DevCarePlusAnnualMonthly)</strong>
                         <span>@(Lang.IsArabic ? "/ شهريًا" : "/ month")</span>
                     </div>
                     <p class="pricing-due">
-                        @(Lang.IsArabic ? "المستحق اليوم: $400 / سنويًا (يوفر $80)" : "Due today: $400 / year (saves $80)")
+                        @(Lang.IsArabic ? $"المستحق اليوم: {pricing.Money(pricing.DevCarePlusAnnual)} / سنويًا (يوفر {pricing.Money(pricing.DevCarePlusQuarterlySavings)})" : $"Due today: {pricing.Money(pricing.DevCarePlusAnnual)} / year (saves {pricing.Money(pricing.DevCarePlusQuarterlySavings)})")
                     </p>
                 </div>
 
@@ -329,14 +338,17 @@
                     <li><span class="check-icon" aria-hidden="true">✓</span><span><strong>@(Lang.IsArabic ? "نسخ احتياطي أسبوعي لقواعد البيانات" : "Weekly database backups")</strong></span></li>
                     <li><span class="check-icon" aria-hidden="true">✓</span><span><strong>@(Lang.IsArabic ? "تقرير أداء شهري مفصل" : "Monthly performance report")</strong></span></li>
                     <li><span class="check-icon" aria-hidden="true">✓</span><span><strong>@(Lang.IsArabic ? "دعم واتساب بأولوية خلال ١٢ ساعة" : "Priority WhatsApp support within 12 hours")</strong></span></li>
-                    <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? "توفير شهرين كاملين ($80) · إلغاء في أي وقت" : "Saves 2 months ($80) · cancel anytime")</span></li>
+                    @if (pricing.DevCarePlusQuarterlySavings > 0)
+                    {
+                        <li><span class="check-icon" aria-hidden="true">✓</span><span>@(Lang.IsArabic ? $"توفير {pricing.ArabicMonthsSaved(pricing.DevCarePlusQuarterly, pricing.DevCarePlusAnnual)} كاملين ({pricing.Money(pricing.DevCarePlusQuarterlySavings)}) · إلغاء في أي وقت" : $"Saves {pricing.MonthsSaved(pricing.DevCarePlusQuarterly, pricing.DevCarePlusAnnual)} months ({pricing.Money(pricing.DevCarePlusQuarterlySavings)}) · cancel anytime")</span></li>
+                    }
                 </ul>
 
                 <div class="pricing-card-cta">
                     <button type="button"
                             class="button button-primary pricing-btn-full"
                             disabled="@isProcessing"
-                            @onclick='() => StartPlanWhatsAppAsync("DevCare Plus Annual", "DevCare Plus Annual ($400/year)")'>
+                            @onclick='() => StartPlanWhatsAppAsync("DevCare Plus Annual", $"DevCare Plus Annual ({pricing.Money(pricing.DevCarePlusAnnual)}/year)")'>
                         @(Lang.IsArabic ? "اشترك في DevCare Plus سنوي" : "Subscribe to DevCare Plus Annual") <span aria-hidden="true">↗</span>
                     </button>
                 </div>
@@ -365,7 +377,7 @@
                 <a class="button button-primary" href="book-a-call">
                     @(Lang.IsArabic ? "احجز استشارة مجانية" : "Book a Free Consultation") <span aria-hidden="true">↗</span>
                 </a>
-                <a class="button button-outline" href="@BuildWhatsAppUrl("DevCare Quarterly ($90/quarter)")" target="_blank" rel="noreferrer">
+                <a class="button button-outline" href="@BuildWhatsAppUrl($"DevCare Quarterly ({pricing.Money(pricing.DevCareQuarterly)}/quarter)")" target="_blank" rel="noreferrer">
                     @(Lang.IsArabic ? "تواصل عبر واتساب" : "Message on WhatsApp") <span aria-hidden="true">↗</span>
                 </a>
             </div>
@@ -446,6 +458,7 @@
 
 @code {
     private Profile profile = new();
+    private DevCarePricing pricing = new();
     private string websiteUrl = "";
     private bool isProcessing;
 
@@ -456,6 +469,7 @@
     {
         Lang.OnLanguageChanged += HandleLanguageChanged;
         profile = await Content.GetProfileAsync();
+        pricing = await Content.GetDevCarePricingAsync();
     }
 
     private string BuildWhatsAppUrl(string planLabel)

@@ -122,12 +122,15 @@ if (app.Configuration.GetValue<bool>("Database:AutoMigrate"))
     try
     {
         await db.Database.MigrateAsync();
+        await SiteContentSeeder.SeedMissingAsync(
+            db,
+            logger);
         logger.LogInformation("EF Core migrations applied successfully.");
     }
     catch (Exception ex)
     {
-        logger.LogError(ex, "Failed to apply EF Core migrations on startup.");
-        throw;
+        logger.LogError("Database initialization failed ({ErrorType}).", ex.GetType().Name);
+        throw new InvalidOperationException("Database initialization failed.");
     }
 }
 

@@ -1,17 +1,14 @@
 using System.Globalization;
 using System.Net;
-using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using Microsoft.AspNetCore.Components;
 using PortfolioApp.Models;
 
 namespace PortfolioApp.Services;
 
-public sealed class ArticleService(HttpClient http, NavigationManager navigation)
+public sealed class ArticleService(ContentService content)
 {
-    private const string IndexPath = "content/articles/index.json?v=20261215-3";
     private const string ContentBasePath = "content/articles/";
 
     private List<ArticleItem>? _cachedIndex;
@@ -23,8 +20,7 @@ public sealed class ArticleService(HttpClient http, NavigationManager navigation
         {
             try
             {
-                var uri = new Uri(new Uri(navigation.BaseUri), IndexPath).ToString();
-                var items = await http.GetFromJsonAsync<List<ArticleItem>>(uri) ?? [];
+                var items = await content.GetArticleIndexAsync();
                 _cachedIndex = items
                     .Where(a => !a.Draft && !string.IsNullOrWhiteSpace(a.Slug))
                     .OrderByDescending(a => a.SortDate)
@@ -61,16 +57,8 @@ public sealed class ArticleService(HttpClient http, NavigationManager navigation
             return null;
 
         var fileName = string.IsNullOrWhiteSpace(meta.File) ? $"{meta.Slug}.md" : meta.File;
-        string rawMarkdown;
-        try
-        {
-            var uri = new Uri(new Uri(navigation.BaseUri), $"{ContentBasePath}{fileName}?v=20261215-3").ToString();
-            rawMarkdown = await http.GetStringAsync(uri);
-        }
-        catch (HttpRequestException)
-        {
-            return null;
-        }
+        var rawMarkdown = await content.GetArticleMarkdownAsync($"{ContentBasePath}{fileName}");
+        if (string.IsNullOrWhiteSpace(rawMarkdown)) return null;
 
         var (frontMatter, body) = ParseFrontMatter(rawMarkdown);
 
