@@ -57,7 +57,7 @@ public sealed class ArticleService(ContentService content)
             return null;
 
         var fileName = string.IsNullOrWhiteSpace(meta.File) ? $"{meta.Slug}.md" : meta.File;
-        var rawMarkdown = await content.GetArticleMarkdownAsync($"{ContentBasePath}{fileName}");
+        var rawMarkdown = await content.GetArticleMarkdownBySlugAsync(meta.Slug, $"{ContentBasePath}{fileName}");
         if (string.IsNullOrWhiteSpace(rawMarkdown)) return null;
 
         var (frontMatter, body) = ParseFrontMatter(rawMarkdown);
@@ -80,7 +80,7 @@ public sealed class ArticleService(ContentService content)
             Cover = GetFrontMatterValue(frontMatter, "cover", meta.Cover),
             ReadingTime = GetFrontMatterValue(frontMatter, "readingTime", meta.ReadingTime),
             Draft = false,
-            HtmlContent = RenderMarkdownToHtml(body)
+            HtmlContent = RenderMarkdownToHtml(body, content.ResolveMediaUrl)
         };
 
         _cachedArticles[normalizedSlug] = article;
@@ -194,7 +194,7 @@ public sealed class ArticleService(ContentService content)
         return (fm, body);
     }
 
-    public static string RenderMarkdownToHtml(string markdown)
+    public static string RenderMarkdownToHtml(string markdown, Func<string?, string>? resolveMediaUrl = null)
     {
         if (string.IsNullOrWhiteSpace(markdown))
             return "";
@@ -210,6 +210,14 @@ public sealed class ArticleService(ContentService content)
         var codeLang = "";
         var codeLines = new List<string>();
 
+        string ResolveImg(string rawSrc)
+        {
+            var sanitized = SanitizeUrl(rawSrc);
+            if (string.IsNullOrEmpty(sanitized))
+                return "";
+            return resolveMediaUrl is null ? sanitized : resolveMediaUrl(sanitized);
+        }
+
         void FlushParagraph()
         {
             if (paragraphLines.Count == 0)
@@ -224,7 +232,7 @@ public sealed class ArticleService(ContentService content)
             if (standaloneImg.Success)
             {
                 var alt = WebUtility.HtmlEncode(standaloneImg.Groups[1].Value);
-                var src = SanitizeUrl(standaloneImg.Groups[2].Value);
+                var src = ResolveImg(standaloneImg.Groups[2].Value);
                 if (!string.IsNullOrEmpty(src))
                 {
                     sb.Append("<figure class=\"article-figure\">");
@@ -238,7 +246,7 @@ public sealed class ArticleService(ContentService content)
 
             var classAttr = isFirstParagraph ? " class=\"lead\"" : "";
             isFirstParagraph = false;
-            sb.Append($"<p{classAttr}>{FormatInline(joined)}</p>\n");
+            sb.Append($"<p{classAttr}>{FormatInline(joined, resolveMediaUrl)}</p>\n");
         }
 
         void CloseLists()
@@ -410,7 +418,7 @@ public sealed class ArticleService(ContentService content)
         return sb.ToString();
     }
 
-    private static string FormatInline(string text)
+    private static string FormatInline(string text, Func<string?, string>? resolveMediaUrl = null)
     {
         // Protect inline code spans first so inner markdown characters are untouched.
         var codeSpans = new List<string>();
@@ -427,7 +435,10 @@ public sealed class ArticleService(ContentService content)
         encoded = Regex.Replace(encoded, @"!\[([^\]]*)\]\(([^)\s]+)\)", m =>
         {
             var alt = m.Groups[1].Value;
-            var src = SanitizeUrl(WebUtility.HtmlDecode(m.Groups[2].Value));
+            var rawSrc = SanitizeUrl(WebUtility.HtmlDecode(m.Groups[2].Value));
+            var src = string.IsNullOrEmpty(rawSrc)
+                ? ""
+                : (resolveMediaUrl is null ? rawSrc : resolveMediaUrl(rawSrc));
             return string.IsNullOrEmpty(src)
                 ? alt
                 : $"<img src=\"{WebUtility.HtmlEncode(src)}\" alt=\"{alt}\" loading=\"lazy\" />";

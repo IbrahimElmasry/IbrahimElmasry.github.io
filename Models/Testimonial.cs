@@ -10,4 +10,7 @@ public sealed class Testimonial
     public string Project { get; set; } = "";
     public string SkillHighlight { get; set; } = "";
     public string Relationship { get; set; } = "";
+    public string AvatarUrl { get; set; } = "";
+    public bool Published { get; set; } = true;
+    public int SortOrder { get; set; }
 }

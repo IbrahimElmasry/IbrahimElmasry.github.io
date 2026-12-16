@@ -63,9 +63,50 @@
             </nav>
 
             <div class="topbar-actions">
+                <button type="button"
+                        class="topbar-icon-btn"
+                        @onclick="OpenSearchAsync"
+                        aria-label="@(Lang.IsArabic ? "البحث في الموقع (Ctrl+K)" : "Search site (Ctrl+K)")"
+                        title="@(Lang.IsArabic ? "البحث في الموقع (Ctrl+K)" : "Search site (Ctrl+K)")">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                    <kbd class="topbar-kbd">Ctrl K</kbd>
+                </button>
+
+                <button type="button"
+                        class="topbar-icon-btn"
+                        @onclick="ToggleThemeAsync"
+                        aria-pressed="@isDarkMode"
+                        aria-label="@(isDarkMode ? (Lang.IsArabic ? "التبديل إلى الوضع الفاتح" : "Switch to light mode") : (Lang.IsArabic ? "التبديل إلى الوضع الداكن" : "Switch to dark mode"))"
+                        title="@(isDarkMode ? (Lang.IsArabic ? "الوضع الفاتح" : "Light mode") : (Lang.IsArabic ? "الوضع الداكن" : "Dark mode"))">
+                    @if (isDarkMode)
+                    {
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5" />
+                            <line x1="12" y1="1" x2="12" y2="3" />
+                            <line x1="12" y1="21" x2="12" y2="23" />
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                            <line x1="1" y1="12" x2="3" y2="12" />
+                            <line x1="21" y1="12" x2="23" y2="12" />
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                        </svg>
+                    }
+                    else
+                    {
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                        </svg>
+                    }
+                </button>
+
                 <a class="button button-primary topbar-cta" href="book-a-call" @onclick="CloseAllMenus">
                     @(Lang.IsArabic ? "استشارة مجانية" : "Free Consultation")
                 </a>
+
                 <button type="button"
                         class="topbar-lang-btn"
                         @onclick="ToggleLanguageAsync"
@@ -73,6 +114,7 @@
                         title="@(Lang.IsArabic ? "Switch to English" : "التبديل إلى العربية")">
                     @(Lang.IsArabic ? "EN" : "عربي")
                 </button>
+
                 <button type="button"
                         class="mobile-menu-toggle @(isMobileMenuOpen ? "is-active" : "")"
                         @onclick="ToggleMobileMenuAsync"
@@ -147,6 +189,14 @@
                 <a class="button button-primary button-pill" href="book-a-call" @onclick="CloseAllMenus" tabindex="@(isMobileMenuOpen ? 0 : -1)">
                     @(Lang.IsArabic ? "احجز استشارة مجانية" : "Free Consultation") <span aria-hidden="true">↗</span>
                 </a>
+                <button type="button" class="button button-outline" @onclick="OpenSearchFromMobileAsync" tabindex="@(isMobileMenuOpen ? 0 : -1)">
+                    @(Lang.IsArabic ? "البحث في الموقع" : "Search site")
+                </button>
+                <button type="button" class="button button-outline" @onclick="ToggleThemeAsync" tabindex="@(isMobileMenuOpen ? 0 : -1)">
+                    @(isDarkMode
+                        ? (Lang.IsArabic ? "التبديل إلى الوضع الفاتح" : "Switch to light mode")
+                        : (Lang.IsArabic ? "التبديل إلى الوضع الداكن" : "Switch to dark mode"))
+                </button>
                 <button type="button" class="button button-outline" @onclick="ToggleLanguageAndCloseAsync" tabindex="@(isMobileMenuOpen ? 0 : -1)">
                     @(Lang.IsArabic ? "Switch to English" : "التبديل إلى العربية")
                 </button>
@@ -183,6 +233,14 @@
                     <p class="footer-location">
                         @(Lang.IsArabic ? "الإسكندرية، مصر · متاح للعمل الحضوري وعن بُعد" : "Alexandria, Egypt · Open to remote & on-site roles")
                     </p>
+                    <a class="button button-outline button-sm footer-cv-btn"
+                       href="resume.pdf"
+                       target="_blank"
+                       rel="noopener"
+                       download="Ibrahim_Tarek_Junior_Backend_Developer.pdf">
+                        <span>@(Lang.IsArabic ? "تحميل السيرة الذاتية (CV)" : "Download CV")</span>
+                        <span aria-hidden="true">↓</span>
+                    </a>
                 </div>
 
                 <div class="footer-col">
@@ -231,15 +289,20 @@
         </div>
     </footer>
 
+    <CommandPalette @ref="commandPaletteRef" />
     <MessagePopup />
 </div>
 
-<script src="js/motion.js?v=20261215-v2"></script>
+<script src="js/motion.js?v=20261216-sprint"></script>
 
 @code {
     private Profile profile = new();
+    private CommandPalette? commandPaletteRef;
     private bool isMobileMenuOpen;
     private bool isServicesOpen;
+    private bool isDarkMode;
+    private bool optionalAnalyticsInitialized;
+    private string lastTrackedPath = "";
 
     protected override async Task OnInitializedAsync()
     {
@@ -253,7 +316,77 @@
         if (firstRender)
         {
             await SyncDocumentLanguageAsync();
+            await SyncThemeStateAsync();
+            await TryLoadOptionalAnalyticsAsync();
+            TrackCurrentRouteNonBlocking();
         }
+    }
+
+    private async Task SyncThemeStateAsync()
+    {
+        try
+        {
+            var theme = await JS.InvokeAsync<string>("portfolioGetTheme");
+            var nextDark = string.Equals(theme, "dark", StringComparison.OrdinalIgnoreCase);
+            if (isDarkMode != nextDark)
+            {
+                isDarkMode = nextDark;
+                StateHasChanged();
+            }
+        }
+        catch { }
+    }
+
+    private async Task ToggleThemeAsync()
+    {
+        try
+        {
+            var theme = await JS.InvokeAsync<string>("portfolioToggleTheme");
+            isDarkMode = string.Equals(theme, "dark", StringComparison.OrdinalIgnoreCase);
+        }
+        catch { }
+    }
+
+    private async Task OpenSearchAsync()
+    {
+        isServicesOpen = false;
+        if (commandPaletteRef is not null)
+        {
+            await commandPaletteRef.OpenAsync();
+        }
+    }
+
+    private async Task OpenSearchFromMobileAsync()
+    {
+        await CloseAllMenusAsync();
+        await OpenSearchAsync();
+    }
+
+    private async Task TryLoadOptionalAnalyticsAsync()
+    {
+        if (optionalAnalyticsInitialized)
+            return;
+
+        if (string.IsNullOrWhiteSpace(profile.AnalyticsProvider) || string.IsNullOrWhiteSpace(profile.AnalyticsSiteId))
+            return;
+
+        optionalAnalyticsInitialized = true;
+        try
+        {
+            await JS.InvokeAsync<bool>("portfolioLoadOptionalAnalytics", profile.AnalyticsProvider, profile.AnalyticsSiteId);
+        }
+        catch { }
+    }
+
+    private void TrackCurrentRouteNonBlocking()
+    {
+        var relative = Nav.ToBaseRelativePath(Nav.Uri);
+        var path = "/" + relative.Split('?', '#')[0].Trim('/');
+        if (path.Equals(lastTrackedPath, StringComparison.OrdinalIgnoreCase))
+            return;
+
+        lastTrackedPath = path;
+        _ = Content.TrackPageViewAsync(path);
     }
 
     private async void HandleLanguageChanged()
@@ -270,6 +403,14 @@
             isMobileMenuOpen = false;
             await SetBodyLockAsync(false);
         }
+
+        try
+        {
+            await JS.InvokeVoidAsync("portfolioTriggerRouteFade");
+        }
+        catch { }
+
+        TrackCurrentRouteNonBlocking();
         await InvokeAsync(StateHasChanged);
     }
 

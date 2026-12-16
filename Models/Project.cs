@@ -6,6 +6,11 @@ public sealed class Project
     public string Slug { get; set; } = "";
     public string Description { get; set; } = "";
     public string Period { get; set; } = "";
+    public string Role { get; set; } = "";
+    public string Problem { get; set; } = "";
+    public string Solution { get; set; } = "";
+    public string Result { get; set; } = "";
+    public string[] Features { get; set; } = [];
     public string ImageUrl { get; set; } = "";
     public string ImageAlt { get; set; } = "";
     public string Architecture { get; set; } = "";
@@ -15,4 +20,6 @@ public sealed class Project
     public string GithubUrl { get; set; } = "";
     public string DemoUrl { get; set; } = "";
     public bool Featured { get; set; }
+    public bool Published { get; set; } = true;
+    public int SortOrder { get; set; }
 }

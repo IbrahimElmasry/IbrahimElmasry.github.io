@@ -1,0 +1,422 @@
+@using System.Net
+@using System.Text
+@inject ContentService Content
+@inject ArticleService Articles
+@inject NavigationManager Nav
+@inject LanguageService Lang
+@inject Microsoft.JSInterop.IJSRuntime JS
+@implements IAsyncDisposable
+
+@if (isOpen)
+{
+    <div class="cmdk-backdrop"
+         @onclick="CloseAsync"
+         @onkeydown="HandleKeyDownAsync"
+         role="dialog"
+         aria-modal="true"
+         aria-label="@(Lang.IsArabic ? "البحث في الموقع" : "Site search")">
+        <div class="cmdk-dialog" @onclick:stopPropagation="true">
+            <div class="cmdk-header">
+                <span class="cmdk-search-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8" />
+                        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                    </svg>
+                </span>
+                <label class="visually-hidden" for="cmdk-search-input">
+                    @(Lang.IsArabic ? "ابحث في الصفحات والمشاريع والمقالات والدورات والخدمات" : "Search pages, projects, articles, courses, services, and DevCare plans")
+                </label>
+                <input id="cmdk-search-input"
+                       type="search"
+                       class="cmdk-input"
+                       value="@query"
+                       @oninput="OnQueryInput"
+                       @onkeydown="HandleInputKeyDownAsync"
+                       @onkeydown:preventDefault="preventInputDefault"
+                       autocomplete="off"
+                       spellcheck="false"
+                       placeholder="@(Lang.IsArabic ? "ابحث في المشاريع، المقالات، الدورات، DevCare..." : "Search projects, articles, courses, services, DevCare...")" />
+                <button type="button" class="cmdk-esc-btn" @onclick="CloseAsync" aria-label="@(Lang.IsArabic ? "إغلاق البحث" : "Close search")">
+                    ESC
+                </button>
+            </div>
+
+            <div class="cmdk-results" role="listbox" aria-label="@(Lang.IsArabic ? "نتائج البحث" : "Search results")">
+                @if (isLoading)
+                {
+                    <div class="cmdk-empty">@(Lang.IsArabic ? "جارٍ تحميل الفهرس..." : "Loading search index...")</div>
+                }
+                else if (filteredItems.Count == 0)
+                {
+                    <div class="cmdk-empty">
+                        @(Lang.IsArabic ? $"لا توجد نتائج مطابقة لـ \"{query}\"." : $"No results found for \"{query}\".")
+                    </div>
+                }
+                else
+                {
+                    var flatIndex = 0;
+                    foreach (var group in filteredItems.GroupBy(i => i.GroupKey))
+                    {
+                        <div class="cmdk-group">
+                            <span class="cmdk-group-title">@GetGroupLabel(group.Key)</span>
+                            @foreach (var item in group)
+                            {
+                                var currentIndex = flatIndex++;
+                                var isActive = currentIndex == activeIndex;
+                                <button type="button"
+                                        role="option"
+                                        aria-selected="@isActive"
+                                        class="cmdk-item @(isActive ? "is-active" : "")"
+                                        @onmouseenter="() => activeIndex = currentIndex"
+                                        @onclick="() => SelectItemAsync(item)">
+                                    <span class="cmdk-item-main">
+                                        <span class="cmdk-item-title">@((MarkupString)Highlight(item.Title))</span>
+                                        @if (!string.IsNullOrWhiteSpace(item.Subtitle))
+                                        {
+                                            <span class="cmdk-item-sub">@((MarkupString)Highlight(item.Subtitle))</span>
+                                        }
+                                    </span>
+                                    <span class="arrow-icon" aria-hidden="true">@(Lang.IsArabic ? "←" : "→")</span>
+                                </button>
+                            }
+                        </div>
+                    }
+                }
+            </div>
+
+            <div class="cmdk-footer">
+                <div class="cmdk-hints">
+                    <span><kbd>↑</kbd> <kbd>↓</kbd> @(Lang.IsArabic ? "تنقل" : "Navigate")</span>
+                    <span><kbd>Enter</kbd> @(Lang.IsArabic ? "فتح" : "Open")</span>
+                    <span><kbd>Esc</kbd> @(Lang.IsArabic ? "إغلاق" : "Close")</span>
+                </div>
+                <span>@(Lang.IsArabic ? $"{filteredItems.Count} نتيجة" : $"{filteredItems.Count} results")</span>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private sealed record SearchEntry(
+        string GroupKey,
+        string Title,
+        string Subtitle,
+        string SearchText,
+        string Url);
+
+    private DotNetObjectReference<CommandPalette>? dotNetRef;
+    private bool isOpen;
+    private bool isLoading;
+    private bool indexLoaded;
+    private bool preventInputDefault;
+    private string query = "";
+    private int activeIndex;
+    private List<SearchEntry> allItems = [];
+    private List<SearchEntry> filteredItems = [];
+
+    protected override void OnInitialized()
+    {
+        Lang.OnLanguageChanged += HandleLanguageChanged;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            dotNetRef = DotNetObjectReference.Create(this);
+            try
+            {
+                await JS.InvokeVoidAsync("portfolioRegisterCommandPalette", dotNetRef);
+            }
+            catch { }
+        }
+    }
+
+    [Microsoft.JSInterop.JSInvokable]
+    public async Task ToggleFromShortcut()
+    {
+        if (isOpen)
+        {
+            await CloseAsync();
+            await InvokeAsync(StateHasChanged);
+        }
+        else
+        {
+            await OpenAsync();
+        }
+    }
+
+    public async Task OpenAsync()
+    {
+        isOpen = true;
+        query = "";
+        activeIndex = 0;
+
+        try
+        {
+            await JS.InvokeVoidAsync("portfolioSetBodyLock", true);
+        }
+        catch { }
+
+        if (!indexLoaded)
+        {
+            isLoading = true;
+            StateHasChanged();
+            await LoadIndexAsync();
+            isLoading = false;
+        }
+        else
+        {
+            RebuildPageAndFilteredItems();
+        }
+
+        StateHasChanged();
+        try
+        {
+            await JS.InvokeVoidAsync("portfolioFocusElement", "cmdk-search-input");
+        }
+        catch { }
+    }
+
+    public async Task CloseAsync()
+    {
+        if (!isOpen) return;
+        isOpen = false;
+        try
+        {
+            await JS.InvokeVoidAsync("portfolioSetBodyLock", false);
+        }
+        catch { }
+    }
+
+    private async Task LoadIndexAsync()
+    {
+        var projectsTask = Content.GetProjectsAsync();
+        var articlesTask = Articles.GetPublishedArticlesAsync();
+        var coursesTask = Content.GetCoursesAsync();
+        var servicesTask = Content.GetServicesAsync();
+        var pricingTask = Content.GetDevCarePricingAsync();
+
+        await Task.WhenAll(projectsTask, articlesTask, coursesTask, servicesTask, pricingTask);
+
+        var items = new List<SearchEntry>();
+        AddPageEntries(items);
+
+        foreach (var p in (await projectsTask).Where(p => p.Published).OrderBy(p => p.SortOrder))
+        {
+            var stack = p.TechStack.Length > 0 ? string.Join(" · ", p.TechStack.Take(4)) : p.Period;
+            items.Add(new SearchEntry(
+                "projects",
+                p.Title,
+                string.IsNullOrWhiteSpace(stack) ? p.Description : stack,
+                $"{p.Title} {p.Description} {p.Role} {string.Join(' ', p.TechStack)} {string.Join(' ', p.Tags)}",
+                $"projects/{p.Slug}"));
+        }
+
+        foreach (var a in (await articlesTask).Where(a => !a.Draft))
+        {
+            items.Add(new SearchEntry(
+                "articles",
+                a.Title,
+                $"{a.Category} · {a.Description}",
+                $"{a.Title} {a.Category} {a.Description}",
+                $"articles/{a.Slug}"));
+        }
+
+        foreach (var c in (await coursesTask).Where(c => c.Published).OrderBy(c => c.SortOrder))
+        {
+            var title = Lang.IsArabic && !string.IsNullOrWhiteSpace(c.TitleAr) ? c.TitleAr : c.Title;
+            var summary = Lang.IsArabic && !string.IsNullOrWhiteSpace(c.SummaryAr) ? c.SummaryAr : c.Summary;
+            items.Add(new SearchEntry(
+                "courses",
+                title,
+                summary,
+                $"{c.Title} {c.TitleAr} {c.Summary} {c.SummaryAr} {string.Join(' ', c.Tags)}",
+                "courses"));
+        }
+
+        foreach (var s in (await servicesTask).Where(s => s.Published).OrderBy(s => s.SortOrder))
+        {
+            items.Add(new SearchEntry(
+                "services",
+                s.Title,
+                s.Description,
+                $"{s.Title} {s.Description} {string.Join(' ', s.Capabilities)}",
+                "#services"));
+        }
+
+        var pricing = await pricingTask;
+        foreach (var pkg in pricing.GetPublishedPackages())
+        {
+            var name = Lang.IsArabic && !string.IsNullOrWhiteSpace(pkg.NameAr) ? pkg.NameAr : pkg.Name;
+            var priceLine = $"{pricing.Money(pkg.Price)} / {(pkg.BillingCycle.Equals("Annual", StringComparison.OrdinalIgnoreCase) ? (Lang.IsArabic ? "سنة" : "year") : (Lang.IsArabic ? "ربع سنوي" : "quarter"))}";
+            items.Add(new SearchEntry(
+                "devcare",
+                name,
+                priceLine,
+                $"{pkg.Name} {pkg.NameAr} {pkg.Tier} {pkg.BillingCycle} {priceLine} DevCare maintenance",
+                "maintenance"));
+        }
+
+        allItems = items;
+        indexLoaded = true;
+        ApplyFilter();
+    }
+
+    private void AddPageEntries(List<SearchEntry> items)
+    {
+        items.Add(new SearchEntry("pages", Lang.IsArabic ? "الرئيسية" : "Home", Lang.IsArabic ? "الصفحة الرئيسية" : "Portfolio overview", "home main portfolio الرئيسية", ""));
+        items.Add(new SearchEntry("pages", Lang.IsArabic ? "الأعمال المختارة" : "Selected Work", Lang.IsArabic ? "مشاريع حقيقية موثّقة" : "Real systems & case studies", "work projects portfolio الأعمال المشاريع", "#work"));
+        items.Add(new SearchEntry("pages", Lang.IsArabic ? "DevCare — الرعاية والصيانة" : "DevCare & DevCare Plus", Lang.IsArabic ? "خطط الصيانة والدعم الفني" : "Ongoing maintenance & care plans", "devcare maintenance support care plan الصيانة الرعاية", "maintenance"));
+        items.Add(new SearchEntry("pages", Lang.IsArabic ? "الدورات التدريبية" : "Courses", Lang.IsArabic ? "5 مسارات في تطوير الباك إند (قريبًا)" : "5 backend tracks (coming soon)", "courses tracks waitlist training الدورات", "courses"));
+        items.Add(new SearchEntry("pages", Lang.IsArabic ? "المقالات التقنية" : "Articles", Lang.IsArabic ? "مقالات .NET و EF Core والمعمارية" : "Technical articles & notes", "articles blog writing المقالات", "articles"));
+        items.Add(new SearchEntry("pages", Lang.IsArabic ? "احجز استشارة مجانية (60 دقيقة)" : "Free Consultation (60 min)", Lang.IsArabic ? "حجز موعد عبر Google Meet" : "Book a call on Google Calendar", "book call consultation schedule calendar استشارة حجز", "book-a-call"));
+        items.Add(new SearchEntry("pages", Lang.IsArabic ? "عني والمهارات" : "About & Skills", Lang.IsArabic ? "الخبرة والتعليم والشهادات" : "Experience, education & stack", "about bio skills education depi عني المهارات", "#about"));
+        items.Add(new SearchEntry("pages", Lang.IsArabic ? "الأسئلة الشائعة" : "FAQ", Lang.IsArabic ? "إجابات مباشرة على الأسئلة المتكررة" : "Frequently asked questions", "faq questions answers الأسئلة", "#faq"));
+    }
+
+    private void RebuildPageAndFilteredItems()
+    {
+        var nonPages = allItems.Where(i => i.GroupKey != "pages").ToList();
+        var updated = new List<SearchEntry>();
+        AddPageEntries(updated);
+        updated.AddRange(nonPages);
+        allItems = updated;
+        ApplyFilter();
+    }
+
+    private void OnQueryInput(ChangeEventArgs e)
+    {
+        query = e.Value?.ToString() ?? "";
+        activeIndex = 0;
+        ApplyFilter();
+    }
+
+    private void ApplyFilter()
+    {
+        var q = query.Trim();
+        if (string.IsNullOrEmpty(q))
+        {
+            filteredItems = allItems.Take(14).ToList();
+        }
+        else
+        {
+            var terms = q.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            filteredItems = allItems
+                .Where(item => terms.All(t =>
+                    item.Title.Contains(t, StringComparison.OrdinalIgnoreCase) ||
+                    item.Subtitle.Contains(t, StringComparison.OrdinalIgnoreCase) ||
+                    item.SearchText.Contains(t, StringComparison.OrdinalIgnoreCase)))
+                .Take(24)
+                .ToList();
+        }
+
+        if (activeIndex >= filteredItems.Count)
+            activeIndex = Math.Max(0, filteredItems.Count - 1);
+    }
+
+    private async Task HandleKeyDownAsync(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape")
+        {
+            await CloseAsync();
+        }
+    }
+
+    private async Task HandleInputKeyDownAsync(KeyboardEventArgs e)
+    {
+        preventInputDefault = false;
+        if (e.Key == "ArrowDown")
+        {
+            preventInputDefault = true;
+            if (filteredItems.Count > 0)
+                activeIndex = (activeIndex + 1) % filteredItems.Count;
+        }
+        else if (e.Key == "ArrowUp")
+        {
+            preventInputDefault = true;
+            if (filteredItems.Count > 0)
+                activeIndex = (activeIndex - 1 + filteredItems.Count) % filteredItems.Count;
+        }
+        else if (e.Key == "Enter" && filteredItems.Count > 0 && activeIndex >= 0 && activeIndex < filteredItems.Count)
+        {
+            preventInputDefault = true;
+            await SelectItemAsync(filteredItems[activeIndex]);
+        }
+        else if (e.Key == "Escape")
+        {
+            preventInputDefault = true;
+            await CloseAsync();
+        }
+    }
+
+    private async Task SelectItemAsync(SearchEntry item)
+    {
+        await CloseAsync();
+        var target = item.Url.StartsWith('#')
+            ? $"{Nav.BaseUri}{item.Url}"
+            : item.Url;
+        Nav.NavigateTo(target);
+    }
+
+    private string GetGroupLabel(string key) => key switch
+    {
+        "pages" => Lang.IsArabic ? "الصفحات" : "Pages",
+        "projects" => Lang.IsArabic ? "المشاريع" : "Projects",
+        "articles" => Lang.IsArabic ? "المقالات" : "Articles",
+        "courses" => Lang.IsArabic ? "الدورات" : "Courses",
+        "services" => Lang.IsArabic ? "الخدمات" : "Services",
+        "devcare" => Lang.IsArabic ? "باقات DevCare" : "DevCare Plans",
+        _ => key
+    };
+
+    private string Highlight(string text)
+    {
+        if (string.IsNullOrEmpty(text))
+            return "";
+
+        var q = query.Trim();
+        if (string.IsNullOrEmpty(q))
+            return WebUtility.HtmlEncode(text);
+
+        var idx = text.IndexOf(q, StringComparison.OrdinalIgnoreCase);
+        if (idx < 0)
+            return WebUtility.HtmlEncode(text);
+
+        var sb = new StringBuilder();
+        var pos = 0;
+        while (idx >= 0)
+        {
+            if (idx > pos)
+                sb.Append(WebUtility.HtmlEncode(text[pos..idx]));
+            sb.Append("<mark>");
+            sb.Append(WebUtility.HtmlEncode(text[idx..(idx + q.Length)]));
+            sb.Append("</mark>");
+            pos = idx + q.Length;
+            idx = text.IndexOf(q, pos, StringComparison.OrdinalIgnoreCase);
+        }
+
+        if (pos < text.Length)
+            sb.Append(WebUtility.HtmlEncode(text[pos..]));
+
+        return sb.ToString();
+    }
+
+    private void HandleLanguageChanged()
+    {
+        if (indexLoaded)
+            RebuildPageAndFilteredItems();
+        StateHasChanged();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        Lang.OnLanguageChanged -= HandleLanguageChanged;
+        try
+        {
+            await JS.InvokeVoidAsync("portfolioUnregisterCommandPalette");
+        }
+        catch { }
+        dotNetRef?.Dispose();
+    }
+}
